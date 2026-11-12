@@ -29,7 +29,11 @@ typing the code is what ties the browser sign-in to this terminal.
 
 from __future__ import print_function, unicode_literals, division, absolute_import
 
+import webbrowser
+
 from .. import sso
+from ..utils.pretty_print import format_timedelta
+from .sso_loopback_listener import LoopbackListener
 
 CODE_ATTEMPTS = 3
 
@@ -63,6 +67,54 @@ def run_code_flow(authserver, idp_id, expires, prompt, output):
                 raise sso.SSOLoginEnded('Incorrect one-time code. Run "dx login" again.')
             output("Incorrect one-time code")
             attempt += 1
+
+
+def run_loopback_flow(authserver, idp_id, expires, listener: LoopbackListener, output):
+    """
+    Runs one browser-based SSO login using an already-bound listener.
+
+    Waits for the callback, exchanges its code for a token, and returns the
+    finalize response. Always closes the listener.
+    """
+    try:
+        verifier, challenge = sso.make_pkce_pair()
+        initialized = sso.initialize_loopback(authserver, idp_id, challenge, listener.redirect_url)
+        session_id = initialized["sessionId"]
+        listener.set_expected_state(session_id)
+        url = sso.authorize_url(authserver, session_id)
+
+        output("Opening your browser to sign in to DNAnexus.")
+        webbrowser.open(url)
+        output("If it doesn't open automatically, visit this URL in a browser on this computer:")
+        output("")
+        output("  " + url)
+        output("")
+        output("Waiting for authorization. Press Ctrl-C to cancel.")
+
+        timeout = initialized["expiresIn"]
+        try:
+            code, error = listener.wait_for_callback(timeout)
+        except TimeoutError:
+            duration = format_timedelta(timeout, in_seconds=True, auto_singulars=True)
+            raise sso.SSOLoginEnded("Sign-in did not finish within {}.".format(duration))
+
+        if error is not None:
+            raise sso.SSOLoginEnded(error)
+
+        try:
+            result = sso.finalize(authserver, session_id, verifier, code, expires)
+        except sso.SSOCodeRejected:
+            message = 'Login could not be completed. Run "dx login" again.'
+            listener.report_finalize_result(error=message)
+            raise sso.SSOLoginEnded(message)
+        except Exception as e:
+            listener.report_finalize_result(error=str(e))
+            raise
+
+        listener.report_finalize_result()
+        return result
+    finally:
+        listener.close()
 
 
 def run_sso_flow(authserver, idp_id, expires, prompt, output):

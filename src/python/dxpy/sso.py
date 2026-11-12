@@ -157,6 +157,16 @@ def initialize_code(authserver, idp_id, challenge):
     return _initialize(authserver, {"type": "code", "codeChallenge": challenge, "idpId": idp_id})
 
 
+def initialize_loopback(authserver, idp_id, challenge, redirect_url):
+    """
+    Starts an SSO Loopback session and returns the response ("sessionId",
+    "expiresIn"). Never retried. Raises SSOUnavailable if the auth server does
+    not support SSO login.
+    """
+    return _initialize(authserver, {"type": "loopback", "codeChallenge": challenge, "idpId": idp_id,
+                                    "redirectUrl": redirect_url})
+
+
 def finalize(authserver, session_id, verifier, code, expires):
     """
     Exchanges a one-time code for an API token that expires at *expires*
