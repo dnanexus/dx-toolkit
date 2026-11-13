@@ -27,6 +27,7 @@ from __future__ import print_function, unicode_literals, division, absolute_impo
 
 import os
 import sys
+import threading
 import webbrowser
 
 from .. import sso
@@ -34,6 +35,7 @@ from ..utils.pretty_print import format_timedelta
 from .sso_loopback_listener import LoopbackListener
 
 CODE_ATTEMPTS = 3
+LOOPBACK_BROWSER_FAILURE = "Login could not be completed"
 
 # Text-mode browsers that webbrowser registers when TERM is set. They run in
 # the terminal and block until closed, so use Code flow instead.
@@ -53,12 +55,42 @@ def can_open_browser():
             os.environ.get("DISPLAY") or os.environ.get("WAYLAND_DISPLAY")):
         return False
 
+    # webbrowser usually exposes only a generic OS launcher, not the actual
+    # browser or version. The remote sign-in service sees the real browser and
+    # owns compatibility checks; dxpy checks only whether a local graphical
+    # browser can launch.
     try:
         browser = webbrowser.get()
     except webbrowser.Error:
         return False
 
     return getattr(browser, "basename", None) not in TEXT_BROWSERS
+
+
+def _open_browser(browser, url):
+    try:
+        browser.open(url, new=2)
+    except (OSError, webbrowser.Error):
+        pass
+
+
+def _launch_browser(url):
+    try:
+        browser = webbrowser.get()
+    except (OSError, webbrowser.Error):
+        return None
+
+    thread = threading.Thread(
+        target=_open_browser,
+        args=(browser, url),
+        name="dx-sso-browser-launcher",
+        daemon=True,
+    )
+    try:
+        thread.start()
+    except RuntimeError:
+        return None
+    return thread
 
 
 def run_code_flow(authserver, idp_id, expires, prompt, output):
@@ -107,12 +139,9 @@ def run_loopback_flow(authserver, idp_id, expires, listener: LoopbackListener, o
         url = sso.authorize_url(authserver, session_id)
 
         output("Opening your browser to sign in to DNAnexus.")
-        try:
-            # Open only the browser can_open_browser() checked. webbrowser.open()
-            # tries every registered browser in turn, including text-mode ones.
-            webbrowser.get().open(url, new=2)
-        except (OSError, webbrowser.Error):
-            pass
+        # Open only the browser can_open_browser() checked. webbrowser.open()
+        # tries every registered browser in turn, including text-mode ones.
+        _launch_browser(url)
         output("If it doesn't open automatically, visit this URL in a browser on this computer:")
         output("")
         output("  " + url)
@@ -127,13 +156,24 @@ def run_loopback_flow(authserver, idp_id, expires, listener: LoopbackListener, o
             raise sso.SSOLoginEnded("Sign-in did not finish within {}.".format(duration))
 
         if error is not None:
+            listener.set_finalize_result(error)
             raise sso.SSOLoginEnded(error)
 
         try:
-            return sso.finalize(authserver, session_id, verifier, code, expires)
+            result = sso.finalize(authserver, session_id, verifier, code, expires)
         except sso.SSOCodeRejected:
             message = 'Login could not be completed. Run "dx login" again.'
+            listener.set_finalize_result(message)
             raise sso.SSOLoginEnded(message)
+        except sso.SSOLoginEnded as error:
+            listener.set_finalize_result(str(error))
+            raise
+        except BaseException:
+            listener.set_finalize_result(LOOPBACK_BROWSER_FAILURE)
+            raise
+
+        listener.set_finalize_result()
+        return result
     finally:
         listener.close()
 
