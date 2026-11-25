@@ -34,6 +34,7 @@ from dxpy_testutil import s256
 AUTHSERVER = "https://auth.dnanexus.com"
 REDIRECT_URL = "http://127.0.0.1:53682/callback"
 INVALID_CODE_MESSAGE = "Invalid one-time code. Enter the 8-character code shown in the browser."
+CODE_FLOW_DISABLED_MESSAGE = "Code-based SSO sign-in is disabled for this identity provider."
 TOKEN = {"access_token": "token", "token_type": "bearer", "expires_in": 64800,
          "token_signature": "signature", "user_id": "user-alice"}
 EXPIRES = 1800000000000
