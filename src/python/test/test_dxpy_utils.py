@@ -755,5 +755,55 @@ class TestNoProxy(unittest.TestCase):
             server.shutdown()
             server.server_close()
 
+
+class TestReadOnlyTokenError(unittest.TestCase):
+    """The API server reports a read-only token used for a write as ReadOnlyTokenError; dxpy raises PermissionDenied."""
+
+    def request_with_error(self, error_type, message):
+        import threading
+        import traceback
+        from http.server import BaseHTTPRequestHandler, HTTPServer
+        from unittest import mock
+
+        class Handler(BaseHTTPRequestHandler):
+            def do_POST(self):
+                self.rfile.read(int(self.headers.get('Content-Length', 0)))
+                body = json.dumps({"error": {"type": error_type, "message": message}}).encode()
+                self.send_response(401)
+                self.send_header('Content-Type', 'application/json')
+                self.send_header('Content-Length', str(len(body)))
+                self.end_headers()
+                self.wfile.write(body)
+
+            def log_message(self, *args):
+                pass
+
+        server = HTTPServer(('127.0.0.1', 0), Handler)
+        threading.Thread(target=server.serve_forever, daemon=True).start()
+        url = 'http://127.0.0.1:{0}/project-xxxx/newFolder'.format(server.server_port)
+        try:
+            with mock.patch.dict(os.environ, {'no_proxy': '127.0.0.1'}), \
+                    mock.patch.object(dxpy, '_pool_manager', None), \
+                    mock.patch.object(dxpy, '_direct_pool_manager', None):
+                with self.assertRaises(dxpy.exceptions.PermissionDenied) as cm:
+                    dxpy.DXHTTPRequest(url, {}, prepend_srv=False, auth=None, max_retries=0)
+        finally:
+            server.shutdown()
+            server.server_close()
+        return cm.exception, "".join(traceback.format_exception_only(type(cm.exception), cm.exception)).strip()
+
+    def test_read_only_token_error_is_permission_denied(self):
+        error, printed = self.request_with_error("ReadOnlyTokenError", "server text")
+        self.assertIs(type(error), dxpy.exceptions.PermissionDenied)
+        self.assertEqual(error.name, "ReadOnlyTokenError")
+        self.assertEqual(printed, "dxpy.exceptions.PermissionDenied: this action is not allowed in a read-only session.")
+
+    def test_other_permission_denied_keeps_server_message(self):
+        error, printed = self.request_with_error("PermissionDenied", "Not allowed to write to project-xxxx")
+        self.assertIs(type(error), dxpy.exceptions.PermissionDenied)
+        self.assertIn("Not allowed to write to project-xxxx", printed)
+        self.assertNotIn("read-only", printed)
+
+
 if __name__ == '__main__':
     unittest.main()

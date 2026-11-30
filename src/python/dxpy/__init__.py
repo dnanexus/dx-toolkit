@@ -707,7 +707,11 @@ def DXHTTPRequest(resource, data, method='POST', headers=None, auth=True,
                         # The JSON is not parsable, but we should be able to retry.
                         raise exceptions.BadJSONInReply("Invalid JSON received from server", response.status)
                     try:
-                        error_class = getattr(exceptions, content["error"]["type"], exceptions.DXAPIError)
+                        error_type = content["error"]["type"]
+                        if error_type == exceptions.PermissionDenied.READ_ONLY_ERROR_TYPE:
+                            error_class = exceptions.PermissionDenied
+                        else:
+                            error_class = getattr(exceptions, error_type, exceptions.DXAPIError)
                     except (KeyError, AttributeError, TypeError):
                         raise exceptions.HTTPErrorWithContent("Appropriate error class not found. [HTTPCode=%s]" % response.status, content)
                     raise error_class(content, response.status, time_started, req_id)
