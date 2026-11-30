@@ -6,6 +6,11 @@ Categories for each release: Added, Changed, Deprecated, Removed, Fixed, Securit
 
 ## Unreleased
 
+### Changed
+
+* Updated dependencies in dxpy
+  * Bumped `urllib3` from `<2.8.0` to `<2.9.0`
+
 ## [421.1] - beta
 
 ### Added
