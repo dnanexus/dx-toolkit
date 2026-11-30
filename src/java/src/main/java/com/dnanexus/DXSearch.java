@@ -58,6 +58,10 @@ public final class DXSearch {
             this.describeOptions = describeOptions;
         }
 
+        private DescribeParameters(DXExecution.DescribeOptions describeOptions) {
+            this.describeOptions = describeOptions;
+        }
+
         @JsonValue
         private Object getValue() {
             if (describeOptions == null) {
@@ -1374,11 +1378,39 @@ public final class DXSearch {
          * @return the same builder object
          */
         public FindExecutionsRequestBuilder<T> includeDescribeOutput() {
-            // TODO: when DXJobs and DXAnalyses support DescribeOptions, this method should receive
-            // another overload that allows specifying options
             Preconditions.checkState(this.describe == null,
                     "Cannot specify describe output more than once");
             this.describe = new DescribeParameters();
+            return this;
+        }
+
+        /**
+         * Requests describe data for each matching execution when the query is run, using the
+         * specified describe options. The {@link DXExecution#getCachedDescribe()} method can be
+         * used if, and only if, this method or {@link #includeDescribeOutput()} is called at query
+         * time.
+         *
+         * <p>
+         * Without a class constraint, the same options are sent for both jobs and analyses, and the
+         * platform behavior for class-specific fields is not documented. Fields that were not
+         * requested may read as {@code null} (or throw {@link IllegalStateException}), so a
+         * {@code null} value can mean the field was not requested. See
+         * {@link DXExecution.DescribeOptions} for details.
+         * </p>
+         *
+         * @param options describe options specifying which fields to return
+         *
+         * @return the same builder object
+         *
+         * @throws NullPointerException if {@code options} is null
+         * @throws IllegalStateException if describe output was already specified
+         */
+        public FindExecutionsRequestBuilder<T> includeDescribeOutput(
+                DXExecution.DescribeOptions options) {
+            Preconditions.checkNotNull(options, "options may not be null");
+            Preconditions.checkState(this.describe == null,
+                    "Cannot specify describe output more than once");
+            this.describe = new DescribeParameters(options);
             return this;
         }
 

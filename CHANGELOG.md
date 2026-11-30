@@ -7,6 +7,9 @@ Categories for each release: Added, Changed, Deprecated, Removed, Fixed, Securit
 ## Unreleased
 
 ## [422.0] - beta
+### Added
+
+* Java bindings: `DXSearch.FindExecutionsRequestBuilder.includeDescribeOutput(DXExecution.DescribeOptions)` to choose which describe fields are returned for jobs and analyses (`withCustomFields`, `withDefaultFields`, `withIo`)
 
 ### Changed
 
