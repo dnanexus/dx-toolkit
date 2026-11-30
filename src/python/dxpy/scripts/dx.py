@@ -4679,8 +4679,8 @@ login_save_group.add_argument('--no-save', dest='no_save', action='store_true',
 parser_login.add_argument('--timeout', default='18h',
                           help='Timeout for this login token (in seconds, or use suffix s, m, h), default 18h')
 parser_login.add_argument('--read-only', action='store_true',
-                          help='Log in with a read-only token, which can view but not modify the platform. Not '
-                               'compatible with --token')
+                          help='Log in in read-only mode, allowing to view but not change the state of the platform. '
+                               'Not compatible with --token')
 parser_login.add_argument('--staging', nargs=0, help=argparse.SUPPRESS, action=SetStagingEnv)
 parser_login.set_defaults(staging=False, func=login)
 register_parser(parser_login, categories='session')
