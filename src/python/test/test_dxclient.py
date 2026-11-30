@@ -340,7 +340,7 @@ class TestDXLoginSave(DXLoginTestCase):
         self.assertIsNone(exit_code)
         prompt.assert_not_called()
         self.assert_saved_to_session_only("new-token", before)
-        self.assertIn("You are now logged in (this terminal only).", stdout)
+        self.assertIn("You are now logged in (this session and its children only).", stdout)
         self.assertFalse(os.path.exists(os.path.join(self.conf_dir, "DX_USERNAME")))
 
     def login_on_terminal(self, *answers, argv=()):
@@ -353,26 +353,26 @@ class TestDXLoginSave(DXLoginTestCase):
         self.seed_global_login(self.GLOBAL_CONTEXT)
         before = self.global_bytes()
         prompts = self.login_on_terminal(True, argv=["--read-only"])
-        self.assertEqual(prompts, ["Use this login in this terminal only?"])
+        self.assertEqual(prompts, ["Use this login in this session and its children only?"])
         self.assert_saved_to_session_only("new-token", before)
 
     def test_read_only_login_on_terminal_can_save_globally(self):
         self.seed_global_login(self.GLOBAL_CONTEXT)
         prompts = self.login_on_terminal(False, argv=["--read-only"])
-        self.assertEqual(prompts, ["Use this login in this terminal only?"])
+        self.assertEqual(prompts, ["Use this login in this session and its children only?"])
         self.assert_saved_globally("new-token")
 
     def test_credentials_login_on_terminal_defaults_to_this_terminal(self):
         self.seed_global_login(self.GLOBAL_CONTEXT)
         before = self.global_bytes()
         prompts = self.login_on_terminal(True)
-        self.assertEqual(prompts, ["Use this login in this terminal only?"])
+        self.assertEqual(prompts, ["Use this login in this session and its children only?"])
         self.assert_saved_to_session_only("new-token", before)
 
     def test_credentials_login_on_terminal_can_save_globally(self):
         self.seed_global_login(self.GLOBAL_CONTEXT)
         prompts = self.login_on_terminal(False)
-        self.assertEqual(prompts, ["Use this login in this terminal only?"])
+        self.assertEqual(prompts, ["Use this login in this session and its children only?"])
         self.assert_saved_globally("new-token")
         self.assertEqual(self.saved_username(), "alice")
 

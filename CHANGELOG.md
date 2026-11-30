@@ -8,17 +8,17 @@ Categories for each release: Added, Changed, Deprecated, Removed, Fixed, Securit
 
 ### Added
 
-* `dx login --read-only` logs in with a read-only token, which can view but not modify the platform. It cannot be used with `--token`
+* `dx login --read-only` logs in in read-only mode, allowing to view but not change the state of the platform.
 * Error messages for read-only tokens: an action a read-only token is not allowed to perform, read-only tokens not enabled yet, and an auth server that does not support `--read-only`
-* `dx login --no-save` uses the login in the current terminal only and keeps your saved login
+* `dx login --no-save` keeps the login local to the current session and its children, and keeps your saved login
 
 ### Changed
 
 * `dx login --read-only` lists projects at VIEW instead of CONTRIBUTE
 * `dx get` of an app or applet skips its resources when the user's billing account is not visible, for example in a read-only session
 * `dx login --save` always replaces your saved login, including outside `dx sh`
-* `dx login` without `--token` uses the login in the current terminal only by default. On a terminal it asks first, and this terminal only is the default answer. Use `--save` to replace your saved login
-* `dx login --token` still saves globally by default, so scripts keep working. Use `--no-save` to keep the token in the current terminal only
+* `dx login` without `--token` asks on a terminal whether to use the login in the current session and its children only, and yes is the default answer. Without a terminal, it uses the login in the current session and its children only. Use `--save` to replace your saved login
+* `dx login --token` still saves globally by default, so scripts keep working. Use `--no-save` to keep the token in the current session and its children only
 * `dx login --token` in `dx sh` saves the token only with `--save`
 * `dx login` in a shell started from another logged-in shell no longer replaces the login of that other shell
 
