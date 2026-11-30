@@ -8,7 +8,7 @@ Categories for each release: Added, Changed, Deprecated, Removed, Fixed, Securit
 
 ### Added
 
-* `dx login --read-only` logs in with a read-only token, which can view but not modify the platform. It cannot be used with `--token`
+* `dx login --read-only` logs in in read-only mode, allowing to view but not change the state of the platform.
 * Error messages for read-only tokens: an action a read-only token is not allowed to perform, read-only tokens not enabled yet, and an auth server that does not support `--read-only`
 
 ### Changed
