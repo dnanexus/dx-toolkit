@@ -17,6 +17,7 @@
 package com.dnanexus;
 
 import java.io.IOException;
+import java.util.Collection;
 import java.util.Date;
 
 import org.junit.Assert;
@@ -26,6 +27,7 @@ import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonInclude.Include;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.databind.JsonNode;
+import com.fasterxml.jackson.databind.ObjectMapper;
 import com.google.common.collect.ImmutableList;
 import com.google.common.collect.ImmutableMap;
 import com.google.common.collect.Iterables;
@@ -208,5 +210,145 @@ public class DXJobTest {
 
         Assert.assertEquals("job-000000000000000000000000", describe.getId());
         Assert.assertEquals(null, describe.getOutput(ExampleOutput.class));
+    }
+
+    @Test
+    public void testJobDescribePartialNullGettersUnchanged() throws IOException {
+        // Only the id is present. Pin that these getters currently return null (not throw).
+        String describeJson = "{\"id\": \"job-000000000000000000000000\"}";
+
+        DXJob.Describe describe = new DXJob.Describe(DXJSON.safeTreeToValue(
+                DXJSON.parseJson(describeJson), DXJob.DescribeResponseHash.class),
+                DXEnvironment.create());
+
+        Assert.assertNull(describe.getName());
+        Assert.assertNull(describe.getFolder());
+        Assert.assertNull(describe.getBillTo());
+        Assert.assertNull(describe.getLaunchedBy());
+        Assert.assertNull(describe.getExecutableName());
+        Assert.assertNull(describe.getState());
+        Assert.assertNull(describe.getFunction());
+        Assert.assertNull(describe.getAnalysis());
+        Assert.assertNull(describe.getStage());
+        Assert.assertNull(describe.getParentJob());
+        Assert.assertNull(describe.getParentAnalysis());
+        Assert.assertNull(describe.getApplet());
+        Assert.assertNull(describe.getProjectCache());
+        Assert.assertNull(describe.getResources());
+        Assert.assertNull(describe.getStartDate());
+        Assert.assertNull(describe.getStopDate());
+        Assert.assertNull(describe.getFailureReason());
+        Assert.assertNull(describe.getFailureMessage());
+        Assert.assertNull(describe.getFailureCounts());
+        Assert.assertNull(describe.getTry());
+    }
+
+    @Test
+    public void testJobDescribePartialFieldsThrow() throws IOException {
+        // Only the id is present. These getters used to throw NullPointerException.
+        String describeJson = "{\"id\": \"job-000000000000000000000000\"}";
+
+        DXJob.Describe describe = new DXJob.Describe(DXJSON.safeTreeToValue(
+                DXJSON.parseJson(describeJson), DXJob.DescribeResponseHash.class),
+                DXEnvironment.create());
+
+        try {
+            describe.getCreationDate();
+            Assert.fail("Expected retrieving creation date to fail");
+        } catch (IllegalStateException e) {
+            Assert.assertEquals(
+                    "creation time is not accessible because it was not retrieved with the describe call",
+                    e.getMessage());
+        }
+        try {
+            describe.getModifiedDate();
+            Assert.fail("Expected retrieving modification date to fail");
+        } catch (IllegalStateException e) {
+            // Expected
+        }
+        try {
+            describe.getProject();
+            Assert.fail("Expected retrieving project to fail");
+        } catch (IllegalStateException e) {
+            // Expected
+        }
+        try {
+            describe.getProperties();
+            Assert.fail("Expected retrieving properties to fail");
+        } catch (IllegalStateException e) {
+            // Expected
+        }
+        try {
+            describe.getTags();
+            Assert.fail("Expected retrieving tags to fail");
+        } catch (IllegalStateException e) {
+            // Expected
+        }
+        try {
+            describe.getRootExecution();
+            Assert.fail("Expected retrieving root execution to fail");
+        } catch (IllegalStateException e) {
+            // Expected
+        }
+        try {
+            describe.getWorkspace();
+            Assert.fail("Expected retrieving workspace to fail");
+        } catch (IllegalStateException e) {
+            // Expected
+        }
+        try {
+            describe.getOriginJob();
+            Assert.fail("Expected retrieving origin job to fail");
+        } catch (IllegalStateException e) {
+            // Expected
+        }
+        try {
+            describe.getStateTransitions();
+            Assert.fail("Expected retrieving state transitions to fail");
+        } catch (IllegalStateException e) {
+            // Expected
+        }
+    }
+
+    private static void assertSerializesTo(String expectedJson,
+            DXExecution.DescribeOptions options) throws IOException {
+        Assert.assertEquals(DXJSON.parseJson(expectedJson),
+                new ObjectMapper().valueToTree(options));
+    }
+
+    @Test
+    public void testExecutionDescribeOptionsSerialization() throws IOException {
+        assertSerializesTo("{}", DXExecution.DescribeOptions.get());
+        assertSerializesTo("{\"fields\": {\"id\": true, \"name\": true}}",
+                DXExecution.DescribeOptions.get().withCustomFields("id", "name"));
+        assertSerializesTo("{\"fields\": {\"name\": true}}", DXExecution.DescribeOptions.get()
+                .withCustomFields(ImmutableList.of("name", "name")));
+        assertSerializesTo("{\"defaultFields\": true}",
+                DXExecution.DescribeOptions.get().withDefaultFields(true));
+        assertSerializesTo("{\"io\": false}", DXExecution.DescribeOptions.get().withIo(false));
+        assertSerializesTo(
+                "{\"fields\": {\"state\": true}, \"defaultFields\": true, \"io\": false}",
+                DXExecution.DescribeOptions.get().withIo(false).withCustomFields("state")
+                        .withDefaultFields(true));
+        assertSerializesTo("{\"fields\": {\"state\": true}}", DXExecution.DescribeOptions.get()
+                .withCustomFields("name").withCustomFields("state"));
+
+        // Immutability: deriving a new instance does not modify the base.
+        DXExecution.DescribeOptions base = DXExecution.DescribeOptions.get().withIo(false);
+        base.withCustomFields("name");
+        assertSerializesTo("{\"io\": false}", base);
+
+        try {
+            DXExecution.DescribeOptions.get().withCustomFields((Collection<String>) null);
+            Assert.fail("Expected a null collection to be rejected");
+        } catch (NullPointerException e) {
+            // Expected
+        }
+        try {
+            DXExecution.DescribeOptions.get().withCustomFields("a", null);
+            Assert.fail("Expected a null field name to be rejected");
+        } catch (NullPointerException e) {
+            // Expected
+        }
     }
 }
