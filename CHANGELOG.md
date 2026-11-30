@@ -27,6 +27,9 @@ Categories for each release: Added, Changed, Deprecated, Removed, Fixed, Securit
 * Java bindings: `DXAPI` methods taking an output class no longer throw `UnrecognizedPropertyException` when an API response contains properties the output class does not declare (e.g. `readOnly` in `/system/whoami`). `DXJSON.safeTreeToValue` is unchanged and remains strict
 
 ## [422.0] - beta
+### Added
+
+* Java bindings: `DXSearch.FindExecutionsRequestBuilder.includeDescribeOutput(DXExecution.DescribeOptions)` to choose which describe fields are returned for jobs and analyses (`withCustomFields`, `withDefaultFields`, `withIo`)
 
 ### Changed
 
