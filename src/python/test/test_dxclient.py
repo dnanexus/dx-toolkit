@@ -243,8 +243,10 @@ class TestDXLoginReadOnly(unittest.TestCase):
         self.assertNotIn("does not support --read-only", stderr)
 
     def test_read_only_error_messages(self):
-        self.assertEqual(login_api_error(dxpy.exceptions.ReadOnlyTokenError, "server text").error_message(),
-                         "this session is read-only. Log in without --read-only to modify the platform")
+        read_only = dxpy.exceptions.PermissionDenied(
+            {"error": {"type": "ReadOnlyTokenError", "message": "server text"}}, 403)
+        self.assertEqual(read_only.error_message(), "this action is not allowed in a read-only session.")
+        self.assertIn("server text", login_api_error(dxpy.exceptions.PermissionDenied, "server text").error_message())
         self.assertEqual(login_api_error(dxpy.exceptions.ReadOnlyTokensDisabled, "server text").error_message(),
                          "read-only tokens are not enabled yet")
 
