@@ -389,6 +389,50 @@ class TestDXConfigSessionOnly(unittest.TestCase):
         self.config.clear()
         self.assertFalse(os.path.exists(self.marker()))
 
+    def start_in_nested_shell(self, outer_marked):
+        """
+        Simulates running in a shell started from another shell that is logged in: the grandparent process
+        has a session directory and the parent process has none. Returns (outer session dir, own session dir).
+        """
+        import psutil
+        parent = psutil.Process(os.getpid()).parent()
+        grandparent = parent.parent() if parent is not None else None
+        if grandparent is None or grandparent.pid == 0:
+            self.skipTest("needs a grandparent process")
+        sessions_dir = os.path.join(self.conf_dir, "sessions")
+        outer_dir = os.path.join(sessions_dir, str(grandparent.pid))
+        os.makedirs(outer_dir)
+        with open(os.path.join(outer_dir, "DX_CLI_WD"), "w") as fd:
+            fd.write("/outer")
+        if outer_marked:
+            open(os.path.join(outer_dir, config.DXConfig.SESSION_ONLY_MARKER), "w").close()
+        self.config = config.DXConfig(suppress_warning=True)
+        self.assertEqual(self.config.get_session_conf_dir(), outer_dir)
+        self.assertEqual(self.config["DX_CLI_WD"], "/outer")
+        return outer_dir, os.path.join(sessions_dir, str(parent.pid))
+
+    def test_session_only_in_nested_shell_leaves_outer_session_unchanged(self):
+        outer_dir, own_dir = self.start_in_nested_shell(outer_marked=False)
+        self.config.set_session_only(True)
+        # The own session starts as a copy of the inherited settings
+        self.assertEqual(self.saved_wd(own_dir), "/outer")
+        self.config.write("DX_CLI_WD", "/inner")
+        self.assertEqual(self.config.get_session_conf_dir(), own_dir)
+        self.assertEqual(self.saved_wd(own_dir), "/inner")
+        self.assertTrue(os.path.exists(os.path.join(own_dir, config.DXConfig.SESSION_ONLY_MARKER)))
+        self.assertEqual(self.saved_wd(outer_dir), "/outer")
+        self.assertFalse(os.path.exists(os.path.join(outer_dir, config.DXConfig.SESSION_ONLY_MARKER)))
+        self.assertFalse(os.path.exists(os.path.join(self.conf_dir, "DX_CLI_WD")))
+
+    def test_global_save_in_nested_shell_keeps_outer_session_only(self):
+        outer_dir, own_dir = self.start_in_nested_shell(outer_marked=True)
+        self.config.set_session_only(False)
+        self.config.write("DX_CLI_WD", "/inner")
+        self.assertEqual(self.saved_wd(own_dir), "/inner")
+        self.assertEqual(self.saved_wd(self.conf_dir), "/inner")
+        self.assertEqual(self.saved_wd(outer_dir), "/outer")
+        self.assertTrue(os.path.exists(os.path.join(outer_dir, config.DXConfig.SESSION_ONLY_MARKER)))
+
 class TestPrettyPrint(unittest.TestCase):
     def test_flatten_json_array(self):
         json_string = (
