@@ -100,16 +100,26 @@ class TestAgentDetection(unittest.TestCase):
             ("github-copilot-cli", "copilot"),
             ("cursor-cli", "cursor"),
             ("  Kiro  ", "kiro"),
+            # Claude Code sets the product, version and role joined by "_"
+            ("claude-code_2-1-326_agent", "claude-code"),
+            ("codex_1-0", "codex"),
+            ("devin_1-0", "other"),
         ]
         for value, label in cases:
             with self.subTest(value=value):
                 self.assertEqual(tokens({"AI_AGENT": value})[0], "ai-agent/" + label)
 
     def test_ai_agent_unknown_value_is_never_copied(self):
-        result = suffix({"AI_AGENT": "Evil/1.0 (x) injected"})
-        self.assertEqual(result, "ai-agent/other os/linux")
-        self.assertNotIn("evil", result.lower())
-        self.assertNotIn("injected", result)
+        for value in ("Evil/1.0 (x) injected", "Evil_claude-code injected"):
+            with self.subTest(value=value):
+                result = suffix({"AI_AGENT": value})
+                self.assertEqual(result, "ai-agent/other os/linux")
+                self.assertNotIn("evil", result.lower())
+                self.assertNotIn("injected", result)
+
+    def test_claude_code_ai_agent_with_host(self):
+        env = {"AI_AGENT": "claude-code_2-1-326_agent", "CLAUDECODE": "1", "TERM_PROGRAM": "vscode"}
+        self.assertEqual(suffix(env, system="Darwin"), "ai-agent/claude-code ai-host/vscode os/mac")
 
     def test_ai_agent_wins_over_inferred_agent(self):
         self.assertEqual(tokens({"AI_AGENT": "codex", "CLAUDECODE": "1"}), ["ai-agent/codex", "os/linux"])

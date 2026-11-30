@@ -89,7 +89,8 @@ _AGENTS = (
     ("goose", (_present("GOOSE_PROVIDER"),)),
 )
 
-# Values accepted in AI_AGENT, after trimming and lowercasing; anything else is "other".
+# Values accepted in AI_AGENT, after trimming, lowercasing and dropping anything from the
+# first "_" (Claude Code sets, for example, "claude-code_2-1-326_agent"); anything else is "other".
 _AI_AGENT_VALUES = {
     "claude": "claude-code",
     "claude-code": "claude-code",
@@ -144,7 +145,7 @@ def _token(field, label):
 def _detect_agent(env):
     ai_agent = (env.get("AI_AGENT") or "").strip().lower()
     if ai_agent:
-        return _AI_AGENT_VALUES.get(ai_agent, OTHER)
+        return _AI_AGENT_VALUES.get(ai_agent.split("_", 1)[0], OTHER)
     for label, signals in _AGENTS:
         if any(signal(env) for signal in signals):
             return label
