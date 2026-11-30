@@ -20,6 +20,7 @@ Categories for each release: Added, Changed, Deprecated, Removed, Fixed, Securit
 * `dx login` without `--token` uses the login in the current terminal only by default. On a terminal it asks first, and this terminal only is the default answer. Use `--save` to replace your saved login
 * `dx login --token` still saves globally by default, so scripts keep working. Use `--no-save` to keep the token in the current terminal only
 * `dx login --token` in `dx sh` saves the token only with `--save`
+* `dx login` in a shell started from another logged-in shell no longer replaces the login of that other shell
 
 ## [422.0] - beta
 
