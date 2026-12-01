@@ -1413,8 +1413,10 @@ def _get_user_new_args(args):
         user_new_args["middle"] = args.middle
     if args.token_duration is not None:
         token_duration_ms = normalize_timedelta(args.token_duration)
-        if token_duration_ms > 30 * 24 * 60 * 60 * 1000:
-            raise ValueError("--token-duration must be 30 days or less")
+        # Mirrors the platform default security policy provisionedUserActivationExpiresAfter (14 days);
+        # the server also clamps the value.
+        if token_duration_ms > 14 * 24 * 60 * 60 * 1000:
+            raise ValueError("--token-duration must be 14 days or less")
         else:
             user_new_args["tokenDuration"] = token_duration_ms
     if args.occupation is not None:
@@ -5829,7 +5831,7 @@ parser_new_user_user_opts.add_argument("--email", required=True, help="Email add
 parser_new_user_user_opts.add_argument("--first", help="First name")
 parser_new_user_user_opts.add_argument("--middle", help="Middle name")
 parser_new_user_user_opts.add_argument("--last", help="Last name")
-parser_new_user_user_opts.add_argument("--token-duration", help='Time duration for which the newly generated auth token for the new user will be valid (default 30 days; max 30 days). An integer will be interpreted as seconds; you can append a suffix (s, m, h, d) to indicate different units (e.g. "--token-duration 10m" to indicate 10 minutes).')
+parser_new_user_user_opts.add_argument("--token-duration", help='Time duration for which the newly generated auth token for the new user will be valid (default 14 days; max 14 days). An integer will be interpreted as seconds; you can append a suffix (s, m, h, d) to indicate different units (e.g. "--token-duration 10m" to indicate 10 minutes).')
 parser_new_user_user_opts.add_argument("--occupation", help="Occupation")
 parser_new_user_user_opts.add_argument("--on-behalf-of", help="On behalf of which org is the account provisioned")
 parser_new_user_org_opts = parser_new_user.add_argument_group("Org options", "Optionally invite the new user to an org with the specified parameters")
