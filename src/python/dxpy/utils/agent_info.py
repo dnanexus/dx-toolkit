@@ -18,7 +18,10 @@
 Best-effort detection of the AI coding agent, if any, driving the current
 process, reported as product tokens appended to the dxpy User-Agent::
 
-    ai-agent/<label> ai-host/<label> ai-provider/<label> os/<label>
+    ai-agent/<label> ai-host/<label> ai-provider/<label>
+
+The operating system is not reported here, since the base User-Agent already
+includes the platform.
 
 Every label comes from the fixed lists below. Signals are only checked for
 presence or compared with a fixed value; no environment text is ever copied
@@ -28,7 +31,6 @@ into a token. The information is client-reported and non-authoritative.
 from __future__ import print_function, unicode_literals, division, absolute_import
 
 import os
-import platform
 
 OPT_OUT_VAR = "DX_USER_AGENT_NO_AGENT_INFO"
 MAX_SUFFIX_LENGTH = 128
@@ -36,7 +38,6 @@ MAX_SUFFIX_LENGTH = 128
 FIELD_AGENT = "ai-agent"
 FIELD_HOST = "ai-host"
 FIELD_PROVIDER = "ai-provider"
-FIELD_OS = "os"
 
 OTHER = "other"
 
@@ -131,12 +132,6 @@ _PROVIDERS = (
     ("copilot", _detected("copilot")),
 )
 
-_OPERATING_SYSTEMS = {
-    "Darwin": "mac",
-    "Windows": "windows",
-    "Linux": "linux",
-}
-
 
 def _token(field, label):
     return field + "/" + label
@@ -152,13 +147,12 @@ def _detect_agent(env):
     return None
 
 
-def detect_agent_tokens(environ=None, system=None):
+def detect_agent_tokens(environ=None):
     '''
     :param environ: environment to inspect; defaults to ``os.environ``
-    :param system: operating system name as returned by ``platform.system()``; defaults to the current one
     :returns: ordered list of ``field/label`` tokens, empty when no agent is detected
 
-    Each field reports at most one label, the first match. Host, provider and OS
+    Each field reports at most one label, the first match. Host and provider
     tokens are only reported alongside an agent token.
     '''
     env = os.environ if environ is None else environ
@@ -182,15 +176,10 @@ def detect_agent_tokens(environ=None, system=None):
             tokens.append(_token(FIELD_PROVIDER, label))
             break
 
-    # Add OS token
-    os_label = _OPERATING_SYSTEMS.get(platform.system() if system is None else system)
-    if os_label:
-        tokens.append(_token(FIELD_OS, os_label))
-
     return tokens
 
 
-def agent_user_agent_suffix(environ=None, system=None):
+def agent_user_agent_suffix(environ=None):
     '''
     :returns: space-separated agent tokens to append to the User-Agent, or ``""``
 
@@ -203,7 +192,7 @@ def agent_user_agent_suffix(environ=None, system=None):
         return ""
 
     suffix = ""
-    for token in detect_agent_tokens(env, system=system):
+    for token in detect_agent_tokens(env):
         candidate = token if not suffix else suffix + " " + token
         if len(candidate) > MAX_SUFFIX_LENGTH:
             break

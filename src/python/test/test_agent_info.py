@@ -26,15 +26,15 @@ from unittest import mock
 from dxpy.utils import agent_info
 from dxpy.utils.agent_info import agent_user_agent_suffix, detect_agent_tokens
 
-LABEL_TOKEN = re.compile(r"^(ai-agent|ai-host|ai-provider|os)/[a-z0-9.-]+$")
+LABEL_TOKEN = re.compile(r"^(ai-agent|ai-host|ai-provider)/[a-z0-9.-]+$")
 
 
-def tokens(env, system="Linux"):
-    return detect_agent_tokens(env, system=system)
+def tokens(env):
+    return detect_agent_tokens(env)
 
 
-def suffix(env, system="Linux"):
-    return agent_user_agent_suffix(env, system=system)
+def suffix(env):
+    return agent_user_agent_suffix(env)
 
 
 class TestAgentDetection(unittest.TestCase):
@@ -85,11 +85,10 @@ class TestAgentDetection(unittest.TestCase):
         self.assertEqual(tokens({"COPILOT_GITHUB_TOKEN": "secret"}), [])
 
     def test_only_first_agent_is_reported(self):
-        self.assertEqual(tokens({"CLAUDECODE": "1", "CODEX_CI": "1", "GEMINI_CLI": "1"}),
-                         ["ai-agent/claude-code", "os/linux"])
+        self.assertEqual(tokens({"CLAUDECODE": "1", "CODEX_CI": "1", "GEMINI_CLI": "1"}), ["ai-agent/claude-code"])
 
     def test_amp_wins_over_claude_code(self):
-        self.assertEqual(tokens({"AGENT": "amp", "CLAUDECODE": "1"}), ["ai-agent/amp", "os/linux"])
+        self.assertEqual(tokens({"AGENT": "amp", "CLAUDECODE": "1"}), ["ai-agent/amp"])
 
     def test_ai_agent_known_values(self):
         cases = [
@@ -113,17 +112,17 @@ class TestAgentDetection(unittest.TestCase):
         for value in ("Evil/1.0 (x) injected", "Evil_claude-code injected"):
             with self.subTest(value=value):
                 result = suffix({"AI_AGENT": value})
-                self.assertEqual(result, "ai-agent/other os/linux")
+                self.assertEqual(result, "ai-agent/other")
                 self.assertNotIn("evil", result.lower())
                 self.assertNotIn("injected", result)
 
     def test_claude_code_ai_agent_with_host(self):
         env = {"AI_AGENT": "claude-code_2-1-326_agent", "CLAUDECODE": "1", "TERM_PROGRAM": "vscode"}
-        self.assertEqual(suffix(env, system="Darwin"), "ai-agent/claude-code ai-host/vscode os/mac")
+        self.assertEqual(suffix(env), "ai-agent/claude-code ai-host/vscode")
 
     def test_ai_agent_wins_over_inferred_agent(self):
-        self.assertEqual(tokens({"AI_AGENT": "codex", "CLAUDECODE": "1"}), ["ai-agent/codex", "os/linux"])
-        self.assertEqual(tokens({"AI_AGENT": "unknown", "CLAUDECODE": "1"}), ["ai-agent/other", "os/linux"])
+        self.assertEqual(tokens({"AI_AGENT": "codex", "CLAUDECODE": "1"}), ["ai-agent/codex"])
+        self.assertEqual(tokens({"AI_AGENT": "unknown", "CLAUDECODE": "1"}), ["ai-agent/other"])
 
     def test_empty_ai_agent_is_ignored(self):
         self.assertEqual(tokens({"AI_AGENT": "  "}), [])
@@ -140,7 +139,7 @@ class TestAgentDetection(unittest.TestCase):
         for env, label in cases:
             with self.subTest(env=env):
                 env = dict(env, CLAUDECODE="1")
-                self.assertEqual(tokens(env), ["ai-agent/claude-code", "ai-host/" + label, "os/linux"])
+                self.assertEqual(tokens(env), ["ai-agent/claude-code", "ai-host/" + label])
 
     def test_only_first_host_is_reported(self):
         env = {"CLAUDECODE": "1", "TERM_PROGRAM": "vscode", "TERMINAL_EMULATOR": "JetBrains-JediTerm"}
@@ -149,18 +148,18 @@ class TestAgentDetection(unittest.TestCase):
     def test_providers(self):
         self.assertIn("ai-provider/bedrock", tokens({"CLAUDECODE": "1", "CLAUDE_CODE_USE_BEDROCK": "1"}))
         self.assertIn("ai-provider/vertex", tokens({"CLAUDECODE": "1", "CLAUDE_CODE_USE_VERTEX": "1"}))
-        self.assertEqual(tokens({"COPILOT_AGENT": "1"}), ["ai-agent/copilot", "ai-provider/copilot", "os/linux"])
+        self.assertEqual(tokens({"COPILOT_AGENT": "1"}), ["ai-agent/copilot", "ai-provider/copilot"])
         self.assertNotIn("ai-provider/bedrock", tokens({"CLAUDECODE": "1", "CLAUDE_CODE_USE_BEDROCK": "0"}))
 
     def test_only_first_provider_is_reported(self):
         env = {"CLAUDECODE": "1", "COPILOT_AGENT": "1", "CLAUDE_CODE_USE_BEDROCK": "1", "CLAUDE_CODE_USE_VERTEX": "1"}
         self.assertEqual([t for t in tokens(env) if t.startswith("ai-provider/")], ["ai-provider/bedrock"])
 
-    def test_operating_systems(self):
-        for system, label in (("Darwin", "mac"), ("Windows", "windows"), ("Linux", "linux")):
-            with self.subTest(system=system):
-                self.assertEqual(tokens({"CLAUDECODE": "1"}, system=system)[-1], "os/" + label)
-        self.assertEqual(tokens({"CLAUDECODE": "1"}, system="FreeBSD"), ["ai-agent/claude-code"])
+    def test_operating_system_is_not_reported(self):
+        # The base User-Agent already includes the platform
+        for system in ("Darwin", "Windows", "Linux"):
+            with self.subTest(system=system), mock.patch("platform.system", return_value=system):
+                self.assertEqual(tokens({"CLAUDECODE": "1"}), ["ai-agent/claude-code"])
 
     def test_nothing_without_an_agent(self):
         env = {"TERM_PROGRAM": "vscode", "CLAUDE_CODE_USE_BEDROCK": "1", "TERMINAL_EMULATOR": "JetBrains-JediTerm"}
@@ -169,8 +168,7 @@ class TestAgentDetection(unittest.TestCase):
 
     def test_full_order(self):
         env = {"CLAUDECODE": "1", "TERM_PROGRAM": "vscode", "CLAUDE_CODE_USE_BEDROCK": "1"}
-        self.assertEqual(suffix(env, system="Darwin"),
-                         "ai-agent/claude-code ai-host/vscode ai-provider/bedrock os/mac")
+        self.assertEqual(suffix(env), "ai-agent/claude-code ai-host/vscode ai-provider/bedrock")
 
     def test_opt_out(self):
         env = {"CLAUDECODE": "1", "DX_USER_AGENT_NO_AGENT_INFO": "1"}
@@ -195,7 +193,6 @@ class TestAgentDetection(unittest.TestCase):
         labels.update(label for label, _ in agent_info._AGENTS)
         labels.update(label for label, _ in agent_info._HOSTS)
         labels.update(label for label, _ in agent_info._PROVIDERS)
-        labels.update(agent_info._OPERATING_SYSTEMS.values())
         for label in labels:
             self.assertRegex(label, r"^[a-z0-9.-]+$")
 
