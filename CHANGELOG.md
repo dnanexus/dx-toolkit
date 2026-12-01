@@ -8,6 +8,7 @@ Categories for each release: Added, Changed, Deprecated, Removed, Fixed, Securit
 
 ### Changed
 
+* `dx new user --token-duration`: client-side maximum and help text updated from 30 days to 14 days to match the platform's account activation link expiration
 * Updated dependencies in dxpy
   * Bumped `urllib3` from `<2.8.0` to `<2.9.0`
 
