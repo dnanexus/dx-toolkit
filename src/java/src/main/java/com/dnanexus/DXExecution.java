@@ -16,11 +16,16 @@
 
 package com.dnanexus;
 
+import java.util.Arrays;
+import java.util.Collection;
 import java.util.Date;
+import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
+import com.fasterxml.jackson.annotation.JsonInclude;
+import com.fasterxml.jackson.annotation.JsonInclude.Include;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.google.common.annotations.VisibleForTesting;
@@ -74,8 +79,12 @@ public abstract class DXExecution extends DXObject {
          * Returns the date at which the execution was created.
          *
          * @return the execution's creation date
+         *
+         * @throws IllegalStateException if creation time was not retrieved with the describe call
          */
         public Date getCreationDate() {
+            Preconditions.checkState(describeOutput.created != null,
+                    "creation time is not accessible because it was not retrieved with the describe call");
             return new Date(describeOutput.created);
         }
 
@@ -159,8 +168,13 @@ public abstract class DXExecution extends DXObject {
          * Returns the date at which the execution was last modified.
          *
          * @return the execution's modification date
+         *
+         * @throws IllegalStateException if modification time was not retrieved with the describe
+         *         call
          */
         public Date getModifiedDate() {
+            Preconditions.checkState(describeOutput.modified != null,
+                    "modification time is not accessible because it was not retrieved with the describe call");
             return new Date(describeOutput.modified);
         }
 
@@ -205,9 +219,8 @@ public abstract class DXExecution extends DXObject {
          * @return output object or null
          */
         public <T> T getOutput(Class<T> outputClass) {
-            // TODO: the same treatment here with IllegalStateException should be given to all
-            // fields, although the bindings do not yet allow supplying describe options that would
-            // turn off those fields.
+            // TODO: the same treatment with IllegalStateException should be given to the remaining
+            // fields that may be missing when describe options turn them off.
             if (describeOutput.output == null) {
                 throw new IllegalStateException(
                         "output is not available because it was not retrieved with the describe call");
@@ -248,8 +261,12 @@ public abstract class DXExecution extends DXObject {
          * Returns the project in which this execution was run.
          *
          * @return project
+         *
+         * @throws IllegalStateException if project was not retrieved with the describe call
          */
         public DXProject getProject() {
+            Preconditions.checkState(describeOutput.project != null,
+                    "project is not accessible because it was not retrieved with the describe call");
             return DXProject.getInstanceWithEnvironment(describeOutput.project, env);
         }
 
@@ -257,8 +274,12 @@ public abstract class DXExecution extends DXObject {
          * Returns the properties associated with the execution.
          *
          * @return Map of property keys and values
+         *
+         * @throws IllegalStateException if properties were not retrieved with the describe call
          */
         public Map<String, String> getProperties() {
+            Preconditions.checkState(describeOutput.properties != null,
+                    "properties is not accessible because it was not retrieved with the describe call");
             return ImmutableMap.copyOf(describeOutput.properties);
         }
 
@@ -268,8 +289,12 @@ public abstract class DXExecution extends DXObject {
          * analysis).
          *
          * @return root execution
+         *
+         * @throws IllegalStateException if root execution was not retrieved with the describe call
          */
         public DXExecution getRootExecution() {
+            Preconditions.checkState(describeOutput.rootExecution != null,
+                    "root execution is not accessible because it was not retrieved with the describe call");
             return DXExecution.getInstanceWithEnvironment(describeOutput.rootExecution, env);
         }
 
@@ -308,8 +333,12 @@ public abstract class DXExecution extends DXObject {
          * Returns the tags associated with the execution.
          *
          * @return List of tags
+         *
+         * @throws IllegalStateException if tags were not retrieved with the describe call
          */
         public List<String> getTags() {
+            Preconditions.checkState(describeOutput.tags != null,
+                    "tags is not accessible because it was not retrieved with the describe call");
             return ImmutableList.copyOf(describeOutput.tags);
         }
 
@@ -333,8 +362,12 @@ public abstract class DXExecution extends DXObject {
          * Returns the temporary workspace associated with the execution.
          *
          * @return temporary workspace
+         *
+         * @throws IllegalStateException if workspace was not retrieved with the describe call
          */
         public DXContainer getWorkspace() {
+            Preconditions.checkState(describeOutput.workspace != null,
+                    "workspace is not accessible because it was not retrieved with the describe call");
             return DXContainer.getInstanceWithEnvironment(describeOutput.workspace, env);
         }
 
@@ -413,6 +446,125 @@ public abstract class DXExecution extends DXObject {
         protected JsonNode originalInput;
         @JsonProperty
         protected JsonNode output;
+    }
+
+    /**
+     * Configuration options controlling which fields a describe call on an execution returns
+     * ({@literal e.g.} the describe output attached to each result of a find executions call).
+     *
+     * <p>
+     * Caveats:
+     * </p>
+     * <ul>
+     * <li>Without a class constraint ({@code withClassJob()} or {@code withClassAnalysis()} on the
+     * find request), the same options are sent for both jobs and analyses, and the platform
+     * behavior for a class-specific field (for example {@code function} or {@code originJob}) is
+     * not documented. Add a class constraint when requesting such fields.</li>
+     * <li>Some accessors on the resulting {@link Describe} (for example {@code getCreationDate},
+     * {@code getProject}, {@code getTags}, {@code getInput} and {@code getOutput}) throw
+     * {@link IllegalStateException} when the corresponding field was not requested. Others (for
+     * example {@code getName}, {@code getState}, {@code getParentJob} and {@code getStartDate})
+     * return {@code null}, so a {@code null} result can also mean that the field was not
+     * requested.</li>
+     * </ul>
+     *
+     * <p>
+     * Examples:
+     * </p>
+     *
+     * <pre>
+     * DescribeOptions.get().withCustomFields("id", "name", "state")<br>
+     * DescribeOptions.get().withDefaultFields(true).withIo(false)
+     * </pre>
+     */
+    @JsonInclude(Include.NON_NULL)
+    public static class DescribeOptions {
+        /**
+         * Returns a default instance of {@code DescribeOptions} that does not set any option, so
+         * the platform defaults apply.
+         *
+         * @return a newly initialized {@code DescribeOptions} object
+         */
+        public static DescribeOptions get() {
+            return new DescribeOptions();
+        }
+
+        @JsonProperty
+        private final Map<String, Boolean> fields;
+        @JsonProperty
+        private final Boolean defaultFields;
+        @JsonProperty
+        private final Boolean io;
+
+        private DescribeOptions() {
+            this(null, null, null);
+        }
+
+        private DescribeOptions(Map<String, Boolean> fields, Boolean defaultFields, Boolean io) {
+            this.fields = fields;
+            this.defaultFields = defaultFields;
+            this.io = io;
+        }
+
+        /**
+         * Returns a {@code DescribeOptions} that behaves like the current one, except that the
+         * specified fields are requested. This replaces any fields set by an earlier call, and
+         * duplicate names are ignored.
+         *
+         * @param fieldNames API fields to be included
+         *
+         * @return a new {@code DescribeOptions} object
+         *
+         * @throws NullPointerException if {@code fieldNames} or any of its elements is null
+         */
+        public DescribeOptions withCustomFields(String... fieldNames) {
+            Preconditions.checkNotNull(fieldNames);
+            return this.withCustomFields(Arrays.asList(fieldNames));
+        }
+
+        /**
+         * Returns a {@code DescribeOptions} that behaves like the current one, except that the
+         * fields in the specified collection are requested. This replaces any fields set by an
+         * earlier call, and duplicate names are ignored.
+         *
+         * @param fieldNames collection of API fields to be included
+         *
+         * @return a new {@code DescribeOptions} object
+         *
+         * @throws NullPointerException if {@code fieldNames} or any of its elements is null
+         */
+        public DescribeOptions withCustomFields(Collection<? extends String> fieldNames) {
+            Preconditions.checkNotNull(fieldNames);
+            Map<String, Boolean> fieldMap = new LinkedHashMap<String, Boolean>();
+            for (String fieldName : fieldNames) {
+                fieldMap.put(Preconditions.checkNotNull(fieldName), true);
+            }
+            return new DescribeOptions(ImmutableMap.copyOf(fieldMap), this.defaultFields, this.io);
+        }
+
+        /**
+         * Returns a {@code DescribeOptions} that behaves like the current one, except that it sets
+         * whether the default set of describe fields is returned.
+         *
+         * @param defaultFields whether to return the default fields
+         *
+         * @return a new {@code DescribeOptions} object
+         */
+        public DescribeOptions withDefaultFields(boolean defaultFields) {
+            return new DescribeOptions(this.fields, defaultFields, this.io);
+        }
+
+        /**
+         * Returns a {@code DescribeOptions} that behaves like the current one, except that it sets
+         * whether the input and output fields are returned.
+         *
+         * @param io whether to return the input and output fields
+         *
+         * @return a new {@code DescribeOptions} object
+         */
+        public DescribeOptions withIo(boolean io) {
+            return new DescribeOptions(this.fields, this.defaultFields, io);
+        }
     }
 
     /**
@@ -519,8 +671,10 @@ public abstract class DXExecution extends DXObject {
      * <p>
      * This cached describe info is only available if this object appears in the result of a
      * {@link DXSearch#findExecutions()} call that specified
-     * {@link DXSearch.FindExecutionsRequestBuilder#includeDescribeOutput()}. The describe info that
-     * is returned reflects the state of the object at the time that the search was performed.
+     * {@link DXSearch.FindExecutionsRequestBuilder#includeDescribeOutput()} or
+     * {@link DXSearch.FindExecutionsRequestBuilder#includeDescribeOutput(DescribeOptions)}. The
+     * describe info that is returned reflects the state of the object at the time that the search
+     * was performed.
      * </p>
      *
      * @return a {@code Describe} containing the execution's metadata

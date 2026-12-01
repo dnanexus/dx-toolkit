@@ -6,10 +6,16 @@ Categories for each release: Added, Changed, Deprecated, Removed, Fixed, Securit
 
 ## Unreleased
 
+### Added
+
+* Java bindings: `DXSearch.FindExecutionsRequestBuilder.includeDescribeOutput(DXExecution.DescribeOptions)` to choose which describe fields are returned for jobs and analyses (`withCustomFields`, `withDefaultFields`, `withIo`)
+
 ### Changed
 
 * Updated dependencies in dxpy
   * Bumped `urllib3` from `<2.8.0` to `<2.9.0`
+
+* Java bindings: `DXExecution.Describe` and `DXJob.Describe` accessors that previously threw `NullPointerException` when a field was missing from the describe output (`getCreationDate`, `getModifiedDate`, `getProject`, `getProperties`, `getTags`, `getRootExecution`, `getWorkspace`, `getOriginJob`, `getStateTransitions`) now throw `IllegalStateException` with a descriptive message
 
 ## [421.1] - beta
 
