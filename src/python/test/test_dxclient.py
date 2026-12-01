@@ -6884,6 +6884,28 @@ class TestDXClientNewProject(DXTestCase):
             project_id = run('dx new project --phi test_dx_create_project_with_phi')
 
 
+class TestDXClientNewUserTokenDurationOffline(unittest.TestCase):
+    def _args(self, token_duration):
+        from dxpy.scripts import dx
+        return dx.parser.parse_args(["new", "user", "--username", "u", "--email", "u@example.com",
+                                     "--token-duration", token_duration])
+
+    def test_rejects_more_than_14_days(self):
+        from dxpy.scripts import dx
+        with self.assertRaisesRegex(ValueError, "--token-duration must be 14 days or less"):
+            dx._get_user_new_args(self._args("15d"))
+
+    def test_accepts_exactly_14_days(self):
+        from dxpy.scripts import dx
+        self.assertEqual(dx._get_user_new_args(self._args("14d"))["tokenDuration"], 14 * 24 * 60 * 60 * 1000)
+
+    def test_help_says_14_days(self):
+        from dxpy.scripts import dx
+        help_text = " ".join(dx.parser_new_user.format_help().split())  # collapse argparse wrapping
+        self.assertIn("default 14 days; max 14 days", help_text)
+        self.assertNotIn("30 days", help_text)
+
+
 @unittest.skipUnless(testutil.TEST_ISOLATED_ENV and testutil.TEST_WITH_AUTHSERVER,
                      'skipping tests that require presence of test org and running authserver')
 class TestDXClientNewUser(DXTestCase):
@@ -7168,7 +7190,7 @@ class TestDXClientNewUser(DXTestCase):
             "8md",  # "md" is an invalid unit
             "8.5",  # float is an invalid input
             "8.5d",  # float with unit is an invalid input
-            "31d"  # longer than 30 days
+            "15d"  # longer than 14 days
         ]
 
         # test invalid inputs for token duration
