@@ -17,7 +17,7 @@ Categories for each release: Added, Changed, Deprecated, Removed, Fixed, Securit
 
 * Java bindings: `DXExecution.Describe` and `DXJob.Describe` accessors that previously threw `NullPointerException` when a field was missing from the describe output (`getCreationDate`, `getModifiedDate`, `getProject`, `getProperties`, `getTags`, `getRootExecution`, `getWorkspace`, `getOriginJob`, `getStateTransitions`) now throw `IllegalStateException` with a descriptive message
 
-## [421.0] - beta
+## [421.1] - beta
 
 ### Added
 
