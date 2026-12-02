@@ -475,9 +475,10 @@ class TestRunSsoFlow(unittest.TestCase):
             with self.assertRaises(sso.SSOUnavailable) as cm:
                 sso_login.run_sso_flow(AUTHSERVER, "0oa123", EXPIRES, prompt, output.append)
         self.assertEqual(str(cm.exception), 'Code-based SSO sign-in is disabled for your identity provider, and '
-                                            'browser-based sign-in is unavailable in this environment. Use the '
-                                            'Profile page on the DNAnexus website to create an API token, then run '
-                                            '"dx login --token" to log in with it.')
+                                            'browser-based sign-in is unavailable in this environment. Run '
+                                            '"dx login" in an environment with a graphical browser. If your identity '
+                                            'provider permits API tokens, you can instead create one on the Profile '
+                                            'page of the DNAnexus website, then run "dx login --token".')
         # The fallback notice, then the error: no sign-in link and no code prompt
         self.assertEqual(output, ["Could not start a local browser callback; using code-based sign-in."])
         prompt.assert_not_called()

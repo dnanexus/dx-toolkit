@@ -27,7 +27,7 @@ import platform
 import pytest
 import re
 import certifi
-from mock import patch
+from mock import Mock, patch
 
 from urllib3.exceptions import SSLError, NewConnectionError
 
@@ -2495,6 +2495,37 @@ class TestPrettyPrint(unittest.TestCase):
 class TestWarn(unittest.TestCase):
     def test_warn(self):
         warn("testing, one two three...")
+
+
+class TestAPIErrorResponses(unittest.TestCase):
+    def test_sso_enforced_error_is_permission_denied(self):
+        response = Mock(
+            status=403,
+            headers={"content-type": "application/json", "x-request-id": "request-id"},
+            data=json.dumps(
+                {
+                    "error": {
+                        "type": "SSOEnforcedError",
+                        "message": "SSO sign-in is required for this auth token.",
+                    }
+                }
+            ).encode("utf-8"),
+        )
+        pool_manager = Mock()
+        pool_manager.request.return_value = response
+
+        with patch.object(dxpy, "_get_pool_manager", return_value=pool_manager):
+            with self.assertRaises(dxpy.exceptions.SSOEnforcedError) as raised:
+                dxpy.DXHTTPRequest(
+                    "https://auth.dnanexus.com/system/newAuthToken",
+                    {},
+                    prepend_srv=False,
+                    auth=None,
+                    max_retries=0,
+                )
+
+        self.assertIsInstance(raised.exception, dxpy.exceptions.PermissionDenied)
+        pool_manager.request.assert_called_once()
 
 
 class TestHTTPResponses(testutil.DXTestCaseCompat):

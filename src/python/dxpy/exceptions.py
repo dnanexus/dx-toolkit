@@ -76,6 +76,9 @@ class InvalidAuthentication(DXAPIError):
 class PermissionDenied(DXAPIError):
     ''' Raised when the supplied credentials have insufficient permissions to perform this action. '''
 
+class SSOEnforcedError(PermissionDenied):
+    ''' Raised when an identity provider requires SSO sign-in for the requested authentication token. '''
+
 class SpendingLimitExceeded(DXAPIError):
     ''' Raised when the spending limit has been reached for the account that would be billed for this action. '''
 
