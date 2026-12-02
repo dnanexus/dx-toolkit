@@ -327,9 +327,10 @@ class TestInitializeCode(unittest.TestCase):
             with self.assertRaises(sso_login.SSOUnavailable) as cm:
                 sso_login.initialize_code(AUTHSERVER, "0oa123", "challenge")
         self.assertEqual(str(cm.exception), 'Code-based SSO sign-in is disabled for your identity provider, and '
-                                            'browser-based sign-in is unavailable in this environment. Use the '
-                                            'Profile page on the DNAnexus website to create an API token, then run '
-                                            '"dx login --token" to log in with it.')
+                                            'browser-based sign-in is unavailable in this environment. Run '
+                                            '"dx login" in an environment with a graphical browser. If your identity '
+                                            'provider permits API tokens, you can instead create one on the Profile '
+                                            'page of the DNAnexus website, then run "dx login --token".')
         request.assert_called_once()
 
     @parameterized.expand([
