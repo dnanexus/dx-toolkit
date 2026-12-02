@@ -276,13 +276,17 @@ class TestLoopbackListenerValidation(unittest.TestCase):
         try:
             connection.request(method, target, headers={"Host": host or self.authority})
             response = connection.getresponse()
-            response.read()
-            return response.status, dict(response.getheaders())
+            body = response.read().decode("utf-8")
+            return response.status, dict(response.getheaders()), body
         finally:
             connection.close()
 
     def request(self, target, host=None, method="GET"):
-        status, _headers = self.request_response(target, host=host, method=method)
+        status, _headers, _body = self.request_response(
+            target,
+            host=host,
+            method=method,
+        )
         return status
 
     def start_request(self, target, host=None, method="GET"):
@@ -315,34 +319,46 @@ class TestLoopbackListenerValidation(unittest.TestCase):
         self.listener.set_finalize_result(finalize_error)
         return callback, self.finish_request(thread, responses)
 
-    def assert_page_response(self, status, headers, expected_status):
+    def assert_page_response(self, status, headers, body, expected_status):
         self.assertEqual(status, expected_status)
         self.assertEqual(headers["Content-Type"], "text/html; charset=utf-8")
         self.assertEqual(headers["Cache-Control"], "no-store")
-        self.assertEqual(headers["Content-Security-Policy"], "default-src 'none'")
+        self.assertEqual(
+            headers["Content-Security-Policy"],
+            "default-src 'none'; style-src 'unsafe-inline'; "
+            "base-uri 'none'; form-action 'none'; frame-ancestors 'none'",
+        )
         self.assertEqual(headers["Referrer-Policy"], "no-referrer")
-        self.assertGreater(int(headers["Content-Length"]), 0)
+        self.assertEqual(headers["X-Content-Type-Options"], "nosniff")
+        self.assertEqual(int(headers["Content-Length"]), len(body.encode("utf-8")))
+        self.assertIn("<title>DNAnexus login</title>", body)
 
     def test_valid_code_is_normalized_and_queued(self):
         self.listener.set_expected_state("sess123")
 
-        callback, (status, _headers) = self.accept_request(
+        callback, (status, _headers, body) = self.accept_request(
             "/callback?code=abcd-2345&state=sess123",
         )
         self.assertEqual(status, 200)
         self.assertEqual(callback, ("ABCD2345", None))
         self.normalizer.assert_called_once_with("abcd-2345")
+        self.assertIn("<h1>You are now logged in</h1>", body)
+        self.assertIn("Login completed successfully.", body)
 
     def test_valid_error_is_queued_without_normalization(self):
         self.listener.set_expected_state("sess123")
 
-        callback, (status, _headers) = self.accept_request(
+        callback, (status, _headers, body) = self.accept_request(
             "/callback?error=Access+denied&state=sess123",
-            finalize_error="Access denied",
+            finalize_error='Access <denied> & "retry"',
         )
         self.assertEqual(status, 200)
         self.assertEqual(callback, (None, "Access denied"))
         self.normalizer.assert_not_called()
+        self.assertIn("<h1>Login has failed</h1>", body)
+        self.assertIn("Something went wrong while logging in to your account.", body)
+        self.assertIn("Access &lt;denied&gt; &amp; &quot;retry&quot;", body)
+        self.assertNotIn('Access <denied> & "retry"', body)
 
     # To make sure that we dont leak one time code to the terminal
     def test_callback_request_is_not_logged_to_stderr(self):
@@ -350,7 +366,7 @@ class TestLoopbackListenerValidation(unittest.TestCase):
         captured = io.StringIO()
 
         with patch("sys.stderr", new=captured):
-            callback, (status, _headers) = self.accept_request(
+            callback, (status, _headers, _body) = self.accept_request(
                 "/callback?code=abcd-2345&state=sess123",
             )
 
@@ -369,7 +385,7 @@ class TestLoopbackListenerValidation(unittest.TestCase):
         with self.assertRaisesRegex(RuntimeError, "already been set"):
             self.listener.set_finalize_result("failed")
 
-        status, _headers = self.finish_request(thread, responses)
+        status, _headers, _body = self.finish_request(thread, responses)
         self.assertEqual(status, 200)
 
     def test_close_releases_callback_waiting_for_finalize(self):
@@ -382,7 +398,7 @@ class TestLoopbackListenerValidation(unittest.TestCase):
 
         self.listener.close()
 
-        status, _headers = self.finish_request(thread, responses)
+        status, _headers, _body = self.finish_request(thread, responses)
         self.assertEqual(status, 200)
 
     def test_invalid_code_is_rejected_without_queueing(self):
@@ -400,7 +416,7 @@ class TestLoopbackListenerValidation(unittest.TestCase):
         self.listener.set_expected_state("sess123")
 
         self.assertEqual(self.request("/wrong?code=ABCD2345&state=sess123"), 404)
-        callback, (status, _headers) = self.accept_request(
+        callback, (status, _headers, _body) = self.accept_request(
             "/callback?code=ABCD2345&state=sess123",
         )
         self.assertEqual(status, 200)
@@ -413,7 +429,7 @@ class TestLoopbackListenerValidation(unittest.TestCase):
             self.request("/callback?code=ABCD2345&state=sess123", host="localhost:1234"),
             400,
         )
-        callback, (status, _headers) = self.accept_request(
+        callback, (status, _headers, _body) = self.accept_request(
             "/callback?code=ABCD2345&state=sess123",
         )
         self.assertEqual(status, 200)
@@ -422,7 +438,7 @@ class TestLoopbackListenerValidation(unittest.TestCase):
     def test_only_first_valid_callback_is_accepted(self):
         self.listener.set_expected_state("sess123")
 
-        callback, (status, _headers) = self.accept_request(
+        callback, (status, _headers, _body) = self.accept_request(
             "/callback?code=ABCD2345&state=sess123",
         )
         self.assertEqual(status, 200)
@@ -445,21 +461,24 @@ class TestLoopbackListenerValidation(unittest.TestCase):
         ]
         for method, target, expected_status in rejected_requests:
             with self.subTest(method=method, target=target):
-                status, headers = self.request_response(target, method=method)
-                self.assert_page_response(status, headers, expected_status)
+                status, headers, body = self.request_response(target, method=method)
+                self.assert_page_response(status, headers, body, expected_status)
+                self.assertIn("<h1>Login has failed</h1>", body)
                 if method == "POST":
                     self.assertEqual(headers["Allow"], "GET")
 
-        callback, (status, headers) = self.accept_request(
+        callback, (status, headers, body) = self.accept_request(
             "/callback?code=ABCD2345&state=sess123",
         )
-        self.assert_page_response(status, headers, 200)
+        self.assert_page_response(status, headers, body, 200)
+        self.assertIn("<h1>You are now logged in</h1>", body)
         self.assertEqual(callback, ("ABCD2345", None))
 
-        status, headers = self.request_response(
+        status, headers, body = self.request_response(
             "/callback?error=Access+denied&state=sess123",
         )
-        self.assert_page_response(status, headers, 409)
+        self.assert_page_response(status, headers, body, 409)
+        self.assertIn("<h1>Login has failed</h1>", body)
 
     def test_state_must_be_set_and_match(self):
         target = "/callback?code=ABCD2345&state=sess123"
@@ -468,7 +487,7 @@ class TestLoopbackListenerValidation(unittest.TestCase):
         self.listener.set_expected_state("different")
         self.assertEqual(self.request(target), 400)
         self.listener.set_expected_state("sess123")
-        callback, (status, _headers) = self.accept_request(target)
+        callback, (status, _headers, _body) = self.accept_request(target)
         self.assertEqual(status, 200)
         self.assertEqual(callback, ("ABCD2345", None))
 
