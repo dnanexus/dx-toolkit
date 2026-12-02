@@ -34,6 +34,110 @@ from http import HTTPStatus
 from urllib.parse import parse_qs, urlsplit
 
 
+_HTML_TEMPLATE = """<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DNAnexus login</title>
+  <style>
+    * {{
+      box-sizing: border-box;
+    }}
+    html, body {{
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      min-height: 100vh;
+      background: #F6F7FA;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }}
+    .ribbon {{
+      display: flex;
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+    }}
+    .ribbon span {{
+      flex: 1;
+    }}
+    .ribbon .navy   {{ background: #121249; }}
+    .ribbon .blue   {{ background: #18ADF1; }}
+    .ribbon .green  {{ background: #61BA00; }}
+    .ribbon .yellow {{ background: #FFDC04; }}
+    .content {{
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      width: 316px;
+      max-width: calc(100% - 32px);
+      text-align: center;
+    }}
+    h1 {{
+      margin: 0;
+      font-family:
+        Lato, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-weight: 700;
+      font-size: 20px;
+      line-height: 32px;
+      color: #121249;
+    }}
+    p {{
+      margin: 16px 0 0;
+      font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+      font-weight: 400;
+      font-size: 14px;
+      line-height: 20px;
+      color: #505050;
+      white-space: pre-line;
+    }}
+    p + p {{
+      margin-top: 20px;
+    }}
+  </style>
+</head>
+<body>
+  <div class="ribbon" aria-hidden="true">
+    <span class="navy"></span>
+    <span class="blue"></span>
+    <span class="green"></span>
+    <span class="yellow"></span>
+  </div>
+  <main class="content">
+    <h1>{heading}</h1>
+    {paragraphs}
+  </main>
+</body>
+</html>
+"""
+
+_SUCCESS_HEADING = "You are now logged in"
+_SUCCESS_MESSAGE = (
+    "You have successfully logged in to your account.\n"
+    "You can close this tab and return to your terminal."
+)
+_ERROR_HEADING = "Login has failed"
+_ERROR_MESSAGE = (
+    "Something went wrong while logging in to your account. Please try again later."
+)
+
+
+def _render_browser_page(heading, paragraphs):
+    rendered_paragraphs = "\n    ".join(
+        "<p>{}</p>".format(escape(paragraph))
+        for paragraph in paragraphs
+        if paragraph
+    )
+    return _HTML_TEMPLATE.format(
+        heading=escape(heading),
+        paragraphs=rendered_paragraphs,
+    ).encode("utf-8")
+
+
 class _CallbackRequestError(Exception):
     def __init__(self, status):
         super().__init__()
@@ -131,13 +235,13 @@ class _LoopbackRequestHandler(BaseHTTPRequestHandler):
         if target.path == "/callback":
             self._handle_callback(target)
         else:
-            self._send_browser_response(
+            self._send_error_page(
                 HTTPStatus.NOT_FOUND,
                 "The requested sign-in callback was not found. Return to your terminal.",
             )
 
     def do_POST(self):
-        self._send_browser_response(
+        self._send_error_page(
             HTTPStatus.METHOD_NOT_ALLOWED,
             "This sign-in callback only accepts GET requests. Return to your terminal.",
             headers=(("Allow", "GET"),),
@@ -150,13 +254,13 @@ class _LoopbackRequestHandler(BaseHTTPRequestHandler):
                 self.headers.get_all("Host", []),
             )
         except _CallbackRequestError as error:
-            self._send_browser_response(
+            self._send_error_page(
                 error.status,
                 "The sign-in callback was invalid. Return to your terminal.",
             )
             return
         except _CallbackAlreadyReceived:
-            self._send_browser_response(
+            self._send_error_page(
                 HTTPStatus.CONFLICT,
                 "This sign-in response was already received. Return to your terminal.",
             )
@@ -167,25 +271,38 @@ class _LoopbackRequestHandler(BaseHTTPRequestHandler):
                 "Login completed successfully. "
                 "You may now close this tab and return to your terminal."
             )
+            self._send_success_page(message)
         else:
             message = "Login failed: {}. Return to your terminal.".format(error.rstrip("."))
-        self._send_browser_response(HTTPStatus.OK, message)
+            self._send_error_page(HTTPStatus.OK, message)
 
     # This temporary local response may later redirect the browser to a
     # polished frontend confirmation page.
-    def _send_browser_response(self, status, message, headers=()):
-        body = (
-            "<!doctype html>\n"
-            "<html lang=\"en\">\n"
-            "<head><meta charset=\"utf-8\"><title>DNAnexus login</title></head>\n"
-            "<body><p>{}</p></body>\n"
-            "</html>\n"
-        ).format(escape(message)).encode("utf-8")
+    def _send_success_page(self, message=None):
+        body = _render_browser_page(
+            _SUCCESS_HEADING,
+            (message or _SUCCESS_MESSAGE,),
+        )
+        self._send_html_response(HTTPStatus.OK, body)
+
+    def _send_error_page(self, status, message=None, headers=()):
+        body = _render_browser_page(
+            _ERROR_HEADING,
+            (_ERROR_MESSAGE, message),
+        )
+        self._send_html_response(status, body, headers)
+
+    def _send_html_response(self, status, body, headers=()):
         self.send_response(status)
         self.send_header("Content-Type", "text/html; charset=utf-8")
         self.send_header("Cache-Control", "no-store")
-        self.send_header("Content-Security-Policy", "default-src 'none'")
+        self.send_header(
+            "Content-Security-Policy",
+            "default-src 'none'; style-src 'unsafe-inline'; "
+            "base-uri 'none'; form-action 'none'; frame-ancestors 'none'",
+        )
         self.send_header("Referrer-Policy", "no-referrer")
+        self.send_header("X-Content-Type-Options", "nosniff")
         for name, value in headers:
             self.send_header(name, value)
         self.send_header("Content-Length", str(len(body)))
