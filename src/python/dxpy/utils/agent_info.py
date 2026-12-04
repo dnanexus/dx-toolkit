@@ -15,83 +15,115 @@
 #   under the License.
 
 '''
-Best-effort detection of the AI coding agent, if any, driving the current
-process, reported as product tokens appended to the dxpy User-Agent::
+Best-effort detection of the AI coding agent driving the current process,
+reported as a token appended to the dxpy User-Agent::
 
-    ai-agent/<label> ai-host/<label> ai-provider/<label>
+    ai-agent/<label>
 
-The operating system is not reported here, since the base User-Agent already
-includes the platform.
+The first match wins:
 
-Every label comes from the fixed lists below. Signals are only checked for
-presence or compared with a fixed value; no environment text is ever copied
-into a token. The information is client-reported and non-authoritative.
+1. a known agent name in ``AI_AGENT``
+2. a variable that a known agent sets
+3. a known agent name in a variable name without a skip word
+4. the ``AI_AGENT`` value itself, kept to a-z, 0-9, "." and "-"
+
+Names are compared as whole words, ignoring case. The information is
+client-reported and non-authoritative.
 '''
 
 from __future__ import print_function, unicode_literals, division, absolute_import
 
 import os
+import re
 
 OPT_OUT_VAR = "DX_USER_AGENT_NO_AGENT_INFO"
 MAX_SUFFIX_LENGTH = 128
+MAX_FREE_FORM_LENGTH = 32
 
 FIELD_AGENT = "ai-agent"
-FIELD_HOST = "ai-host"
-FIELD_PROVIDER = "ai-provider"
 
 OTHER = "other"
 
+# Variables any agent may set to name itself
+_UNIVERSAL_VARS = ("AI_AGENT",)
+
+_DISALLOWED = re.compile(r"[^a-z0-9.]+")
+
+
+def _words(text):
+    '''Lowercase words of *text*, for example ["my", "codex", "thread"] for "MY_Codex-thread"'''
+    return [word for word in _DISALLOWED.sub("-", text.lower()).split("-") if word]
+
+
+def _joined(words):
+    '''*words* as "-my-codex-thread-", so that "-codex-" matches whole words only'''
+    return "-" + "-".join(words) + "-"
+
+
+def _has_name(joined, name):
+    '''Whether *joined* has *name* as whole words, for example "claude-code" in
+    "-my-claude-code-agent-" or "-claudecode-agent-"'''
+    return "-" + name + "-" in joined or "-" + name.replace("-", "") + "-" in joined
+
+
+def _read(env):
+    '''Reads *env* once. Returns the values by lowercase name, and the joined names of the
+    non-empty variables, all of them and only those without a skip word.'''
+    values = {}
+    names, unskipped_names = [], []
+    for key, value in env.items():
+        lower = key.lower()
+        if value or lower not in values:
+            values[lower] = value
+        if not value:
+            continue
+        words = _words(key)
+        names.append(_joined(words))
+        if not _SKIP_WORDS.intersection(words):
+            unskipped_names.append(_joined(words))
+    # "|" keeps a match from spanning two names
+    return values, "|".join(names), "|".join(unskipped_names)
+
 
 def _present(name):
-    return lambda env: bool(env.get(name))
+    name = name.lower()
+    return lambda values, names: bool(values.get(name))
+
+
+def _contains(name):
+    '''A non-empty variable whose name has the words of *name* anywhere, for example
+    MY_CODEX_THREAD_ID_2 for "CODEX_THREAD_ID"'''
+    name = "-".join(_words(name))
+    return lambda values, names: _has_name(names, name)
 
 
 def _equals(name, value):
-    return lambda env: env.get(name) == value
+    name, value = name.lower(), value.lower()
+    return lambda values, names: (values.get(name) or "").lower() == value
 
 
-def _equals_ignore_case(name, value):
-    return lambda env: (env.get(name) or "").lower() == value
-
-
-def _contains_ignore_case(name, value):
-    return lambda env: value in (env.get(name) or "").lower()
-
-
-def _all(*checks):
-    return lambda env: all(check(env) for check in checks)
-
-
-def _any(*checks):
-    return lambda env: any(check(env) for check in checks)
-
-
-def _detected(agent):
-    return lambda env: _detect_agent(env) == agent
-
-
-# (label, signals); checked in order after AI_AGENT, and the first label with a
-# matching signal wins. Amp also sets CLAUDECODE, so it must come before claude-code.
+# (label, signals), checked in order. Amp also sets CLAUDECODE, so it comes before claude-code.
+# Product-name signals stay exact, so that settings such as CLAUDE_CODE_USE_BEDROCK do not count.
 _AGENTS = (
-    ("amp", (_equals("AGENT", "amp"), _present("AMP_CURRENT_THREAD_ID"))),
-    ("claude-code",  (_present("CLAUDECODE"), _present("CLAUDE_CODE"), _present("CLAUDE_CODE_IS_COWORK"))),
-    ("codex", (_present("CODEX_THREAD_ID"), _present("CODEX_CI"), _present("CODEX_SANDBOX"))),
-    ("gemini", (_present("GEMINI_CLI"),)),
-    ("antigravity", (_present("ANTIGRAVITY_AGENT"),)),
-    ("cursor", (_present("CURSOR_AGENT"), _equals("CURSOR_EXTENSION_HOST_ROLE", "agent-exec"))),
-    ("copilot", (_present("COPILOT_AGENT"), _present("COPILOT_CLI"), _present("COPILOT_MODEL"),
-                 _present("COPILOT_ALLOW_ALL"))),
-    ("opencode", (_present("OPENCODE"), _present("OPENCODE_CLIENT"))),
-    ("augment", (_present("AUGMENT_AGENT"),)),
-    ("qoder", (_present("QODER_AGENT"),)),
+    ("amp", (_contains("AMP_CURRENT_THREAD_ID"),)),
+    ("claude-code",  (_present("CLAUDECODE"), _present("CLAUDE_CODE"), _contains("CLAUDE_CODE_IS_COWORK"))),
+    ("codex", (_contains("CODEX_THREAD_ID"), _contains("CODEX_CI"), _contains("CODEX_SANDBOX"))),
+    ("gemini", (_contains("GEMINI_CLI"),)),
+    ("antigravity", (_contains("ANTIGRAVITY_AGENT"),)),
+    ("cursor", (_contains("CURSOR_AGENT"), _equals("CURSOR_EXTENSION_HOST_ROLE", "agent-exec"))),
+    ("copilot", (_contains("COPILOT_AGENT"), _contains("COPILOT_CLI"), _contains("COPILOT_MODEL"),
+                 _contains("COPILOT_ALLOW_ALL"))),
+    ("opencode", (_present("OPENCODE"), _contains("OPENCODE_CLIENT"))),
+    ("augment", (_contains("AUGMENT_AGENT"),)),
+    ("qoder", (_contains("QODER_AGENT"),)),
     ("windsurf", (_equals("WINDSURF_CASCADE_TERMINAL", "1"),)),
-    ("grok", (_present("GROK_SESSION_ID"), _present("GROK_AGENT"))),
-    ("replit", (_present("REPL_ID"),)),
-    ("goose", (_present("GOOSE_PROVIDER"),)),
+    ("kiro", (_contains("KIRO"),)),
+    ("grok", (_contains("GROK_SESSION_ID"), _contains("GROK_AGENT"))),
+    ("replit", (_contains("REPL_ID"),)),
+    ("goose", (_contains("GOOSE_PROVIDER"),)),
 )
 
-# Values accepted in AI_AGENT, after trimming, lowercasing and dropping anything from the
-# first "_" (Claude Code sets, for example, "claude-code_2-1-326_agent"); anything else is "other".
+# Known agent names and their labels, matched in AI_AGENT and in variable names
 _AI_AGENT_VALUES = {
     "claude": "claude-code",
     "claude-code": "claude-code",
@@ -112,89 +144,78 @@ _AI_AGENT_VALUES.update((label, label) for label in (
     "kiro", "qoder", "muse-code", "windsurf", "aider",
 ))
 
-# Checked in order; the first match wins. Cursor and Windsurf are VS Code forks whose
-# terminals may also set TERM_PROGRAM=vscode, so they must come before vscode.
-_HOSTS = (
-    ("cursor", _any(_equals("TERM_PROGRAM", "cursor"),
-                    _all(_equals("TERM_PROGRAM", "vscode"), _present("CURSOR_TRACE_ID")))),
-    ("windsurf", _any(_equals_ignore_case("TERM_PROGRAM", "windsurf"),
-                      _contains_ignore_case("VSCODE_GIT_ASKPASS_MAIN", "windsurf"))),
-    ("vscode", _equals("TERM_PROGRAM", "vscode")),
-    ("jetbrains", _equals("TERMINAL_EMULATOR", "JetBrains-JediTerm")),
-    ("kiro", _equals("TERM_PROGRAM", "kiro")),
-    ("eclipse", _any(_present("ECLIPSE_HOME"), _present("ECLIPSE_WORKSPACE"))),
-)
-
-# Checked in order; the first match wins.
-_PROVIDERS = (
-    ("bedrock", _equals("CLAUDE_CODE_USE_BEDROCK", "1")),
-    ("vertex", _equals("CLAUDE_CODE_USE_VERTEX", "1")),
-    ("copilot", _detected("copilot")),
-)
+# A variable name with one of these is not matched against known agent names, which keeps
+# out settings such as CLAUDE_CODE_USE_BEDROCK, GEMINI_API_KEY or CURSOR_TRACE_ID
+_SKIP_WORDS = frozenset((
+    "key", "token", "secret", "password", "auth", "credential", "credentials", "api",
+    "url", "use", "trace", "home", "path", "dir", "config", "host", "terminal",
+))
 
 
 def _token(field, label):
     return field + "/" + label
 
 
-def _detect_agent(env):
-    ai_agent = (env.get("AI_AGENT") or "").strip().lower()
-    if ai_agent:
-        return _AI_AGENT_VALUES.get(ai_agent.split("_", 1)[0], OTHER)
-    for label, signals in _AGENTS:
-        if any(signal(env) for signal in signals):
+def _universal_value(values):
+    for name in _UNIVERSAL_VARS:
+        value = (values.get(name.lower()) or "").strip()
+        if value:
+            return value
+    return ""
+
+
+def _find_known_name(joined):
+    for name, label in _AI_AGENT_VALUES.items():
+        if _has_name(joined, name):
             return label
+    return None
+
+
+def _free_form_label(value):
+    label = "-".join(_words(value))[:MAX_FREE_FORM_LENGTH].strip("-.")
+    return label or OTHER
+
+
+def _detect_agent(env):
+    values, names, unskipped_names = _read(env)
+    universal = _universal_value(values)
+    label = _find_known_name(_joined(_words(universal)))
+    if label is not None:
+        return label
+    for label, signals in _AGENTS:
+        if any(signal(values, names) for signal in signals):
+            return label
+    label = _find_known_name(unskipped_names)
+    if label is not None:
+        return label
+    if universal:
+        return _free_form_label(universal)
     return None
 
 
 def detect_agent_tokens(environ=None):
     '''
     :param environ: environment to inspect; defaults to ``os.environ``
-    :returns: ordered list of ``field/label`` tokens, empty when no agent is detected
-
-    Each field reports at most one label, the first match. Host and provider
-    tokens are only reported alongside an agent token.
+    :returns: list with the ``ai-agent/<label>`` token, empty when no agent is detected
     '''
     env = os.environ if environ is None else environ
 
     agent = _detect_agent(env)
     if agent is None:
         return []
-
-    # Add agent token
-    tokens = [_token(FIELD_AGENT, agent)]
-
-    # Add host token
-    for label, signal in _HOSTS:
-        if signal(env):
-            tokens.append(_token(FIELD_HOST, label))
-            break
-
-    # Add provider token
-    for label, signal in _PROVIDERS:
-        if signal(env):
-            tokens.append(_token(FIELD_PROVIDER, label))
-            break
-
-    return tokens
+    return [_token(FIELD_AGENT, agent)]
 
 
 def agent_user_agent_suffix(environ=None):
     '''
-    :returns: space-separated agent tokens to append to the User-Agent, or ``""``
+    :returns: the agent token to append to the User-Agent, or ``""``
 
-    Returns ``""`` when ``DX_USER_AGENT_NO_AGENT_INFO=1`` or no agent is detected. The
-    result is at most ``MAX_SUFFIX_LENGTH`` characters; tokens that do not fit are
-    dropped from the end, never cut.
+    Returns ``""`` when ``DX_USER_AGENT_NO_AGENT_INFO=1``, no agent is detected, or the
+    token is longer than ``MAX_SUFFIX_LENGTH`` characters.
     '''
     env = os.environ if environ is None else environ
     if env.get(OPT_OUT_VAR) == "1":
         return ""
 
-    suffix = ""
-    for token in detect_agent_tokens(env):
-        candidate = token if not suffix else suffix + " " + token
-        if len(candidate) > MAX_SUFFIX_LENGTH:
-            break
-        suffix = candidate
-    return suffix
+    suffix = " ".join(detect_agent_tokens(env))
+    return suffix if len(suffix) <= MAX_SUFFIX_LENGTH else ""
