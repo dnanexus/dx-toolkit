@@ -93,9 +93,10 @@ values:
    The user agent string that dxpy will send to the server with each request.
 
    When dxpy detects that an AI coding agent is driving the process, it
-   appends client-reported tokens such as ``ai-agent/claude-code
-   ai-host/vscode``. Values come from a fixed list, never from environment
-   text. Set ``DX_USER_AGENT_NO_AGENT_INFO=1`` to omit them.
+   appends a client-reported token such as ``ai-agent/claude-code``. The
+   label comes from a fixed list when a known agent is found, otherwise from
+   the ``AI_AGENT`` value, reduced to lowercase letters, digits, "." and "-".
+   Set ``DX_USER_AGENT_NO_AGENT_INFO=1`` to omit it.
 
 The :func:`dxpy.DXHTTPRequest` function uses the ``DX_SECURITY_CONTEXT``
 and ``DX_APISERVER_*`` variables to select an API server and provide
