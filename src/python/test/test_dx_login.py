@@ -268,7 +268,7 @@ class TestDXLogin(unittest.TestCase):
         dx_login = self._spawn()
         dx_login.expect("Username: ")
         dx_login.sendline("alice")
-        dx_login.expect_exact("dxpy.cli.sso_login.SSOUnavailable: Logging in with single sign-on is not supported.")
+        dx_login.expect_exact("dxpy.sso.SSOUnavailable: Logging in with single sign-on is not supported.")
         self.assertEqual(self._exit_status(dx_login), EXPECTED_ERR_EXIT_STATUS)
         self.assertEqual(self._paths(), ["/user/getSSOId", "/sso/initialize"])
         # Shown once, not again as "Login error: ..."

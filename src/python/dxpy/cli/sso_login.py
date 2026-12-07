@@ -29,152 +29,9 @@ typing the code is what ties the browser sign-in to this terminal.
 
 from __future__ import print_function, unicode_literals, division, absolute_import
 
-import base64
-import hashlib
-import secrets
-from urllib.parse import urlsplit
-
-import dxpy
-from ..exceptions import DXAPIError, DXCLIError, HTTPErrorWithContent
-
-# One-time codes have no 0, O, 1 or I, so that they are easy to read and type
-ONE_TIME_CODE_ALPHABET = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789"
-ONE_TIME_CODE_LENGTH = 8
+from .. import sso
 
 CODE_ATTEMPTS = 3
-DEFAULT_PORTS = {"http": 80, "https": 443}
-
-# Finalize errors after which the session cannot be used again
-FINALIZE_ENDED_ERRORS = ("SSOSessionExpiredError", "SSOOneTimeCodeExpiredError", "SSONetworkChangedError")
-
-
-class SSOUnavailable(DXCLIError):
-    '''
-    SSO login cannot start, for example because the auth server does not
-    support it or the user's identity provider is not set up for it. The
-    message tells the user what to do instead.
-    '''
-
-
-class SSOCodeRejected(DXCLIError):
-    '''
-    The auth server did not accept the one-time code. The SSO session is still
-    usable, so the user may type the code again.
-    '''
-
-
-class SSOLoginEnded(DXCLIError):
-    '''
-    SSO login started but cannot finish, for example because the session or
-    the one-time code expired. The message tells the user to run "dx login"
-    again.
-    '''
-
-
-def make_pkce_pair():
-    """
-    Returns a new PKCE (RFC 7636) verifier and its S256 challenge, for one
-    login. The verifier must stay in memory: never print, log or save it.
-    """
-    verifier = secrets.token_urlsafe(32)
-    digest = hashlib.sha256(verifier.encode("ascii")).digest()
-    challenge = base64.urlsafe_b64encode(digest).rstrip(b"=").decode("ascii")
-    return verifier, challenge
-
-
-def normalize_one_time_code(text):
-    """
-    Removes whitespace and "-" from a typed one-time code and upper-cases it.
-    Raises ValueError if it is not a valid code; the message is meant for the
-    user and never repeats what was typed.
-    """
-    code = "".join(text.split()).replace("-", "").upper()
-    if len(code) != ONE_TIME_CODE_LENGTH or not set(code) <= set(ONE_TIME_CODE_ALPHABET):
-        raise ValueError("Invalid one-time code. Enter the {}-character code shown in the browser."
-                         .format(ONE_TIME_CODE_LENGTH))
-    return code
-
-
-def get_sso_id_args(username):
-    # /user/getSSOId takes either "email" or a user "id", not a raw username.
-    # Usernames cannot contain "@", so input with "@" is an email.
-    if "@" in username:
-        return {"email": username}
-    if username.startswith("user-"):
-        return {"id": username}
-    return {"id": "user-" + username}
-
-
-def authorize_url(authserver, session_id):
-    """
-    Returns the sign-in link for the session, without the port when it is the
-    default for the scheme (e.g. ":443" for https).
-    """
-    url = urlsplit(authserver)
-    if url.port is not None and url.port == DEFAULT_PORTS.get(url.scheme):
-        url = url._replace(netloc=url.netloc.rsplit(":", 1)[0])
-    return url.geturl() + "/sso/authorize/" + session_id
-
-
-def lookup_idp(username):
-    """
-    Returns the identity provider ID if *username* signs in with SSO, or None.
-    Never retried, and never raises: any error means "not SSO", so the user
-    gets the password prompt as before.
-    """
-    try:
-        response = dxpy.DXHTTPRequest("/user/getSSOId", get_sso_id_args(username), auth=None, max_retries=0)
-        return response.get("SSOId") or None
-    except Exception:
-        return None
-
-
-def _initialize(authserver, body):
-    """
-    Starts an SSO session with *body* and returns the response. Never retried.
-    Raises SSOUnavailable if the auth server does not support SSO login.
-    """
-    try:
-        return dxpy.DXHTTPRequest(authserver + "/sso/initialize", body,
-                                  prepend_srv=False, auth=None, max_retries=0)
-    except HTTPErrorWithContent as e:
-        # A non-JSON 404 means the auth server has no /sso routes. DXHTTPRequest
-        # starts the message of a non-JSON error with the HTTP status.
-        if str(e).startswith("404 "):
-            raise SSOUnavailable('Logging in with single sign-on is not supported. Use the Profile page on the '
-                                 'DNAnexus website to create an API token, then run "dx login --token" to log '
-                                 'in with it.')
-        raise
-
-
-def initialize_code(authserver, idp_id, challenge):
-    """
-    Starts an SSO code-flow session and returns the response ("sessionId",
-    "expiresIn"). Never retried. Raises SSOUnavailable if the auth server does
-    not support SSO login.
-    """
-    return _initialize(authserver, {"type": "code", "codeChallenge": challenge, "idpId": idp_id})
-
-
-def finalize(authserver, session_id, verifier, code, expires):
-    """
-    Exchanges a one-time code for an API token that expires at *expires*
-    (milliseconds since the epoch). Never retried, because the auth server
-    uses up the code. Raises SSOCodeRejected if the code was not accepted, or
-    SSOLoginEnded if the session or the code expired or the network address
-    changed. Other errors are raised unchanged.
-    """
-    try:
-        return dxpy.DXHTTPRequest(authserver + "/sso/finalize",
-                                  {"sessionId": session_id, "cliCodeVerifier": verifier, "oneTimeCode": code,
-                                   "expires": expires},
-                                  prepend_srv=False, auth=None, max_retries=0)
-    except DXAPIError as e:
-        if e.name == "SSOLoginFailedError":
-            raise SSOCodeRejected(e.msg)
-        if e.name in FINALIZE_ENDED_ERRORS:
-            raise SSOLoginEnded(e.msg)
-        raise
 
 
 def run_code_flow(authserver, idp_id, expires, prompt, output):
@@ -186,25 +43,24 @@ def run_code_flow(authserver, idp_id, expires, prompt, output):
     *output* shows a line to the user (e.g. print). Never opens a browser.
     Raises SSOUnavailable or SSOLoginEnded if the login cannot complete.
     """
-    verifier, challenge = make_pkce_pair()
-    session_id = initialize_code(authserver, idp_id, challenge)["sessionId"]
+    session = sso.start_code_flow(authserver, idp_id)
     attempt = 1
 
     output("To log in with single sign-on, open the following URL in a browser:")
-    output(authorize_url(authserver, session_id))
+    output(session.url)
     output("Then enter the one-time code shown in the browser.")
 
     while True:
         try:
-            code = normalize_one_time_code(prompt("One-time code: "))
+            code = sso.normalize_one_time_code(prompt("One-time code: "))
         except ValueError as e:
             output(str(e))
             continue
         try:
-            return finalize(authserver, session_id, verifier, code, expires)
-        except SSOCodeRejected:
+            return session.finish(code, expires)
+        except sso.SSOCodeRejected:
             if attempt == CODE_ATTEMPTS:
-                raise SSOLoginEnded('Incorrect one-time code. Run "dx login" again.')
+                raise sso.SSOLoginEnded('Incorrect one-time code. Run "dx login" again.')
             output("Incorrect one-time code")
             attempt += 1
 

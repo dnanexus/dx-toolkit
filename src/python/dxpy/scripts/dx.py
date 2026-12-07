@@ -30,6 +30,7 @@ from ..compat import sys_encoding, basestring
 import dxpy
 from dxpy.scripts import dx_build_app
 from dxpy import workflow_builder
+from dxpy import sso
 from dxpy.exceptions import PermissionDenied, InvalidState, ResourceNotFound, DXCLIError
 
 from ..cli import try_call, prompt_for_yn, INTERACTIVE_CLI
@@ -358,25 +359,24 @@ def login(args):
         attempt, using_otp, reuse = 1, False, None
         while attempt <= 3:
             try:
+                expires = normalize_time_input(args.timeout, future=True, default_unit='s')
                 if reuse:
                     username, password = reuse
                 else:
                     username, password = get_username(), None
-                    idp_id = sso_login.lookup_idp(username)
+                    idp_id = sso.lookup_idp(username)
                     if idp_id:
-                        expires = normalize_time_input(args.timeout, future=True, default_unit='s')
                         token_res = sso_login.run_sso_flow(authserver, idp_id, expires,
                                                            prompt=getpass.getpass, output=print)
                         token_lifetime = datetime.timedelta(seconds=token_res['expires_in'])
                         break
                 credentials = get_credentials(username, password=password, get_otp=using_otp)
-                token_res = get_token(expires=normalize_time_input(args.timeout, future=True, default_unit='s'),
-                                      **credentials)
+                token_res = get_token(expires=expires, **credentials)
                 break
             except (KeyboardInterrupt, EOFError):
                 err_exit()
-            except (sso_login.SSOUnavailable, sso_login.SSOLoginEnded):
-                err_exit()
+            except sso.SSOError:
+                err_exit(expected_exceptions=(sso.SSOError,))
             except dxpy.DXAPIError as e:
                 if e.name == 'OTPRequiredError':
                     using_otp = True
