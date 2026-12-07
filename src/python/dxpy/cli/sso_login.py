@@ -99,7 +99,12 @@ def run_code_flow(authserver, idp_id, expires, prompt, output):
     *output* shows a line to the user (e.g. print). Never opens a browser.
     Raises SSOUnavailable or SSOLoginEnded if the login cannot complete.
     """
-    session = sso.start_code_flow(authserver, idp_id)
+    try:
+        session = sso.start_code_flow(authserver, idp_id)
+    except sso.SSOCodeFlowDisabled:
+        raise sso.SSOUnavailable('Code-based SSO sign-in is disabled for your identity provider, and browser-based '
+                                 'sign-in is unavailable in this environment. Use the Profile page on the DNAnexus '
+                                 'website to create an API token, then run "dx login --token" to log in with it.')
     attempt = 1
 
     output("To log in with single sign-on, open the following URL in a browser:")

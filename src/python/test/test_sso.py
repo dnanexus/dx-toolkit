@@ -208,12 +208,9 @@ class TestInitializeCode(unittest.TestCase):
     def test_code_flow_disabled(self):
         error = api_error("SSOCodeFlowDisabledError", CODE_FLOW_DISABLED_MESSAGE, code=403)
         with patch("dxpy.DXHTTPRequest", side_effect=error) as request:
-            with self.assertRaises(sso.SSOUnavailable) as cm:
+            with self.assertRaises(sso.SSOCodeFlowDisabled) as cm:
                 sso.initialize_code(AUTHSERVER, "0oa123", "challenge")
-        self.assertEqual(str(cm.exception), 'Code-based SSO sign-in is disabled for your identity provider, and '
-                                            'browser-based sign-in is unavailable in this environment. Use the '
-                                            'Profile page on the DNAnexus website to create an API token, then run '
-                                            '"dx login --token" to log in with it.')
+        self.assertEqual(str(cm.exception), "Code-based SSO sign-in is disabled for your identity provider.")
         request.assert_called_once()
 
     @parameterized.expand([

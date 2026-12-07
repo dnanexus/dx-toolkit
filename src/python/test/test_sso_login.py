@@ -472,8 +472,12 @@ class TestRunSsoFlow(unittest.TestCase):
         with patch.object(sso_login, "find_local_browser", return_value=Mock()), \
                 patch.object(sso_login, "LoopbackListener", side_effect=OSError("address unavailable")), \
                 patch("dxpy.DXHTTPRequest", side_effect=error) as request:
-            with self.assertRaises(sso.SSOUnavailable):
+            with self.assertRaises(sso.SSOUnavailable) as cm:
                 sso_login.run_sso_flow(AUTHSERVER, "0oa123", EXPIRES, prompt, output.append)
+        self.assertEqual(str(cm.exception), 'Code-based SSO sign-in is disabled for your identity provider, and '
+                                            'browser-based sign-in is unavailable in this environment. Use the '
+                                            'Profile page on the DNAnexus website to create an API token, then run '
+                                            '"dx login --token" to log in with it.')
         # The fallback notice, then the error: no sign-in link and no code prompt
         self.assertEqual(output, ["Could not start a local browser callback; using code-based sign-in."])
         prompt.assert_not_called()
