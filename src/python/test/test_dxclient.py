@@ -242,23 +242,11 @@ class TestDXLoginReadOnly(DXLoginTestCase):
         self.assertEqual(exit_code, EXPECTED_ERR_EXIT_STATUS)
         self.assertIn("read-only tokens are not enabled yet", stderr)
 
-    def test_old_authserver_rejects_read_only_scope(self):
-        self.server.new_token_error = login_api_error(
-            dxpy.exceptions.TokenScopeError,
-            "Error while processing requested token scope: Unexpected scope field readOnly")
-        exit_code, _, stderr = self.login("--read-only")
-        self.assertEqual(exit_code, EXPECTED_ERR_EXIT_STATUS)
-        self.assertIn("this auth server does not support --read-only", stderr)
-
-    def test_token_scope_error_without_read_only_is_not_remapped(self):
-        self.server.new_token_error = login_api_error(dxpy.exceptions.TokenScopeError, "Some other scope problem")
-        exit_code, _, stderr = self.login()
-        self.assertEqual(exit_code, EXPECTED_ERR_EXIT_STATUS)
-        self.assertNotIn("does not support --read-only", stderr)
-
     def test_read_only_error_messages(self):
-        self.assertEqual(login_api_error(dxpy.exceptions.ReadOnlyTokenError, "server text").error_message(),
-                         "this session is read-only. Log in without --read-only to modify the platform")
+        read_only = dxpy.exceptions.PermissionDenied(
+            {"error": {"type": "ReadOnlyTokenError", "message": "server text"}}, 403)
+        self.assertEqual(read_only.error_message(), "this action is not allowed in a read-only session.")
+        self.assertIn("server text", login_api_error(dxpy.exceptions.PermissionDenied, "server text").error_message())
         self.assertEqual(login_api_error(dxpy.exceptions.ReadOnlyTokensDisabled, "server text").error_message(),
                          "read-only tokens are not enabled yet")
 

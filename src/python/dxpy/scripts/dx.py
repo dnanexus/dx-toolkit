@@ -30,7 +30,7 @@ from ..compat import sys_encoding, basestring
 import dxpy
 from dxpy.scripts import dx_build_app
 from dxpy import workflow_builder
-from dxpy.exceptions import PermissionDenied, InvalidState, ResourceNotFound, DXCLIError, TokenScopeError
+from dxpy.exceptions import PermissionDenied, InvalidState, ResourceNotFound, DXCLIError
 
 from ..cli import try_call, prompt_for_yn, INTERACTIVE_CLI
 from ..cli import workflow as workflow_cli
@@ -311,14 +311,6 @@ class DXCLICompleter():
         else:
             return None
 
-def _is_read_only_scope_unsupported(e):
-    return isinstance(e, TokenScopeError)
-
-def _login_error_message(e, args):
-    if args.read_only and _is_read_only_scope_unsupported(e):
-        return "this auth server does not support --read-only"
-    return str(e)
-
 def _login_save_target(args):
     """Where `dx login` saves: "global" (the session and the global login) or "session" (the session only)."""
     if args.no_save:
@@ -398,7 +390,7 @@ def login(args):
                     else:
                         err_exit("Incorrect username and/or password", arg_parser=parser)
                 else:
-                    err_exit("Login error: {}".format(_login_error_message(e, args)), arg_parser=parser)
+                    err_exit("Login error: {}".format(e), arg_parser=parser)
             except Exception as e:
                 err_exit("Login error: {}".format(e), arg_parser=parser)
 
