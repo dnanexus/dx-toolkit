@@ -22,6 +22,7 @@ import java.util.List;
 
 import com.fasterxml.jackson.core.JsonFactory;
 import com.fasterxml.jackson.core.JsonProcessingException;
+import com.fasterxml.jackson.databind.DeserializationFeature;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.MappingJsonFactory;
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -41,6 +42,10 @@ public class DXJSON {
 
     private static final JsonFactory dxJsonFactory = new MappingJsonFactory();
     private static final ObjectMapper mapper = new ObjectMapper();
+    // Kept private (ObjectMapper is mutable) and separate from mapper, so that
+    // safeTreeToValue keeps failing on unknown properties.
+    private static final ObjectMapper ignoreUnknownMapper = new ObjectMapper()
+            .configure(DeserializationFeature.FAIL_ON_UNKNOWN_PROPERTIES, false);
 
     // Utility class should not be instantiated
     private DXJSON() {
@@ -272,13 +277,64 @@ public class DXJSON {
      * {@code JsonProcessingException} and rethrows it as an unchecked exception.
      * </p>
      *
+     * <p>
+     * Deserialization is strict: unless {@code valueType} (or a nested class) is annotated with
+     * {@code @JsonIgnoreProperties(ignoreUnknown = true)}, a property in {@code json} that the
+     * class does not declare causes an exception. Use this for JSON whose schema you control,
+     * such as job input or object details, so that misspelled or unexpected fields are reported
+     * rather than silently dropped.
+     * </p>
+     *
+     * <p>
+     * The {@link DXAPI} methods that take an output class deserialize API responses with
+     * {@link #safeTreeToValueIgnoreUnknown(JsonNode, Class)} instead, so that properties added to
+     * the API in the future do not break existing callers. To deserialize an API response
+     * strictly, make the request yourself and pass the raw response to this method:
+     * </p>
+     *
+     * <pre>
+     * {@code
+     * JsonNode response = new DXHTTPRequest(env).request("/system/whoami",
+     *         DXJSON.getObjectBuilder().build(), RetryStrategy.SAFE_TO_RETRY);
+     * WhoamiResponse whoami = DXJSON.safeTreeToValue(response, WhoamiResponse.class);}</pre>
+     *
      * @param json JSON object
      * @param valueType A Jackson-deserializable class
-     * @return An instance of the class given by {@code klass}
+     * @return An instance of the class given by {@code valueType}
      */
     public static <T> T safeTreeToValue(JsonNode json, Class<T> valueType) {
         try {
             return mapper.treeToValue(json, valueType);
+        } catch (JsonProcessingException e) {
+            throw new RuntimeException(e);
+        }
+    }
+
+    /**
+     * Translates the given JSON object to an instance of the specified class, ignoring
+     * properties that the class does not declare.
+     *
+     * <p>
+     * This behaves like {@link #safeTreeToValue(JsonNode, Class)}, except that properties in
+     * {@code json} (at any nesting level) that have no corresponding property on the target
+     * class are skipped instead of causing an exception, as if every class involved were
+     * annotated with {@code @JsonIgnoreProperties(ignoreUnknown = true)}. All other
+     * deserialization rules (JSON syntax, type conversion) are unchanged.
+     * </p>
+     *
+     * <p>
+     * Use this for JSON whose schema may gain new properties over time, such as DNAnexus API
+     * responses. All {@link DXAPI} methods that take an output class use it to deserialize the
+     * server response.
+     * </p>
+     *
+     * @param json JSON object
+     * @param valueType A Jackson-deserializable class
+     * @return An instance of the class given by {@code valueType}
+     */
+    public static <T> T safeTreeToValueIgnoreUnknown(JsonNode json, Class<T> valueType) {
+        try {
+            return ignoreUnknownMapper.treeToValue(json, valueType);
         } catch (JsonProcessingException e) {
             throw new RuntimeException(e);
         }

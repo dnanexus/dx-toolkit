@@ -6,7 +6,11 @@ Categories for each release: Added, Changed, Deprecated, Removed, Fixed, Securit
 
 ## Unreleased
 
-### Security
+### Added
+
+* Java bindings: `DXJSON.safeTreeToValueIgnoreUnknown`, which deserializes JSON to a class while ignoring properties the class does not declare
+
+### Changed
 
 * Updated dependencies in dxpy
   * Bumped `pip` to `26.3` (Python >= 3.10) and `26.0.1` (Python 3.9)
@@ -17,6 +21,10 @@ Categories for each release: Added, Changed, Deprecated, Removed, Fixed, Securit
   * Bumped `jackson-core` and `jackson-databind` from `2.18.2` to `2.18.12`
   * Bumped `guava` from `33.4.0-jre` to `33.7.2-jre`
   * Bumped `log4j-core` and `log4j-api` from `2.17.1` to `2.25.5`
+
+### Fixed
+
+* Java bindings: `DXAPI` methods taking an output class no longer throw `UnrecognizedPropertyException` when an API response contains properties the output class does not declare (e.g. `readOnly` in `/system/whoami`). `DXJSON.safeTreeToValue` is unchanged and remains strict
 
 ## [422.0] - beta
 
