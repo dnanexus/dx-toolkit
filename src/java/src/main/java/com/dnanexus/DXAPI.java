@@ -30,7 +30,7 @@ public final class DXAPI {
      * <p>For more information about this method, see the <a href="https://documentation.dnanexus.com/developer/api/running-analyses/workflows-and-analyses#api-method-analysis-xxxx-addtags">API specification</a>.
      *
      * @param objectId ID of the object to operate on
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      *
      * @return Response object
      *
@@ -51,7 +51,7 @@ public final class DXAPI {
      *
      * @param objectId ID of the object to operate on
      * @param inputObject input object (to be JSON serialized to an input hash)
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      *
      * @return Response object
      *
@@ -64,7 +64,7 @@ public final class DXAPI {
      */
     public static <T> T analysisAddTags(String objectId, Object inputObject, Class<T> outputClass) {
         JsonNode input = mapper.valueToTree(inputObject);
-        return DXJSON.safeTreeToValue(
+        return DXJSON.safeTreeToValueIgnoreUnknown(
                 new DXHTTPRequest().request("/" + objectId + "/" + "addTags",
                         input, RetryStrategy.SAFE_TO_RETRY), outputClass);
     }
@@ -74,7 +74,7 @@ public final class DXAPI {
      * <p>For more information about this method, see the <a href="https://documentation.dnanexus.com/developer/api/running-analyses/workflows-and-analyses#api-method-analysis-xxxx-addtags">API specification</a>.
      *
      * @param objectId ID of the object to operate on
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      * @param env environment object specifying the auth token and remote server and protocol
      *
      * @return Response object
@@ -96,7 +96,7 @@ public final class DXAPI {
      *
      * @param objectId ID of the object to operate on
      * @param inputObject input object (to be JSON serialized to an input hash)
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      * @param env environment object specifying the auth token and remote server and protocol
      *
      * @return Response object
@@ -110,7 +110,7 @@ public final class DXAPI {
      */
     public static <T> T analysisAddTags(String objectId, Object inputObject, Class<T> outputClass, DXEnvironment env) {
         JsonNode input = mapper.valueToTree(inputObject);
-        return DXJSON.safeTreeToValue(
+        return DXJSON.safeTreeToValueIgnoreUnknown(
             new DXHTTPRequest(env).request("/" + objectId + "/" + "addTags",
                     input, RetryStrategy.SAFE_TO_RETRY), outputClass);
     }
@@ -216,7 +216,7 @@ public final class DXAPI {
      * <p>For more information about this method, see the <a href="https://documentation.dnanexus.com/developer/api/running-analyses/workflows-and-analyses#api-method-analysis-xxxx-describe">API specification</a>.
      *
      * @param objectId ID of the object to operate on
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      *
      * @return Response object
      *
@@ -237,7 +237,7 @@ public final class DXAPI {
      *
      * @param objectId ID of the object to operate on
      * @param inputObject input object (to be JSON serialized to an input hash)
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      *
      * @return Response object
      *
@@ -250,7 +250,7 @@ public final class DXAPI {
      */
     public static <T> T analysisDescribe(String objectId, Object inputObject, Class<T> outputClass) {
         JsonNode input = mapper.valueToTree(inputObject);
-        return DXJSON.safeTreeToValue(
+        return DXJSON.safeTreeToValueIgnoreUnknown(
                 new DXHTTPRequest().request("/" + objectId + "/" + "describe",
                         input, RetryStrategy.SAFE_TO_RETRY), outputClass);
     }
@@ -260,7 +260,7 @@ public final class DXAPI {
      * <p>For more information about this method, see the <a href="https://documentation.dnanexus.com/developer/api/running-analyses/workflows-and-analyses#api-method-analysis-xxxx-describe">API specification</a>.
      *
      * @param objectId ID of the object to operate on
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      * @param env environment object specifying the auth token and remote server and protocol
      *
      * @return Response object
@@ -282,7 +282,7 @@ public final class DXAPI {
      *
      * @param objectId ID of the object to operate on
      * @param inputObject input object (to be JSON serialized to an input hash)
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      * @param env environment object specifying the auth token and remote server and protocol
      *
      * @return Response object
@@ -296,7 +296,7 @@ public final class DXAPI {
      */
     public static <T> T analysisDescribe(String objectId, Object inputObject, Class<T> outputClass, DXEnvironment env) {
         JsonNode input = mapper.valueToTree(inputObject);
-        return DXJSON.safeTreeToValue(
+        return DXJSON.safeTreeToValueIgnoreUnknown(
             new DXHTTPRequest(env).request("/" + objectId + "/" + "describe",
                     input, RetryStrategy.SAFE_TO_RETRY), outputClass);
     }
@@ -402,7 +402,7 @@ public final class DXAPI {
      * <p>For more information about this method, see the <a href="https://documentation.dnanexus.com/developer/api/running-analyses/workflows-and-analyses#api-method-analysis-xxxx-removetags">API specification</a>.
      *
      * @param objectId ID of the object to operate on
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      *
      * @return Response object
      *
@@ -423,7 +423,7 @@ public final class DXAPI {
      *
      * @param objectId ID of the object to operate on
      * @param inputObject input object (to be JSON serialized to an input hash)
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      *
      * @return Response object
      *
@@ -436,7 +436,7 @@ public final class DXAPI {
      */
     public static <T> T analysisRemoveTags(String objectId, Object inputObject, Class<T> outputClass) {
         JsonNode input = mapper.valueToTree(inputObject);
-        return DXJSON.safeTreeToValue(
+        return DXJSON.safeTreeToValueIgnoreUnknown(
                 new DXHTTPRequest().request("/" + objectId + "/" + "removeTags",
                         input, RetryStrategy.SAFE_TO_RETRY), outputClass);
     }
@@ -446,7 +446,7 @@ public final class DXAPI {
      * <p>For more information about this method, see the <a href="https://documentation.dnanexus.com/developer/api/running-analyses/workflows-and-analyses#api-method-analysis-xxxx-removetags">API specification</a>.
      *
      * @param objectId ID of the object to operate on
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      * @param env environment object specifying the auth token and remote server and protocol
      *
      * @return Response object
@@ -468,7 +468,7 @@ public final class DXAPI {
      *
      * @param objectId ID of the object to operate on
      * @param inputObject input object (to be JSON serialized to an input hash)
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      * @param env environment object specifying the auth token and remote server and protocol
      *
      * @return Response object
@@ -482,7 +482,7 @@ public final class DXAPI {
      */
     public static <T> T analysisRemoveTags(String objectId, Object inputObject, Class<T> outputClass, DXEnvironment env) {
         JsonNode input = mapper.valueToTree(inputObject);
-        return DXJSON.safeTreeToValue(
+        return DXJSON.safeTreeToValueIgnoreUnknown(
             new DXHTTPRequest(env).request("/" + objectId + "/" + "removeTags",
                     input, RetryStrategy.SAFE_TO_RETRY), outputClass);
     }
@@ -588,7 +588,7 @@ public final class DXAPI {
      * <p>For more information about this method, see the <a href="https://documentation.dnanexus.com/developer/api/running-analyses/workflows-and-analyses#api-method-analysis-xxxx-setproperties">API specification</a>.
      *
      * @param objectId ID of the object to operate on
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      *
      * @return Response object
      *
@@ -609,7 +609,7 @@ public final class DXAPI {
      *
      * @param objectId ID of the object to operate on
      * @param inputObject input object (to be JSON serialized to an input hash)
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      *
      * @return Response object
      *
@@ -622,7 +622,7 @@ public final class DXAPI {
      */
     public static <T> T analysisSetProperties(String objectId, Object inputObject, Class<T> outputClass) {
         JsonNode input = mapper.valueToTree(inputObject);
-        return DXJSON.safeTreeToValue(
+        return DXJSON.safeTreeToValueIgnoreUnknown(
                 new DXHTTPRequest().request("/" + objectId + "/" + "setProperties",
                         input, RetryStrategy.SAFE_TO_RETRY), outputClass);
     }
@@ -632,7 +632,7 @@ public final class DXAPI {
      * <p>For more information about this method, see the <a href="https://documentation.dnanexus.com/developer/api/running-analyses/workflows-and-analyses#api-method-analysis-xxxx-setproperties">API specification</a>.
      *
      * @param objectId ID of the object to operate on
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      * @param env environment object specifying the auth token and remote server and protocol
      *
      * @return Response object
@@ -654,7 +654,7 @@ public final class DXAPI {
      *
      * @param objectId ID of the object to operate on
      * @param inputObject input object (to be JSON serialized to an input hash)
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      * @param env environment object specifying the auth token and remote server and protocol
      *
      * @return Response object
@@ -668,7 +668,7 @@ public final class DXAPI {
      */
     public static <T> T analysisSetProperties(String objectId, Object inputObject, Class<T> outputClass, DXEnvironment env) {
         JsonNode input = mapper.valueToTree(inputObject);
-        return DXJSON.safeTreeToValue(
+        return DXJSON.safeTreeToValueIgnoreUnknown(
             new DXHTTPRequest(env).request("/" + objectId + "/" + "setProperties",
                     input, RetryStrategy.SAFE_TO_RETRY), outputClass);
     }
@@ -774,7 +774,7 @@ public final class DXAPI {
      * <p>For more information about this method, see the <a href="https://documentation.dnanexus.com/developer/api/running-analyses/workflows-and-analyses#api-method-analysis-xxxx-terminate">API specification</a>.
      *
      * @param objectId ID of the object to operate on
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      *
      * @return Response object
      *
@@ -795,7 +795,7 @@ public final class DXAPI {
      *
      * @param objectId ID of the object to operate on
      * @param inputObject input object (to be JSON serialized to an input hash)
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      *
      * @return Response object
      *
@@ -808,7 +808,7 @@ public final class DXAPI {
      */
     public static <T> T analysisTerminate(String objectId, Object inputObject, Class<T> outputClass) {
         JsonNode input = mapper.valueToTree(inputObject);
-        return DXJSON.safeTreeToValue(
+        return DXJSON.safeTreeToValueIgnoreUnknown(
                 new DXHTTPRequest().request("/" + objectId + "/" + "terminate",
                         input, RetryStrategy.SAFE_TO_RETRY), outputClass);
     }
@@ -818,7 +818,7 @@ public final class DXAPI {
      * <p>For more information about this method, see the <a href="https://documentation.dnanexus.com/developer/api/running-analyses/workflows-and-analyses#api-method-analysis-xxxx-terminate">API specification</a>.
      *
      * @param objectId ID of the object to operate on
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      * @param env environment object specifying the auth token and remote server and protocol
      *
      * @return Response object
@@ -840,7 +840,7 @@ public final class DXAPI {
      *
      * @param objectId ID of the object to operate on
      * @param inputObject input object (to be JSON serialized to an input hash)
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      * @param env environment object specifying the auth token and remote server and protocol
      *
      * @return Response object
@@ -854,7 +854,7 @@ public final class DXAPI {
      */
     public static <T> T analysisTerminate(String objectId, Object inputObject, Class<T> outputClass, DXEnvironment env) {
         JsonNode input = mapper.valueToTree(inputObject);
-        return DXJSON.safeTreeToValue(
+        return DXJSON.safeTreeToValueIgnoreUnknown(
             new DXHTTPRequest(env).request("/" + objectId + "/" + "terminate",
                     input, RetryStrategy.SAFE_TO_RETRY), outputClass);
     }
@@ -960,7 +960,7 @@ public final class DXAPI {
      * <p>For more information about this method, see the <a href="https://documentation.dnanexus.com/developer/api/running-analyses/apps#api-method-app-xxxx-yyyy-addauthorizedusers">API specification</a>.
      *
      * @param objectId ID of the object to operate on
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      *
      * @return Response object
      *
@@ -981,7 +981,7 @@ public final class DXAPI {
      *
      * @param objectId ID of the object to operate on
      * @param inputObject input object (to be JSON serialized to an input hash)
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      *
      * @return Response object
      *
@@ -994,7 +994,7 @@ public final class DXAPI {
      */
     public static <T> T appAddAuthorizedUsers(String objectId, Object inputObject, Class<T> outputClass) {
         JsonNode input = mapper.valueToTree(inputObject);
-        return DXJSON.safeTreeToValue(
+        return DXJSON.safeTreeToValueIgnoreUnknown(
                 new DXHTTPRequest().request("/" + objectId + "/" + "addAuthorizedUsers",
                         input, RetryStrategy.SAFE_TO_RETRY), outputClass);
     }
@@ -1004,7 +1004,7 @@ public final class DXAPI {
      * <p>For more information about this method, see the <a href="https://documentation.dnanexus.com/developer/api/running-analyses/apps#api-method-app-xxxx-yyyy-addauthorizedusers">API specification</a>.
      *
      * @param objectId ID of the object to operate on
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      * @param env environment object specifying the auth token and remote server and protocol
      *
      * @return Response object
@@ -1026,7 +1026,7 @@ public final class DXAPI {
      *
      * @param objectId ID of the object to operate on
      * @param inputObject input object (to be JSON serialized to an input hash)
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      * @param env environment object specifying the auth token and remote server and protocol
      *
      * @return Response object
@@ -1040,7 +1040,7 @@ public final class DXAPI {
      */
     public static <T> T appAddAuthorizedUsers(String objectId, Object inputObject, Class<T> outputClass, DXEnvironment env) {
         JsonNode input = mapper.valueToTree(inputObject);
-        return DXJSON.safeTreeToValue(
+        return DXJSON.safeTreeToValueIgnoreUnknown(
             new DXHTTPRequest(env).request("/" + objectId + "/" + "addAuthorizedUsers",
                     input, RetryStrategy.SAFE_TO_RETRY), outputClass);
     }
@@ -1146,7 +1146,7 @@ public final class DXAPI {
      * <p>For more information about this method, see the <a href="https://documentation.dnanexus.com/developer/api/running-analyses/apps#api-method-app-xxxx-yyyy-addcategories">API specification</a>.
      *
      * @param objectId ID of the object to operate on
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      *
      * @return Response object
      *
@@ -1167,7 +1167,7 @@ public final class DXAPI {
      *
      * @param objectId ID of the object to operate on
      * @param inputObject input object (to be JSON serialized to an input hash)
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      *
      * @return Response object
      *
@@ -1180,7 +1180,7 @@ public final class DXAPI {
      */
     public static <T> T appAddCategories(String objectId, Object inputObject, Class<T> outputClass) {
         JsonNode input = mapper.valueToTree(inputObject);
-        return DXJSON.safeTreeToValue(
+        return DXJSON.safeTreeToValueIgnoreUnknown(
                 new DXHTTPRequest().request("/" + objectId + "/" + "addCategories",
                         input, RetryStrategy.SAFE_TO_RETRY), outputClass);
     }
@@ -1190,7 +1190,7 @@ public final class DXAPI {
      * <p>For more information about this method, see the <a href="https://documentation.dnanexus.com/developer/api/running-analyses/apps#api-method-app-xxxx-yyyy-addcategories">API specification</a>.
      *
      * @param objectId ID of the object to operate on
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      * @param env environment object specifying the auth token and remote server and protocol
      *
      * @return Response object
@@ -1212,7 +1212,7 @@ public final class DXAPI {
      *
      * @param objectId ID of the object to operate on
      * @param inputObject input object (to be JSON serialized to an input hash)
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      * @param env environment object specifying the auth token and remote server and protocol
      *
      * @return Response object
@@ -1226,7 +1226,7 @@ public final class DXAPI {
      */
     public static <T> T appAddCategories(String objectId, Object inputObject, Class<T> outputClass, DXEnvironment env) {
         JsonNode input = mapper.valueToTree(inputObject);
-        return DXJSON.safeTreeToValue(
+        return DXJSON.safeTreeToValueIgnoreUnknown(
             new DXHTTPRequest(env).request("/" + objectId + "/" + "addCategories",
                     input, RetryStrategy.SAFE_TO_RETRY), outputClass);
     }
@@ -1332,7 +1332,7 @@ public final class DXAPI {
      * <p>For more information about this method, see the <a href="https://documentation.dnanexus.com/developer/api/running-analyses/apps#api-method-app-xxxx-yyyy-adddevelopers">API specification</a>.
      *
      * @param objectId ID of the object to operate on
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      *
      * @return Response object
      *
@@ -1353,7 +1353,7 @@ public final class DXAPI {
      *
      * @param objectId ID of the object to operate on
      * @param inputObject input object (to be JSON serialized to an input hash)
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      *
      * @return Response object
      *
@@ -1366,7 +1366,7 @@ public final class DXAPI {
      */
     public static <T> T appAddDevelopers(String objectId, Object inputObject, Class<T> outputClass) {
         JsonNode input = mapper.valueToTree(inputObject);
-        return DXJSON.safeTreeToValue(
+        return DXJSON.safeTreeToValueIgnoreUnknown(
                 new DXHTTPRequest().request("/" + objectId + "/" + "addDevelopers",
                         input, RetryStrategy.SAFE_TO_RETRY), outputClass);
     }
@@ -1376,7 +1376,7 @@ public final class DXAPI {
      * <p>For more information about this method, see the <a href="https://documentation.dnanexus.com/developer/api/running-analyses/apps#api-method-app-xxxx-yyyy-adddevelopers">API specification</a>.
      *
      * @param objectId ID of the object to operate on
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      * @param env environment object specifying the auth token and remote server and protocol
      *
      * @return Response object
@@ -1398,7 +1398,7 @@ public final class DXAPI {
      *
      * @param objectId ID of the object to operate on
      * @param inputObject input object (to be JSON serialized to an input hash)
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      * @param env environment object specifying the auth token and remote server and protocol
      *
      * @return Response object
@@ -1412,7 +1412,7 @@ public final class DXAPI {
      */
     public static <T> T appAddDevelopers(String objectId, Object inputObject, Class<T> outputClass, DXEnvironment env) {
         JsonNode input = mapper.valueToTree(inputObject);
-        return DXJSON.safeTreeToValue(
+        return DXJSON.safeTreeToValueIgnoreUnknown(
             new DXHTTPRequest(env).request("/" + objectId + "/" + "addDevelopers",
                     input, RetryStrategy.SAFE_TO_RETRY), outputClass);
     }
@@ -1518,7 +1518,7 @@ public final class DXAPI {
      * <p>For more information about this method, see the <a href="https://documentation.dnanexus.com/developer/api/running-analyses/apps#api-method-app-xxxx-yyyy-addtags">API specification</a>.
      *
      * @param objectId ID of the object to operate on
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      *
      * @return Response object
      *
@@ -1539,7 +1539,7 @@ public final class DXAPI {
      *
      * @param objectId ID of the object to operate on
      * @param inputObject input object (to be JSON serialized to an input hash)
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      *
      * @return Response object
      *
@@ -1552,7 +1552,7 @@ public final class DXAPI {
      */
     public static <T> T appAddTags(String objectId, Object inputObject, Class<T> outputClass) {
         JsonNode input = mapper.valueToTree(inputObject);
-        return DXJSON.safeTreeToValue(
+        return DXJSON.safeTreeToValueIgnoreUnknown(
                 new DXHTTPRequest().request("/" + objectId + "/" + "addTags",
                         input, RetryStrategy.SAFE_TO_RETRY), outputClass);
     }
@@ -1562,7 +1562,7 @@ public final class DXAPI {
      * <p>For more information about this method, see the <a href="https://documentation.dnanexus.com/developer/api/running-analyses/apps#api-method-app-xxxx-yyyy-addtags">API specification</a>.
      *
      * @param objectId ID of the object to operate on
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      * @param env environment object specifying the auth token and remote server and protocol
      *
      * @return Response object
@@ -1584,7 +1584,7 @@ public final class DXAPI {
      *
      * @param objectId ID of the object to operate on
      * @param inputObject input object (to be JSON serialized to an input hash)
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      * @param env environment object specifying the auth token and remote server and protocol
      *
      * @return Response object
@@ -1598,7 +1598,7 @@ public final class DXAPI {
      */
     public static <T> T appAddTags(String objectId, Object inputObject, Class<T> outputClass, DXEnvironment env) {
         JsonNode input = mapper.valueToTree(inputObject);
-        return DXJSON.safeTreeToValue(
+        return DXJSON.safeTreeToValueIgnoreUnknown(
             new DXHTTPRequest(env).request("/" + objectId + "/" + "addTags",
                     input, RetryStrategy.SAFE_TO_RETRY), outputClass);
     }
@@ -1704,7 +1704,7 @@ public final class DXAPI {
      * <p>For more information about this method, see the <a href="https://documentation.dnanexus.com/developer/api/running-analyses/apps#api-method-app-xxxx-yyyy-delete">API specification</a>.
      *
      * @param objectId ID of the object to operate on
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      *
      * @return Response object
      *
@@ -1725,7 +1725,7 @@ public final class DXAPI {
      *
      * @param objectId ID of the object to operate on
      * @param inputObject input object (to be JSON serialized to an input hash)
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      *
      * @return Response object
      *
@@ -1738,7 +1738,7 @@ public final class DXAPI {
      */
     public static <T> T appDelete(String objectId, Object inputObject, Class<T> outputClass) {
         JsonNode input = mapper.valueToTree(inputObject);
-        return DXJSON.safeTreeToValue(
+        return DXJSON.safeTreeToValueIgnoreUnknown(
                 new DXHTTPRequest().request("/" + objectId + "/" + "delete",
                         input, RetryStrategy.SAFE_TO_RETRY), outputClass);
     }
@@ -1748,7 +1748,7 @@ public final class DXAPI {
      * <p>For more information about this method, see the <a href="https://documentation.dnanexus.com/developer/api/running-analyses/apps#api-method-app-xxxx-yyyy-delete">API specification</a>.
      *
      * @param objectId ID of the object to operate on
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      * @param env environment object specifying the auth token and remote server and protocol
      *
      * @return Response object
@@ -1770,7 +1770,7 @@ public final class DXAPI {
      *
      * @param objectId ID of the object to operate on
      * @param inputObject input object (to be JSON serialized to an input hash)
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      * @param env environment object specifying the auth token and remote server and protocol
      *
      * @return Response object
@@ -1784,7 +1784,7 @@ public final class DXAPI {
      */
     public static <T> T appDelete(String objectId, Object inputObject, Class<T> outputClass, DXEnvironment env) {
         JsonNode input = mapper.valueToTree(inputObject);
-        return DXJSON.safeTreeToValue(
+        return DXJSON.safeTreeToValueIgnoreUnknown(
             new DXHTTPRequest(env).request("/" + objectId + "/" + "delete",
                     input, RetryStrategy.SAFE_TO_RETRY), outputClass);
     }
@@ -1890,7 +1890,7 @@ public final class DXAPI {
      * <p>For more information about this method, see the <a href="https://documentation.dnanexus.com/developer/api/running-analyses/apps#api-method-app-xxxx-yyyy-describe">API specification</a>.
      *
      * @param objectId ID of the object to operate on
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      *
      * @return Response object
      *
@@ -1911,7 +1911,7 @@ public final class DXAPI {
      *
      * @param objectId ID of the object to operate on
      * @param inputObject input object (to be JSON serialized to an input hash)
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      *
      * @return Response object
      *
@@ -1924,7 +1924,7 @@ public final class DXAPI {
      */
     public static <T> T appDescribe(String objectId, Object inputObject, Class<T> outputClass) {
         JsonNode input = mapper.valueToTree(inputObject);
-        return DXJSON.safeTreeToValue(
+        return DXJSON.safeTreeToValueIgnoreUnknown(
                 new DXHTTPRequest().request("/" + objectId + "/" + "describe",
                         input, RetryStrategy.SAFE_TO_RETRY), outputClass);
     }
@@ -1934,7 +1934,7 @@ public final class DXAPI {
      * <p>For more information about this method, see the <a href="https://documentation.dnanexus.com/developer/api/running-analyses/apps#api-method-app-xxxx-yyyy-describe">API specification</a>.
      *
      * @param objectId ID of the object to operate on
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      * @param env environment object specifying the auth token and remote server and protocol
      *
      * @return Response object
@@ -1956,7 +1956,7 @@ public final class DXAPI {
      *
      * @param objectId ID of the object to operate on
      * @param inputObject input object (to be JSON serialized to an input hash)
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      * @param env environment object specifying the auth token and remote server and protocol
      *
      * @return Response object
@@ -1970,7 +1970,7 @@ public final class DXAPI {
      */
     public static <T> T appDescribe(String objectId, Object inputObject, Class<T> outputClass, DXEnvironment env) {
         JsonNode input = mapper.valueToTree(inputObject);
-        return DXJSON.safeTreeToValue(
+        return DXJSON.safeTreeToValueIgnoreUnknown(
             new DXHTTPRequest(env).request("/" + objectId + "/" + "describe",
                     input, RetryStrategy.SAFE_TO_RETRY), outputClass);
     }
@@ -2076,7 +2076,7 @@ public final class DXAPI {
      * <p>For more information about this method, see the <a href="https://documentation.dnanexus.com/developer/api/running-analyses/apps#api-method-app-xxxx-yyyy-get">API specification</a>.
      *
      * @param objectId ID of the object to operate on
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      *
      * @return Response object
      *
@@ -2097,7 +2097,7 @@ public final class DXAPI {
      *
      * @param objectId ID of the object to operate on
      * @param inputObject input object (to be JSON serialized to an input hash)
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      *
      * @return Response object
      *
@@ -2110,7 +2110,7 @@ public final class DXAPI {
      */
     public static <T> T appGet(String objectId, Object inputObject, Class<T> outputClass) {
         JsonNode input = mapper.valueToTree(inputObject);
-        return DXJSON.safeTreeToValue(
+        return DXJSON.safeTreeToValueIgnoreUnknown(
                 new DXHTTPRequest().request("/" + objectId + "/" + "get",
                         input, RetryStrategy.SAFE_TO_RETRY), outputClass);
     }
@@ -2120,7 +2120,7 @@ public final class DXAPI {
      * <p>For more information about this method, see the <a href="https://documentation.dnanexus.com/developer/api/running-analyses/apps#api-method-app-xxxx-yyyy-get">API specification</a>.
      *
      * @param objectId ID of the object to operate on
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      * @param env environment object specifying the auth token and remote server and protocol
      *
      * @return Response object
@@ -2142,7 +2142,7 @@ public final class DXAPI {
      *
      * @param objectId ID of the object to operate on
      * @param inputObject input object (to be JSON serialized to an input hash)
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      * @param env environment object specifying the auth token and remote server and protocol
      *
      * @return Response object
@@ -2156,7 +2156,7 @@ public final class DXAPI {
      */
     public static <T> T appGet(String objectId, Object inputObject, Class<T> outputClass, DXEnvironment env) {
         JsonNode input = mapper.valueToTree(inputObject);
-        return DXJSON.safeTreeToValue(
+        return DXJSON.safeTreeToValueIgnoreUnknown(
             new DXHTTPRequest(env).request("/" + objectId + "/" + "get",
                     input, RetryStrategy.SAFE_TO_RETRY), outputClass);
     }
@@ -2262,7 +2262,7 @@ public final class DXAPI {
      * <p>For more information about this method, see the <a href="https://documentation.dnanexus.com/developer/api/running-analyses/apps#api-method-app-xxxx-yyyy-install">API specification</a>.
      *
      * @param objectId ID of the object to operate on
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      *
      * @return Response object
      *
@@ -2283,7 +2283,7 @@ public final class DXAPI {
      *
      * @param objectId ID of the object to operate on
      * @param inputObject input object (to be JSON serialized to an input hash)
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      *
      * @return Response object
      *
@@ -2296,7 +2296,7 @@ public final class DXAPI {
      */
     public static <T> T appInstall(String objectId, Object inputObject, Class<T> outputClass) {
         JsonNode input = mapper.valueToTree(inputObject);
-        return DXJSON.safeTreeToValue(
+        return DXJSON.safeTreeToValueIgnoreUnknown(
                 new DXHTTPRequest().request("/" + objectId + "/" + "install",
                         input, RetryStrategy.SAFE_TO_RETRY), outputClass);
     }
@@ -2306,7 +2306,7 @@ public final class DXAPI {
      * <p>For more information about this method, see the <a href="https://documentation.dnanexus.com/developer/api/running-analyses/apps#api-method-app-xxxx-yyyy-install">API specification</a>.
      *
      * @param objectId ID of the object to operate on
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      * @param env environment object specifying the auth token and remote server and protocol
      *
      * @return Response object
@@ -2328,7 +2328,7 @@ public final class DXAPI {
      *
      * @param objectId ID of the object to operate on
      * @param inputObject input object (to be JSON serialized to an input hash)
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      * @param env environment object specifying the auth token and remote server and protocol
      *
      * @return Response object
@@ -2342,7 +2342,7 @@ public final class DXAPI {
      */
     public static <T> T appInstall(String objectId, Object inputObject, Class<T> outputClass, DXEnvironment env) {
         JsonNode input = mapper.valueToTree(inputObject);
-        return DXJSON.safeTreeToValue(
+        return DXJSON.safeTreeToValueIgnoreUnknown(
             new DXHTTPRequest(env).request("/" + objectId + "/" + "install",
                     input, RetryStrategy.SAFE_TO_RETRY), outputClass);
     }
@@ -2448,7 +2448,7 @@ public final class DXAPI {
      * <p>For more information about this method, see the <a href="https://documentation.dnanexus.com/developer/api/running-analyses/apps#api-method-app-xxxx-yyyy-listauthorizedusers">API specification</a>.
      *
      * @param objectId ID of the object to operate on
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      *
      * @return Response object
      *
@@ -2469,7 +2469,7 @@ public final class DXAPI {
      *
      * @param objectId ID of the object to operate on
      * @param inputObject input object (to be JSON serialized to an input hash)
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      *
      * @return Response object
      *
@@ -2482,7 +2482,7 @@ public final class DXAPI {
      */
     public static <T> T appListAuthorizedUsers(String objectId, Object inputObject, Class<T> outputClass) {
         JsonNode input = mapper.valueToTree(inputObject);
-        return DXJSON.safeTreeToValue(
+        return DXJSON.safeTreeToValueIgnoreUnknown(
                 new DXHTTPRequest().request("/" + objectId + "/" + "listAuthorizedUsers",
                         input, RetryStrategy.SAFE_TO_RETRY), outputClass);
     }
@@ -2492,7 +2492,7 @@ public final class DXAPI {
      * <p>For more information about this method, see the <a href="https://documentation.dnanexus.com/developer/api/running-analyses/apps#api-method-app-xxxx-yyyy-listauthorizedusers">API specification</a>.
      *
      * @param objectId ID of the object to operate on
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      * @param env environment object specifying the auth token and remote server and protocol
      *
      * @return Response object
@@ -2514,7 +2514,7 @@ public final class DXAPI {
      *
      * @param objectId ID of the object to operate on
      * @param inputObject input object (to be JSON serialized to an input hash)
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      * @param env environment object specifying the auth token and remote server and protocol
      *
      * @return Response object
@@ -2528,7 +2528,7 @@ public final class DXAPI {
      */
     public static <T> T appListAuthorizedUsers(String objectId, Object inputObject, Class<T> outputClass, DXEnvironment env) {
         JsonNode input = mapper.valueToTree(inputObject);
-        return DXJSON.safeTreeToValue(
+        return DXJSON.safeTreeToValueIgnoreUnknown(
             new DXHTTPRequest(env).request("/" + objectId + "/" + "listAuthorizedUsers",
                     input, RetryStrategy.SAFE_TO_RETRY), outputClass);
     }
@@ -2634,7 +2634,7 @@ public final class DXAPI {
      * <p>For more information about this method, see the <a href="https://documentation.dnanexus.com/developer/api/running-analyses/apps#api-method-app-xxxx-yyyy-listcategories">API specification</a>.
      *
      * @param objectId ID of the object to operate on
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      *
      * @return Response object
      *
@@ -2655,7 +2655,7 @@ public final class DXAPI {
      *
      * @param objectId ID of the object to operate on
      * @param inputObject input object (to be JSON serialized to an input hash)
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      *
      * @return Response object
      *
@@ -2668,7 +2668,7 @@ public final class DXAPI {
      */
     public static <T> T appListCategories(String objectId, Object inputObject, Class<T> outputClass) {
         JsonNode input = mapper.valueToTree(inputObject);
-        return DXJSON.safeTreeToValue(
+        return DXJSON.safeTreeToValueIgnoreUnknown(
                 new DXHTTPRequest().request("/" + objectId + "/" + "listCategories",
                         input, RetryStrategy.SAFE_TO_RETRY), outputClass);
     }
@@ -2678,7 +2678,7 @@ public final class DXAPI {
      * <p>For more information about this method, see the <a href="https://documentation.dnanexus.com/developer/api/running-analyses/apps#api-method-app-xxxx-yyyy-listcategories">API specification</a>.
      *
      * @param objectId ID of the object to operate on
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      * @param env environment object specifying the auth token and remote server and protocol
      *
      * @return Response object
@@ -2700,7 +2700,7 @@ public final class DXAPI {
      *
      * @param objectId ID of the object to operate on
      * @param inputObject input object (to be JSON serialized to an input hash)
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      * @param env environment object specifying the auth token and remote server and protocol
      *
      * @return Response object
@@ -2714,7 +2714,7 @@ public final class DXAPI {
      */
     public static <T> T appListCategories(String objectId, Object inputObject, Class<T> outputClass, DXEnvironment env) {
         JsonNode input = mapper.valueToTree(inputObject);
-        return DXJSON.safeTreeToValue(
+        return DXJSON.safeTreeToValueIgnoreUnknown(
             new DXHTTPRequest(env).request("/" + objectId + "/" + "listCategories",
                     input, RetryStrategy.SAFE_TO_RETRY), outputClass);
     }
@@ -2820,7 +2820,7 @@ public final class DXAPI {
      * <p>For more information about this method, see the <a href="https://documentation.dnanexus.com/developer/api/running-analyses/apps#api-method-app-xxxx-yyyy-listdevelopers">API specification</a>.
      *
      * @param objectId ID of the object to operate on
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      *
      * @return Response object
      *
@@ -2841,7 +2841,7 @@ public final class DXAPI {
      *
      * @param objectId ID of the object to operate on
      * @param inputObject input object (to be JSON serialized to an input hash)
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      *
      * @return Response object
      *
@@ -2854,7 +2854,7 @@ public final class DXAPI {
      */
     public static <T> T appListDevelopers(String objectId, Object inputObject, Class<T> outputClass) {
         JsonNode input = mapper.valueToTree(inputObject);
-        return DXJSON.safeTreeToValue(
+        return DXJSON.safeTreeToValueIgnoreUnknown(
                 new DXHTTPRequest().request("/" + objectId + "/" + "listDevelopers",
                         input, RetryStrategy.SAFE_TO_RETRY), outputClass);
     }
@@ -2864,7 +2864,7 @@ public final class DXAPI {
      * <p>For more information about this method, see the <a href="https://documentation.dnanexus.com/developer/api/running-analyses/apps#api-method-app-xxxx-yyyy-listdevelopers">API specification</a>.
      *
      * @param objectId ID of the object to operate on
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      * @param env environment object specifying the auth token and remote server and protocol
      *
      * @return Response object
@@ -2886,7 +2886,7 @@ public final class DXAPI {
      *
      * @param objectId ID of the object to operate on
      * @param inputObject input object (to be JSON serialized to an input hash)
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      * @param env environment object specifying the auth token and remote server and protocol
      *
      * @return Response object
@@ -2900,7 +2900,7 @@ public final class DXAPI {
      */
     public static <T> T appListDevelopers(String objectId, Object inputObject, Class<T> outputClass, DXEnvironment env) {
         JsonNode input = mapper.valueToTree(inputObject);
-        return DXJSON.safeTreeToValue(
+        return DXJSON.safeTreeToValueIgnoreUnknown(
             new DXHTTPRequest(env).request("/" + objectId + "/" + "listDevelopers",
                     input, RetryStrategy.SAFE_TO_RETRY), outputClass);
     }
@@ -3006,7 +3006,7 @@ public final class DXAPI {
      * <p>For more information about this method, see the <a href="https://documentation.dnanexus.com/developer/api/running-analyses/apps#api-method-app-xxxx-yyyy-publish">API specification</a>.
      *
      * @param objectId ID of the object to operate on
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      *
      * @return Response object
      *
@@ -3027,7 +3027,7 @@ public final class DXAPI {
      *
      * @param objectId ID of the object to operate on
      * @param inputObject input object (to be JSON serialized to an input hash)
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      *
      * @return Response object
      *
@@ -3040,7 +3040,7 @@ public final class DXAPI {
      */
     public static <T> T appPublish(String objectId, Object inputObject, Class<T> outputClass) {
         JsonNode input = mapper.valueToTree(inputObject);
-        return DXJSON.safeTreeToValue(
+        return DXJSON.safeTreeToValueIgnoreUnknown(
                 new DXHTTPRequest().request("/" + objectId + "/" + "publish",
                         input, RetryStrategy.SAFE_TO_RETRY), outputClass);
     }
@@ -3050,7 +3050,7 @@ public final class DXAPI {
      * <p>For more information about this method, see the <a href="https://documentation.dnanexus.com/developer/api/running-analyses/apps#api-method-app-xxxx-yyyy-publish">API specification</a>.
      *
      * @param objectId ID of the object to operate on
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      * @param env environment object specifying the auth token and remote server and protocol
      *
      * @return Response object
@@ -3072,7 +3072,7 @@ public final class DXAPI {
      *
      * @param objectId ID of the object to operate on
      * @param inputObject input object (to be JSON serialized to an input hash)
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      * @param env environment object specifying the auth token and remote server and protocol
      *
      * @return Response object
@@ -3086,7 +3086,7 @@ public final class DXAPI {
      */
     public static <T> T appPublish(String objectId, Object inputObject, Class<T> outputClass, DXEnvironment env) {
         JsonNode input = mapper.valueToTree(inputObject);
-        return DXJSON.safeTreeToValue(
+        return DXJSON.safeTreeToValueIgnoreUnknown(
             new DXHTTPRequest(env).request("/" + objectId + "/" + "publish",
                     input, RetryStrategy.SAFE_TO_RETRY), outputClass);
     }
@@ -3192,7 +3192,7 @@ public final class DXAPI {
      * <p>For more information about this method, see the <a href="https://documentation.dnanexus.com/developer/api/running-analyses/apps#api-method-app-xxxx-yyyy-removeauthorizedusers">API specification</a>.
      *
      * @param objectId ID of the object to operate on
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      *
      * @return Response object
      *
@@ -3213,7 +3213,7 @@ public final class DXAPI {
      *
      * @param objectId ID of the object to operate on
      * @param inputObject input object (to be JSON serialized to an input hash)
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      *
      * @return Response object
      *
@@ -3226,7 +3226,7 @@ public final class DXAPI {
      */
     public static <T> T appRemoveAuthorizedUsers(String objectId, Object inputObject, Class<T> outputClass) {
         JsonNode input = mapper.valueToTree(inputObject);
-        return DXJSON.safeTreeToValue(
+        return DXJSON.safeTreeToValueIgnoreUnknown(
                 new DXHTTPRequest().request("/" + objectId + "/" + "removeAuthorizedUsers",
                         input, RetryStrategy.SAFE_TO_RETRY), outputClass);
     }
@@ -3236,7 +3236,7 @@ public final class DXAPI {
      * <p>For more information about this method, see the <a href="https://documentation.dnanexus.com/developer/api/running-analyses/apps#api-method-app-xxxx-yyyy-removeauthorizedusers">API specification</a>.
      *
      * @param objectId ID of the object to operate on
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      * @param env environment object specifying the auth token and remote server and protocol
      *
      * @return Response object
@@ -3258,7 +3258,7 @@ public final class DXAPI {
      *
      * @param objectId ID of the object to operate on
      * @param inputObject input object (to be JSON serialized to an input hash)
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      * @param env environment object specifying the auth token and remote server and protocol
      *
      * @return Response object
@@ -3272,7 +3272,7 @@ public final class DXAPI {
      */
     public static <T> T appRemoveAuthorizedUsers(String objectId, Object inputObject, Class<T> outputClass, DXEnvironment env) {
         JsonNode input = mapper.valueToTree(inputObject);
-        return DXJSON.safeTreeToValue(
+        return DXJSON.safeTreeToValueIgnoreUnknown(
             new DXHTTPRequest(env).request("/" + objectId + "/" + "removeAuthorizedUsers",
                     input, RetryStrategy.SAFE_TO_RETRY), outputClass);
     }
@@ -3378,7 +3378,7 @@ public final class DXAPI {
      * <p>For more information about this method, see the <a href="https://documentation.dnanexus.com/developer/api/running-analyses/apps#api-method-app-xxxx-yyyy-removecategories">API specification</a>.
      *
      * @param objectId ID of the object to operate on
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      *
      * @return Response object
      *
@@ -3399,7 +3399,7 @@ public final class DXAPI {
      *
      * @param objectId ID of the object to operate on
      * @param inputObject input object (to be JSON serialized to an input hash)
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      *
      * @return Response object
      *
@@ -3412,7 +3412,7 @@ public final class DXAPI {
      */
     public static <T> T appRemoveCategories(String objectId, Object inputObject, Class<T> outputClass) {
         JsonNode input = mapper.valueToTree(inputObject);
-        return DXJSON.safeTreeToValue(
+        return DXJSON.safeTreeToValueIgnoreUnknown(
                 new DXHTTPRequest().request("/" + objectId + "/" + "removeCategories",
                         input, RetryStrategy.SAFE_TO_RETRY), outputClass);
     }
@@ -3422,7 +3422,7 @@ public final class DXAPI {
      * <p>For more information about this method, see the <a href="https://documentation.dnanexus.com/developer/api/running-analyses/apps#api-method-app-xxxx-yyyy-removecategories">API specification</a>.
      *
      * @param objectId ID of the object to operate on
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      * @param env environment object specifying the auth token and remote server and protocol
      *
      * @return Response object
@@ -3444,7 +3444,7 @@ public final class DXAPI {
      *
      * @param objectId ID of the object to operate on
      * @param inputObject input object (to be JSON serialized to an input hash)
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      * @param env environment object specifying the auth token and remote server and protocol
      *
      * @return Response object
@@ -3458,7 +3458,7 @@ public final class DXAPI {
      */
     public static <T> T appRemoveCategories(String objectId, Object inputObject, Class<T> outputClass, DXEnvironment env) {
         JsonNode input = mapper.valueToTree(inputObject);
-        return DXJSON.safeTreeToValue(
+        return DXJSON.safeTreeToValueIgnoreUnknown(
             new DXHTTPRequest(env).request("/" + objectId + "/" + "removeCategories",
                     input, RetryStrategy.SAFE_TO_RETRY), outputClass);
     }
@@ -3564,7 +3564,7 @@ public final class DXAPI {
      * <p>For more information about this method, see the <a href="https://documentation.dnanexus.com/developer/api/running-analyses/apps#api-method-app-xxxx-yyyy-removedevelopers">API specification</a>.
      *
      * @param objectId ID of the object to operate on
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      *
      * @return Response object
      *
@@ -3585,7 +3585,7 @@ public final class DXAPI {
      *
      * @param objectId ID of the object to operate on
      * @param inputObject input object (to be JSON serialized to an input hash)
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      *
      * @return Response object
      *
@@ -3598,7 +3598,7 @@ public final class DXAPI {
      */
     public static <T> T appRemoveDevelopers(String objectId, Object inputObject, Class<T> outputClass) {
         JsonNode input = mapper.valueToTree(inputObject);
-        return DXJSON.safeTreeToValue(
+        return DXJSON.safeTreeToValueIgnoreUnknown(
                 new DXHTTPRequest().request("/" + objectId + "/" + "removeDevelopers",
                         input, RetryStrategy.SAFE_TO_RETRY), outputClass);
     }
@@ -3608,7 +3608,7 @@ public final class DXAPI {
      * <p>For more information about this method, see the <a href="https://documentation.dnanexus.com/developer/api/running-analyses/apps#api-method-app-xxxx-yyyy-removedevelopers">API specification</a>.
      *
      * @param objectId ID of the object to operate on
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      * @param env environment object specifying the auth token and remote server and protocol
      *
      * @return Response object
@@ -3630,7 +3630,7 @@ public final class DXAPI {
      *
      * @param objectId ID of the object to operate on
      * @param inputObject input object (to be JSON serialized to an input hash)
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      * @param env environment object specifying the auth token and remote server and protocol
      *
      * @return Response object
@@ -3644,7 +3644,7 @@ public final class DXAPI {
      */
     public static <T> T appRemoveDevelopers(String objectId, Object inputObject, Class<T> outputClass, DXEnvironment env) {
         JsonNode input = mapper.valueToTree(inputObject);
-        return DXJSON.safeTreeToValue(
+        return DXJSON.safeTreeToValueIgnoreUnknown(
             new DXHTTPRequest(env).request("/" + objectId + "/" + "removeDevelopers",
                     input, RetryStrategy.SAFE_TO_RETRY), outputClass);
     }
@@ -3750,7 +3750,7 @@ public final class DXAPI {
      * <p>For more information about this method, see the <a href="https://documentation.dnanexus.com/developer/api/running-analyses/apps#api-method-app-xxxx-yyyy-removetags">API specification</a>.
      *
      * @param objectId ID of the object to operate on
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      *
      * @return Response object
      *
@@ -3771,7 +3771,7 @@ public final class DXAPI {
      *
      * @param objectId ID of the object to operate on
      * @param inputObject input object (to be JSON serialized to an input hash)
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      *
      * @return Response object
      *
@@ -3784,7 +3784,7 @@ public final class DXAPI {
      */
     public static <T> T appRemoveTags(String objectId, Object inputObject, Class<T> outputClass) {
         JsonNode input = mapper.valueToTree(inputObject);
-        return DXJSON.safeTreeToValue(
+        return DXJSON.safeTreeToValueIgnoreUnknown(
                 new DXHTTPRequest().request("/" + objectId + "/" + "removeTags",
                         input, RetryStrategy.SAFE_TO_RETRY), outputClass);
     }
@@ -3794,7 +3794,7 @@ public final class DXAPI {
      * <p>For more information about this method, see the <a href="https://documentation.dnanexus.com/developer/api/running-analyses/apps#api-method-app-xxxx-yyyy-removetags">API specification</a>.
      *
      * @param objectId ID of the object to operate on
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      * @param env environment object specifying the auth token and remote server and protocol
      *
      * @return Response object
@@ -3816,7 +3816,7 @@ public final class DXAPI {
      *
      * @param objectId ID of the object to operate on
      * @param inputObject input object (to be JSON serialized to an input hash)
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      * @param env environment object specifying the auth token and remote server and protocol
      *
      * @return Response object
@@ -3830,7 +3830,7 @@ public final class DXAPI {
      */
     public static <T> T appRemoveTags(String objectId, Object inputObject, Class<T> outputClass, DXEnvironment env) {
         JsonNode input = mapper.valueToTree(inputObject);
-        return DXJSON.safeTreeToValue(
+        return DXJSON.safeTreeToValueIgnoreUnknown(
             new DXHTTPRequest(env).request("/" + objectId + "/" + "removeTags",
                     input, RetryStrategy.SAFE_TO_RETRY), outputClass);
     }
@@ -3936,7 +3936,7 @@ public final class DXAPI {
      * <p>For more information about this method, see the <a href="https://documentation.dnanexus.com/developer/api/running-analyses/apps#api-method-app-xxxx-yyyy-run">API specification</a>.
      *
      * @param objectId ID of the object to operate on
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      *
      * @return Response object
      *
@@ -3957,7 +3957,7 @@ public final class DXAPI {
      *
      * @param objectId ID of the object to operate on
      * @param inputObject input object (to be JSON serialized to an input hash)
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      *
      * @return Response object
      *
@@ -3970,7 +3970,7 @@ public final class DXAPI {
      */
     public static <T> T appRun(String objectId, Object inputObject, Class<T> outputClass) {
         JsonNode input = Nonce.updateNonce(mapper.valueToTree(inputObject));
-        return DXJSON.safeTreeToValue(
+        return DXJSON.safeTreeToValueIgnoreUnknown(
                 new DXHTTPRequest().request("/" + objectId + "/" + "run",
                         input, RetryStrategy.SAFE_TO_RETRY), outputClass);
     }
@@ -3980,7 +3980,7 @@ public final class DXAPI {
      * <p>For more information about this method, see the <a href="https://documentation.dnanexus.com/developer/api/running-analyses/apps#api-method-app-xxxx-yyyy-run">API specification</a>.
      *
      * @param objectId ID of the object to operate on
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      * @param env environment object specifying the auth token and remote server and protocol
      *
      * @return Response object
@@ -4002,7 +4002,7 @@ public final class DXAPI {
      *
      * @param objectId ID of the object to operate on
      * @param inputObject input object (to be JSON serialized to an input hash)
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      * @param env environment object specifying the auth token and remote server and protocol
      *
      * @return Response object
@@ -4016,7 +4016,7 @@ public final class DXAPI {
      */
     public static <T> T appRun(String objectId, Object inputObject, Class<T> outputClass, DXEnvironment env) {
         JsonNode input = Nonce.updateNonce(mapper.valueToTree(inputObject));
-        return DXJSON.safeTreeToValue(
+        return DXJSON.safeTreeToValueIgnoreUnknown(
             new DXHTTPRequest(env).request("/" + objectId + "/" + "run",
                     input, RetryStrategy.SAFE_TO_RETRY), outputClass);
     }
@@ -4122,7 +4122,7 @@ public final class DXAPI {
      * <p>For more information about this method, see the <a href="https://documentation.dnanexus.com/developer/api/running-analyses/apps#api-method-app-xxxx-yyyy-validatebatch">API specification</a>.
      *
      * @param objectId ID of the object to operate on
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      *
      * @return Response object
      *
@@ -4143,7 +4143,7 @@ public final class DXAPI {
      *
      * @param objectId ID of the object to operate on
      * @param inputObject input object (to be JSON serialized to an input hash)
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      *
      * @return Response object
      *
@@ -4156,7 +4156,7 @@ public final class DXAPI {
      */
     public static <T> T appValidateBatch(String objectId, Object inputObject, Class<T> outputClass) {
         JsonNode input = mapper.valueToTree(inputObject);
-        return DXJSON.safeTreeToValue(
+        return DXJSON.safeTreeToValueIgnoreUnknown(
                 new DXHTTPRequest().request("/" + objectId + "/" + "validateBatch",
                         input, RetryStrategy.SAFE_TO_RETRY), outputClass);
     }
@@ -4166,7 +4166,7 @@ public final class DXAPI {
      * <p>For more information about this method, see the <a href="https://documentation.dnanexus.com/developer/api/running-analyses/apps#api-method-app-xxxx-yyyy-validatebatch">API specification</a>.
      *
      * @param objectId ID of the object to operate on
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      * @param env environment object specifying the auth token and remote server and protocol
      *
      * @return Response object
@@ -4188,7 +4188,7 @@ public final class DXAPI {
      *
      * @param objectId ID of the object to operate on
      * @param inputObject input object (to be JSON serialized to an input hash)
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      * @param env environment object specifying the auth token and remote server and protocol
      *
      * @return Response object
@@ -4202,7 +4202,7 @@ public final class DXAPI {
      */
     public static <T> T appValidateBatch(String objectId, Object inputObject, Class<T> outputClass, DXEnvironment env) {
         JsonNode input = mapper.valueToTree(inputObject);
-        return DXJSON.safeTreeToValue(
+        return DXJSON.safeTreeToValueIgnoreUnknown(
             new DXHTTPRequest(env).request("/" + objectId + "/" + "validateBatch",
                     input, RetryStrategy.SAFE_TO_RETRY), outputClass);
     }
@@ -4308,7 +4308,7 @@ public final class DXAPI {
      * <p>For more information about this method, see the <a href="https://documentation.dnanexus.com/developer/api/running-analyses/apps#api-method-app-xxxx-yyyy-uninstall">API specification</a>.
      *
      * @param objectId ID of the object to operate on
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      *
      * @return Response object
      *
@@ -4329,7 +4329,7 @@ public final class DXAPI {
      *
      * @param objectId ID of the object to operate on
      * @param inputObject input object (to be JSON serialized to an input hash)
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      *
      * @return Response object
      *
@@ -4342,7 +4342,7 @@ public final class DXAPI {
      */
     public static <T> T appUninstall(String objectId, Object inputObject, Class<T> outputClass) {
         JsonNode input = mapper.valueToTree(inputObject);
-        return DXJSON.safeTreeToValue(
+        return DXJSON.safeTreeToValueIgnoreUnknown(
                 new DXHTTPRequest().request("/" + objectId + "/" + "uninstall",
                         input, RetryStrategy.SAFE_TO_RETRY), outputClass);
     }
@@ -4352,7 +4352,7 @@ public final class DXAPI {
      * <p>For more information about this method, see the <a href="https://documentation.dnanexus.com/developer/api/running-analyses/apps#api-method-app-xxxx-yyyy-uninstall">API specification</a>.
      *
      * @param objectId ID of the object to operate on
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      * @param env environment object specifying the auth token and remote server and protocol
      *
      * @return Response object
@@ -4374,7 +4374,7 @@ public final class DXAPI {
      *
      * @param objectId ID of the object to operate on
      * @param inputObject input object (to be JSON serialized to an input hash)
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      * @param env environment object specifying the auth token and remote server and protocol
      *
      * @return Response object
@@ -4388,7 +4388,7 @@ public final class DXAPI {
      */
     public static <T> T appUninstall(String objectId, Object inputObject, Class<T> outputClass, DXEnvironment env) {
         JsonNode input = mapper.valueToTree(inputObject);
-        return DXJSON.safeTreeToValue(
+        return DXJSON.safeTreeToValueIgnoreUnknown(
             new DXHTTPRequest(env).request("/" + objectId + "/" + "uninstall",
                     input, RetryStrategy.SAFE_TO_RETRY), outputClass);
     }
@@ -4494,7 +4494,7 @@ public final class DXAPI {
      * <p>For more information about this method, see the <a href="https://documentation.dnanexus.com/developer/api/running-analyses/apps#api-method-app-xxxx-yyyy-update">API specification</a>.
      *
      * @param objectId ID of the object to operate on
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      *
      * @return Response object
      *
@@ -4515,7 +4515,7 @@ public final class DXAPI {
      *
      * @param objectId ID of the object to operate on
      * @param inputObject input object (to be JSON serialized to an input hash)
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      *
      * @return Response object
      *
@@ -4528,7 +4528,7 @@ public final class DXAPI {
      */
     public static <T> T appUpdate(String objectId, Object inputObject, Class<T> outputClass) {
         JsonNode input = mapper.valueToTree(inputObject);
-        return DXJSON.safeTreeToValue(
+        return DXJSON.safeTreeToValueIgnoreUnknown(
                 new DXHTTPRequest().request("/" + objectId + "/" + "update",
                         input, RetryStrategy.SAFE_TO_RETRY), outputClass);
     }
@@ -4538,7 +4538,7 @@ public final class DXAPI {
      * <p>For more information about this method, see the <a href="https://documentation.dnanexus.com/developer/api/running-analyses/apps#api-method-app-xxxx-yyyy-update">API specification</a>.
      *
      * @param objectId ID of the object to operate on
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      * @param env environment object specifying the auth token and remote server and protocol
      *
      * @return Response object
@@ -4560,7 +4560,7 @@ public final class DXAPI {
      *
      * @param objectId ID of the object to operate on
      * @param inputObject input object (to be JSON serialized to an input hash)
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      * @param env environment object specifying the auth token and remote server and protocol
      *
      * @return Response object
@@ -4574,7 +4574,7 @@ public final class DXAPI {
      */
     public static <T> T appUpdate(String objectId, Object inputObject, Class<T> outputClass, DXEnvironment env) {
         JsonNode input = mapper.valueToTree(inputObject);
-        return DXJSON.safeTreeToValue(
+        return DXJSON.safeTreeToValueIgnoreUnknown(
             new DXHTTPRequest(env).request("/" + objectId + "/" + "update",
                     input, RetryStrategy.SAFE_TO_RETRY), outputClass);
     }
@@ -4679,7 +4679,7 @@ public final class DXAPI {
      *
      * <p>For more information about this method, see the <a href="https://documentation.dnanexus.com/developer/api/running-analyses/apps#api-method-app-new">API specification</a>.
      *
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      *
      * @return Server response parsed from JSON
      *
@@ -4698,7 +4698,7 @@ public final class DXAPI {
      *
      * <p>For more information about this method, see the <a href="https://documentation.dnanexus.com/developer/api/running-analyses/apps#api-method-app-new">API specification</a>.
      *
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      * @param env environment object specifying the auth token and remote server and protocol
      *
      * @return Server response parsed from JSON
@@ -4719,7 +4719,7 @@ public final class DXAPI {
      * <p>For more information about this method, see the <a href="https://documentation.dnanexus.com/developer/api/running-analyses/apps#api-method-app-new">API specification</a>.
      *
      * @param inputObject input object (to be JSON serialized to an input hash)
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      *
      * @return Server response parsed from JSON
      *
@@ -4732,7 +4732,7 @@ public final class DXAPI {
      */
     public static <T> T appNew(Object inputObject, Class<T> outputClass) {
         JsonNode input = Nonce.updateNonce(mapper.valueToTree(inputObject));
-        return DXJSON.safeTreeToValue(
+        return DXJSON.safeTreeToValueIgnoreUnknown(
                 new DXHTTPRequest().request("/app/new", input, RetryStrategy.SAFE_TO_RETRY),
                 outputClass);
     }
@@ -4742,7 +4742,7 @@ public final class DXAPI {
      * <p>For more information about this method, see the <a href="https://documentation.dnanexus.com/developer/api/running-analyses/apps#api-method-app-new">API specification</a>.
      *
      * @param inputObject input object (to be JSON serialized to an input hash)
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      * @param env environment object specifying the auth token and remote server and protocol
      *
      * @return Server response parsed from JSON
@@ -4756,7 +4756,7 @@ public final class DXAPI {
      */
     public static <T> T appNew(Object inputObject, Class<T> outputClass, DXEnvironment env) {
         JsonNode input = Nonce.updateNonce(mapper.valueToTree(inputObject));
-        return DXJSON.safeTreeToValue(
+        return DXJSON.safeTreeToValueIgnoreUnknown(
                 new DXHTTPRequest(env).request("/app/new", input, RetryStrategy.SAFE_TO_RETRY),
                 outputClass);
     }
@@ -4855,7 +4855,7 @@ public final class DXAPI {
      * <p>For more information about this method, see the <a href="https://documentation.dnanexus.com/developer/api/introduction-to-data-object-metadata/tags#api-method-class-xxxx-addtags">API specification</a>.
      *
      * @param objectId ID of the object to operate on
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      *
      * @return Response object
      *
@@ -4876,7 +4876,7 @@ public final class DXAPI {
      *
      * @param objectId ID of the object to operate on
      * @param inputObject input object (to be JSON serialized to an input hash)
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      *
      * @return Response object
      *
@@ -4889,7 +4889,7 @@ public final class DXAPI {
      */
     public static <T> T appletAddTags(String objectId, Object inputObject, Class<T> outputClass) {
         JsonNode input = mapper.valueToTree(inputObject);
-        return DXJSON.safeTreeToValue(
+        return DXJSON.safeTreeToValueIgnoreUnknown(
                 new DXHTTPRequest().request("/" + objectId + "/" + "addTags",
                         input, RetryStrategy.SAFE_TO_RETRY), outputClass);
     }
@@ -4899,7 +4899,7 @@ public final class DXAPI {
      * <p>For more information about this method, see the <a href="https://documentation.dnanexus.com/developer/api/introduction-to-data-object-metadata/tags#api-method-class-xxxx-addtags">API specification</a>.
      *
      * @param objectId ID of the object to operate on
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      * @param env environment object specifying the auth token and remote server and protocol
      *
      * @return Response object
@@ -4921,7 +4921,7 @@ public final class DXAPI {
      *
      * @param objectId ID of the object to operate on
      * @param inputObject input object (to be JSON serialized to an input hash)
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      * @param env environment object specifying the auth token and remote server and protocol
      *
      * @return Response object
@@ -4935,7 +4935,7 @@ public final class DXAPI {
      */
     public static <T> T appletAddTags(String objectId, Object inputObject, Class<T> outputClass, DXEnvironment env) {
         JsonNode input = mapper.valueToTree(inputObject);
-        return DXJSON.safeTreeToValue(
+        return DXJSON.safeTreeToValueIgnoreUnknown(
             new DXHTTPRequest(env).request("/" + objectId + "/" + "addTags",
                     input, RetryStrategy.SAFE_TO_RETRY), outputClass);
     }
@@ -5041,7 +5041,7 @@ public final class DXAPI {
      * <p>For more information about this method, see the <a href="https://documentation.dnanexus.com/developer/api/running-analyses/applets-and-entry-points#api-method-applet-xxxx-describe">API specification</a>.
      *
      * @param objectId ID of the object to operate on
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      *
      * @return Response object
      *
@@ -5062,7 +5062,7 @@ public final class DXAPI {
      *
      * @param objectId ID of the object to operate on
      * @param inputObject input object (to be JSON serialized to an input hash)
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      *
      * @return Response object
      *
@@ -5075,7 +5075,7 @@ public final class DXAPI {
      */
     public static <T> T appletDescribe(String objectId, Object inputObject, Class<T> outputClass) {
         JsonNode input = mapper.valueToTree(inputObject);
-        return DXJSON.safeTreeToValue(
+        return DXJSON.safeTreeToValueIgnoreUnknown(
                 new DXHTTPRequest().request("/" + objectId + "/" + "describe",
                         input, RetryStrategy.SAFE_TO_RETRY), outputClass);
     }
@@ -5085,7 +5085,7 @@ public final class DXAPI {
      * <p>For more information about this method, see the <a href="https://documentation.dnanexus.com/developer/api/running-analyses/applets-and-entry-points#api-method-applet-xxxx-describe">API specification</a>.
      *
      * @param objectId ID of the object to operate on
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      * @param env environment object specifying the auth token and remote server and protocol
      *
      * @return Response object
@@ -5107,7 +5107,7 @@ public final class DXAPI {
      *
      * @param objectId ID of the object to operate on
      * @param inputObject input object (to be JSON serialized to an input hash)
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      * @param env environment object specifying the auth token and remote server and protocol
      *
      * @return Response object
@@ -5121,7 +5121,7 @@ public final class DXAPI {
      */
     public static <T> T appletDescribe(String objectId, Object inputObject, Class<T> outputClass, DXEnvironment env) {
         JsonNode input = mapper.valueToTree(inputObject);
-        return DXJSON.safeTreeToValue(
+        return DXJSON.safeTreeToValueIgnoreUnknown(
             new DXHTTPRequest(env).request("/" + objectId + "/" + "describe",
                     input, RetryStrategy.SAFE_TO_RETRY), outputClass);
     }
@@ -5227,7 +5227,7 @@ public final class DXAPI {
      * <p>For more information about this method, see the <a href="https://documentation.dnanexus.com/developer/api/running-analyses/applets-and-entry-points#api-method-applet-xxxx-get">API specification</a>.
      *
      * @param objectId ID of the object to operate on
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      *
      * @return Response object
      *
@@ -5248,7 +5248,7 @@ public final class DXAPI {
      *
      * @param objectId ID of the object to operate on
      * @param inputObject input object (to be JSON serialized to an input hash)
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      *
      * @return Response object
      *
@@ -5261,7 +5261,7 @@ public final class DXAPI {
      */
     public static <T> T appletGet(String objectId, Object inputObject, Class<T> outputClass) {
         JsonNode input = mapper.valueToTree(inputObject);
-        return DXJSON.safeTreeToValue(
+        return DXJSON.safeTreeToValueIgnoreUnknown(
                 new DXHTTPRequest().request("/" + objectId + "/" + "get",
                         input, RetryStrategy.SAFE_TO_RETRY), outputClass);
     }
@@ -5271,7 +5271,7 @@ public final class DXAPI {
      * <p>For more information about this method, see the <a href="https://documentation.dnanexus.com/developer/api/running-analyses/applets-and-entry-points#api-method-applet-xxxx-get">API specification</a>.
      *
      * @param objectId ID of the object to operate on
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      * @param env environment object specifying the auth token and remote server and protocol
      *
      * @return Response object
@@ -5293,7 +5293,7 @@ public final class DXAPI {
      *
      * @param objectId ID of the object to operate on
      * @param inputObject input object (to be JSON serialized to an input hash)
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      * @param env environment object specifying the auth token and remote server and protocol
      *
      * @return Response object
@@ -5307,7 +5307,7 @@ public final class DXAPI {
      */
     public static <T> T appletGet(String objectId, Object inputObject, Class<T> outputClass, DXEnvironment env) {
         JsonNode input = mapper.valueToTree(inputObject);
-        return DXJSON.safeTreeToValue(
+        return DXJSON.safeTreeToValueIgnoreUnknown(
             new DXHTTPRequest(env).request("/" + objectId + "/" + "get",
                     input, RetryStrategy.SAFE_TO_RETRY), outputClass);
     }
@@ -5413,7 +5413,7 @@ public final class DXAPI {
      * <p>For more information about this method, see the <a href="https://documentation.dnanexus.com/developer/api/data-object-lifecycle/details-and-links#api-method-class-xxxx-getdetails">API specification</a>.
      *
      * @param objectId ID of the object to operate on
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      *
      * @return Response object
      *
@@ -5434,7 +5434,7 @@ public final class DXAPI {
      *
      * @param objectId ID of the object to operate on
      * @param inputObject input object (to be JSON serialized to an input hash)
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      *
      * @return Response object
      *
@@ -5447,7 +5447,7 @@ public final class DXAPI {
      */
     public static <T> T appletGetDetails(String objectId, Object inputObject, Class<T> outputClass) {
         JsonNode input = mapper.valueToTree(inputObject);
-        return DXJSON.safeTreeToValue(
+        return DXJSON.safeTreeToValueIgnoreUnknown(
                 new DXHTTPRequest().request("/" + objectId + "/" + "getDetails",
                         input, RetryStrategy.SAFE_TO_RETRY), outputClass);
     }
@@ -5457,7 +5457,7 @@ public final class DXAPI {
      * <p>For more information about this method, see the <a href="https://documentation.dnanexus.com/developer/api/data-object-lifecycle/details-and-links#api-method-class-xxxx-getdetails">API specification</a>.
      *
      * @param objectId ID of the object to operate on
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      * @param env environment object specifying the auth token and remote server and protocol
      *
      * @return Response object
@@ -5479,7 +5479,7 @@ public final class DXAPI {
      *
      * @param objectId ID of the object to operate on
      * @param inputObject input object (to be JSON serialized to an input hash)
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      * @param env environment object specifying the auth token and remote server and protocol
      *
      * @return Response object
@@ -5493,7 +5493,7 @@ public final class DXAPI {
      */
     public static <T> T appletGetDetails(String objectId, Object inputObject, Class<T> outputClass, DXEnvironment env) {
         JsonNode input = mapper.valueToTree(inputObject);
-        return DXJSON.safeTreeToValue(
+        return DXJSON.safeTreeToValueIgnoreUnknown(
             new DXHTTPRequest(env).request("/" + objectId + "/" + "getDetails",
                     input, RetryStrategy.SAFE_TO_RETRY), outputClass);
     }
@@ -5599,7 +5599,7 @@ public final class DXAPI {
      * <p>For more information about this method, see the <a href="https://documentation.dnanexus.com/developer/api/data-containers/cloning#api-method-class-xxxx-listprojects">API specification</a>.
      *
      * @param objectId ID of the object to operate on
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      *
      * @return Response object
      *
@@ -5620,7 +5620,7 @@ public final class DXAPI {
      *
      * @param objectId ID of the object to operate on
      * @param inputObject input object (to be JSON serialized to an input hash)
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      *
      * @return Response object
      *
@@ -5633,7 +5633,7 @@ public final class DXAPI {
      */
     public static <T> T appletListProjects(String objectId, Object inputObject, Class<T> outputClass) {
         JsonNode input = mapper.valueToTree(inputObject);
-        return DXJSON.safeTreeToValue(
+        return DXJSON.safeTreeToValueIgnoreUnknown(
                 new DXHTTPRequest().request("/" + objectId + "/" + "listProjects",
                         input, RetryStrategy.SAFE_TO_RETRY), outputClass);
     }
@@ -5643,7 +5643,7 @@ public final class DXAPI {
      * <p>For more information about this method, see the <a href="https://documentation.dnanexus.com/developer/api/data-containers/cloning#api-method-class-xxxx-listprojects">API specification</a>.
      *
      * @param objectId ID of the object to operate on
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      * @param env environment object specifying the auth token and remote server and protocol
      *
      * @return Response object
@@ -5665,7 +5665,7 @@ public final class DXAPI {
      *
      * @param objectId ID of the object to operate on
      * @param inputObject input object (to be JSON serialized to an input hash)
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      * @param env environment object specifying the auth token and remote server and protocol
      *
      * @return Response object
@@ -5679,7 +5679,7 @@ public final class DXAPI {
      */
     public static <T> T appletListProjects(String objectId, Object inputObject, Class<T> outputClass, DXEnvironment env) {
         JsonNode input = mapper.valueToTree(inputObject);
-        return DXJSON.safeTreeToValue(
+        return DXJSON.safeTreeToValueIgnoreUnknown(
             new DXHTTPRequest(env).request("/" + objectId + "/" + "listProjects",
                     input, RetryStrategy.SAFE_TO_RETRY), outputClass);
     }
@@ -5785,7 +5785,7 @@ public final class DXAPI {
      * <p>For more information about this method, see the <a href="https://documentation.dnanexus.com/developer/api/introduction-to-data-object-metadata/tags#api-method-class-xxxx-removetags">API specification</a>.
      *
      * @param objectId ID of the object to operate on
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      *
      * @return Response object
      *
@@ -5806,7 +5806,7 @@ public final class DXAPI {
      *
      * @param objectId ID of the object to operate on
      * @param inputObject input object (to be JSON serialized to an input hash)
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      *
      * @return Response object
      *
@@ -5819,7 +5819,7 @@ public final class DXAPI {
      */
     public static <T> T appletRemoveTags(String objectId, Object inputObject, Class<T> outputClass) {
         JsonNode input = mapper.valueToTree(inputObject);
-        return DXJSON.safeTreeToValue(
+        return DXJSON.safeTreeToValueIgnoreUnknown(
                 new DXHTTPRequest().request("/" + objectId + "/" + "removeTags",
                         input, RetryStrategy.SAFE_TO_RETRY), outputClass);
     }
@@ -5829,7 +5829,7 @@ public final class DXAPI {
      * <p>For more information about this method, see the <a href="https://documentation.dnanexus.com/developer/api/introduction-to-data-object-metadata/tags#api-method-class-xxxx-removetags">API specification</a>.
      *
      * @param objectId ID of the object to operate on
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      * @param env environment object specifying the auth token and remote server and protocol
      *
      * @return Response object
@@ -5851,7 +5851,7 @@ public final class DXAPI {
      *
      * @param objectId ID of the object to operate on
      * @param inputObject input object (to be JSON serialized to an input hash)
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      * @param env environment object specifying the auth token and remote server and protocol
      *
      * @return Response object
@@ -5865,7 +5865,7 @@ public final class DXAPI {
      */
     public static <T> T appletRemoveTags(String objectId, Object inputObject, Class<T> outputClass, DXEnvironment env) {
         JsonNode input = mapper.valueToTree(inputObject);
-        return DXJSON.safeTreeToValue(
+        return DXJSON.safeTreeToValueIgnoreUnknown(
             new DXHTTPRequest(env).request("/" + objectId + "/" + "removeTags",
                     input, RetryStrategy.SAFE_TO_RETRY), outputClass);
     }
@@ -5971,7 +5971,7 @@ public final class DXAPI {
      * <p>For more information about this method, see the <a href="https://documentation.dnanexus.com/developer/api/introduction-to-data-object-metadata/name#api-method-class-xxxx-rename">API specification</a>.
      *
      * @param objectId ID of the object to operate on
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      *
      * @return Response object
      *
@@ -5992,7 +5992,7 @@ public final class DXAPI {
      *
      * @param objectId ID of the object to operate on
      * @param inputObject input object (to be JSON serialized to an input hash)
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      *
      * @return Response object
      *
@@ -6005,7 +6005,7 @@ public final class DXAPI {
      */
     public static <T> T appletRename(String objectId, Object inputObject, Class<T> outputClass) {
         JsonNode input = mapper.valueToTree(inputObject);
-        return DXJSON.safeTreeToValue(
+        return DXJSON.safeTreeToValueIgnoreUnknown(
                 new DXHTTPRequest().request("/" + objectId + "/" + "rename",
                         input, RetryStrategy.SAFE_TO_RETRY), outputClass);
     }
@@ -6015,7 +6015,7 @@ public final class DXAPI {
      * <p>For more information about this method, see the <a href="https://documentation.dnanexus.com/developer/api/introduction-to-data-object-metadata/name#api-method-class-xxxx-rename">API specification</a>.
      *
      * @param objectId ID of the object to operate on
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      * @param env environment object specifying the auth token and remote server and protocol
      *
      * @return Response object
@@ -6037,7 +6037,7 @@ public final class DXAPI {
      *
      * @param objectId ID of the object to operate on
      * @param inputObject input object (to be JSON serialized to an input hash)
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      * @param env environment object specifying the auth token and remote server and protocol
      *
      * @return Response object
@@ -6051,7 +6051,7 @@ public final class DXAPI {
      */
     public static <T> T appletRename(String objectId, Object inputObject, Class<T> outputClass, DXEnvironment env) {
         JsonNode input = mapper.valueToTree(inputObject);
-        return DXJSON.safeTreeToValue(
+        return DXJSON.safeTreeToValueIgnoreUnknown(
             new DXHTTPRequest(env).request("/" + objectId + "/" + "rename",
                     input, RetryStrategy.SAFE_TO_RETRY), outputClass);
     }
@@ -6157,7 +6157,7 @@ public final class DXAPI {
      * <p>For more information about this method, see the <a href="https://documentation.dnanexus.com/developer/api/running-analyses/applets-and-entry-points#api-method-applet-xxxx-validatebatch">API specification</a>.
      *
      * @param objectId ID of the object to operate on
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      *
      * @return Response object
      *
@@ -6178,7 +6178,7 @@ public final class DXAPI {
      *
      * @param objectId ID of the object to operate on
      * @param inputObject input object (to be JSON serialized to an input hash)
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      *
      * @return Response object
      *
@@ -6191,7 +6191,7 @@ public final class DXAPI {
      */
     public static <T> T appletValidateBatch(String objectId, Object inputObject, Class<T> outputClass) {
         JsonNode input = mapper.valueToTree(inputObject);
-        return DXJSON.safeTreeToValue(
+        return DXJSON.safeTreeToValueIgnoreUnknown(
                 new DXHTTPRequest().request("/" + objectId + "/" + "validateBatch",
                         input, RetryStrategy.SAFE_TO_RETRY), outputClass);
     }
@@ -6201,7 +6201,7 @@ public final class DXAPI {
      * <p>For more information about this method, see the <a href="https://documentation.dnanexus.com/developer/api/running-analyses/applets-and-entry-points#api-method-applet-xxxx-validatebatch">API specification</a>.
      *
      * @param objectId ID of the object to operate on
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      * @param env environment object specifying the auth token and remote server and protocol
      *
      * @return Response object
@@ -6223,7 +6223,7 @@ public final class DXAPI {
      *
      * @param objectId ID of the object to operate on
      * @param inputObject input object (to be JSON serialized to an input hash)
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      * @param env environment object specifying the auth token and remote server and protocol
      *
      * @return Response object
@@ -6237,7 +6237,7 @@ public final class DXAPI {
      */
     public static <T> T appletValidateBatch(String objectId, Object inputObject, Class<T> outputClass, DXEnvironment env) {
         JsonNode input = mapper.valueToTree(inputObject);
-        return DXJSON.safeTreeToValue(
+        return DXJSON.safeTreeToValueIgnoreUnknown(
             new DXHTTPRequest(env).request("/" + objectId + "/" + "validateBatch",
                     input, RetryStrategy.SAFE_TO_RETRY), outputClass);
     }
@@ -6343,7 +6343,7 @@ public final class DXAPI {
      * <p>For more information about this method, see the <a href="https://documentation.dnanexus.com/developer/api/running-analyses/applets-and-entry-points#api-method-applet-xxxx-run">API specification</a>.
      *
      * @param objectId ID of the object to operate on
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      *
      * @return Response object
      *
@@ -6364,7 +6364,7 @@ public final class DXAPI {
      *
      * @param objectId ID of the object to operate on
      * @param inputObject input object (to be JSON serialized to an input hash)
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      *
      * @return Response object
      *
@@ -6377,7 +6377,7 @@ public final class DXAPI {
      */
     public static <T> T appletRun(String objectId, Object inputObject, Class<T> outputClass) {
         JsonNode input = Nonce.updateNonce(mapper.valueToTree(inputObject));
-        return DXJSON.safeTreeToValue(
+        return DXJSON.safeTreeToValueIgnoreUnknown(
                 new DXHTTPRequest().request("/" + objectId + "/" + "run",
                         input, RetryStrategy.SAFE_TO_RETRY), outputClass);
     }
@@ -6387,7 +6387,7 @@ public final class DXAPI {
      * <p>For more information about this method, see the <a href="https://documentation.dnanexus.com/developer/api/running-analyses/applets-and-entry-points#api-method-applet-xxxx-run">API specification</a>.
      *
      * @param objectId ID of the object to operate on
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      * @param env environment object specifying the auth token and remote server and protocol
      *
      * @return Response object
@@ -6409,7 +6409,7 @@ public final class DXAPI {
      *
      * @param objectId ID of the object to operate on
      * @param inputObject input object (to be JSON serialized to an input hash)
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      * @param env environment object specifying the auth token and remote server and protocol
      *
      * @return Response object
@@ -6423,7 +6423,7 @@ public final class DXAPI {
      */
     public static <T> T appletRun(String objectId, Object inputObject, Class<T> outputClass, DXEnvironment env) {
         JsonNode input = Nonce.updateNonce(mapper.valueToTree(inputObject));
-        return DXJSON.safeTreeToValue(
+        return DXJSON.safeTreeToValueIgnoreUnknown(
             new DXHTTPRequest(env).request("/" + objectId + "/" + "run",
                     input, RetryStrategy.SAFE_TO_RETRY), outputClass);
     }
@@ -6529,7 +6529,7 @@ public final class DXAPI {
      * <p>For more information about this method, see the <a href="https://documentation.dnanexus.com/developer/api/introduction-to-data-object-metadata/properties#api-method-class-xxxx-setproperties">API specification</a>.
      *
      * @param objectId ID of the object to operate on
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      *
      * @return Response object
      *
@@ -6550,7 +6550,7 @@ public final class DXAPI {
      *
      * @param objectId ID of the object to operate on
      * @param inputObject input object (to be JSON serialized to an input hash)
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      *
      * @return Response object
      *
@@ -6563,7 +6563,7 @@ public final class DXAPI {
      */
     public static <T> T appletSetProperties(String objectId, Object inputObject, Class<T> outputClass) {
         JsonNode input = mapper.valueToTree(inputObject);
-        return DXJSON.safeTreeToValue(
+        return DXJSON.safeTreeToValueIgnoreUnknown(
                 new DXHTTPRequest().request("/" + objectId + "/" + "setProperties",
                         input, RetryStrategy.SAFE_TO_RETRY), outputClass);
     }
@@ -6573,7 +6573,7 @@ public final class DXAPI {
      * <p>For more information about this method, see the <a href="https://documentation.dnanexus.com/developer/api/introduction-to-data-object-metadata/properties#api-method-class-xxxx-setproperties">API specification</a>.
      *
      * @param objectId ID of the object to operate on
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      * @param env environment object specifying the auth token and remote server and protocol
      *
      * @return Response object
@@ -6595,7 +6595,7 @@ public final class DXAPI {
      *
      * @param objectId ID of the object to operate on
      * @param inputObject input object (to be JSON serialized to an input hash)
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      * @param env environment object specifying the auth token and remote server and protocol
      *
      * @return Response object
@@ -6609,7 +6609,7 @@ public final class DXAPI {
      */
     public static <T> T appletSetProperties(String objectId, Object inputObject, Class<T> outputClass, DXEnvironment env) {
         JsonNode input = mapper.valueToTree(inputObject);
-        return DXJSON.safeTreeToValue(
+        return DXJSON.safeTreeToValueIgnoreUnknown(
             new DXHTTPRequest(env).request("/" + objectId + "/" + "setProperties",
                     input, RetryStrategy.SAFE_TO_RETRY), outputClass);
     }
@@ -6714,7 +6714,7 @@ public final class DXAPI {
      *
      * <p>For more information about this method, see the <a href="https://documentation.dnanexus.com/developer/api/running-analyses/applets-and-entry-points#api-method-applet-new">API specification</a>.
      *
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      *
      * @return Server response parsed from JSON
      *
@@ -6733,7 +6733,7 @@ public final class DXAPI {
      *
      * <p>For more information about this method, see the <a href="https://documentation.dnanexus.com/developer/api/running-analyses/applets-and-entry-points#api-method-applet-new">API specification</a>.
      *
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      * @param env environment object specifying the auth token and remote server and protocol
      *
      * @return Server response parsed from JSON
@@ -6754,7 +6754,7 @@ public final class DXAPI {
      * <p>For more information about this method, see the <a href="https://documentation.dnanexus.com/developer/api/running-analyses/applets-and-entry-points#api-method-applet-new">API specification</a>.
      *
      * @param inputObject input object (to be JSON serialized to an input hash)
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      *
      * @return Server response parsed from JSON
      *
@@ -6767,7 +6767,7 @@ public final class DXAPI {
      */
     public static <T> T appletNew(Object inputObject, Class<T> outputClass) {
         JsonNode input = Nonce.updateNonce(mapper.valueToTree(inputObject));
-        return DXJSON.safeTreeToValue(
+        return DXJSON.safeTreeToValueIgnoreUnknown(
                 new DXHTTPRequest().request("/applet/new", input, RetryStrategy.SAFE_TO_RETRY),
                 outputClass);
     }
@@ -6777,7 +6777,7 @@ public final class DXAPI {
      * <p>For more information about this method, see the <a href="https://documentation.dnanexus.com/developer/api/running-analyses/applets-and-entry-points#api-method-applet-new">API specification</a>.
      *
      * @param inputObject input object (to be JSON serialized to an input hash)
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      * @param env environment object specifying the auth token and remote server and protocol
      *
      * @return Server response parsed from JSON
@@ -6791,7 +6791,7 @@ public final class DXAPI {
      */
     public static <T> T appletNew(Object inputObject, Class<T> outputClass, DXEnvironment env) {
         JsonNode input = Nonce.updateNonce(mapper.valueToTree(inputObject));
-        return DXJSON.safeTreeToValue(
+        return DXJSON.safeTreeToValueIgnoreUnknown(
                 new DXHTTPRequest(env).request("/applet/new", input, RetryStrategy.SAFE_TO_RETRY),
                 outputClass);
     }
@@ -6890,7 +6890,7 @@ public final class DXAPI {
      * <p>For more information about this method, see the <a href="https://documentation.dnanexus.com/developer/api/data-containers/cloning#api-method-class-xxxx-clone">API specification</a>.
      *
      * @param objectId ID of the object to operate on
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      *
      * @return Response object
      *
@@ -6911,7 +6911,7 @@ public final class DXAPI {
      *
      * @param objectId ID of the object to operate on
      * @param inputObject input object (to be JSON serialized to an input hash)
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      *
      * @return Response object
      *
@@ -6924,7 +6924,7 @@ public final class DXAPI {
      */
     public static <T> T containerClone(String objectId, Object inputObject, Class<T> outputClass) {
         JsonNode input = mapper.valueToTree(inputObject);
-        return DXJSON.safeTreeToValue(
+        return DXJSON.safeTreeToValueIgnoreUnknown(
                 new DXHTTPRequest().request("/" + objectId + "/" + "clone",
                         input, RetryStrategy.UNSAFE_TO_RETRY), outputClass);
     }
@@ -6934,7 +6934,7 @@ public final class DXAPI {
      * <p>For more information about this method, see the <a href="https://documentation.dnanexus.com/developer/api/data-containers/cloning#api-method-class-xxxx-clone">API specification</a>.
      *
      * @param objectId ID of the object to operate on
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      * @param env environment object specifying the auth token and remote server and protocol
      *
      * @return Response object
@@ -6956,7 +6956,7 @@ public final class DXAPI {
      *
      * @param objectId ID of the object to operate on
      * @param inputObject input object (to be JSON serialized to an input hash)
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      * @param env environment object specifying the auth token and remote server and protocol
      *
      * @return Response object
@@ -6970,7 +6970,7 @@ public final class DXAPI {
      */
     public static <T> T containerClone(String objectId, Object inputObject, Class<T> outputClass, DXEnvironment env) {
         JsonNode input = mapper.valueToTree(inputObject);
-        return DXJSON.safeTreeToValue(
+        return DXJSON.safeTreeToValueIgnoreUnknown(
             new DXHTTPRequest(env).request("/" + objectId + "/" + "clone",
                     input, RetryStrategy.UNSAFE_TO_RETRY), outputClass);
     }
@@ -7076,7 +7076,7 @@ public final class DXAPI {
      * <p>For more information about this method, see the <a href="https://documentation.dnanexus.com/developer/api/running-analyses/containers-for-execution#api-method-container-xxxx-describe">API specification</a>.
      *
      * @param objectId ID of the object to operate on
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      *
      * @return Response object
      *
@@ -7097,7 +7097,7 @@ public final class DXAPI {
      *
      * @param objectId ID of the object to operate on
      * @param inputObject input object (to be JSON serialized to an input hash)
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      *
      * @return Response object
      *
@@ -7110,7 +7110,7 @@ public final class DXAPI {
      */
     public static <T> T containerDescribe(String objectId, Object inputObject, Class<T> outputClass) {
         JsonNode input = mapper.valueToTree(inputObject);
-        return DXJSON.safeTreeToValue(
+        return DXJSON.safeTreeToValueIgnoreUnknown(
                 new DXHTTPRequest().request("/" + objectId + "/" + "describe",
                         input, RetryStrategy.SAFE_TO_RETRY), outputClass);
     }
@@ -7120,7 +7120,7 @@ public final class DXAPI {
      * <p>For more information about this method, see the <a href="https://documentation.dnanexus.com/developer/api/running-analyses/containers-for-execution#api-method-container-xxxx-describe">API specification</a>.
      *
      * @param objectId ID of the object to operate on
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      * @param env environment object specifying the auth token and remote server and protocol
      *
      * @return Response object
@@ -7142,7 +7142,7 @@ public final class DXAPI {
      *
      * @param objectId ID of the object to operate on
      * @param inputObject input object (to be JSON serialized to an input hash)
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      * @param env environment object specifying the auth token and remote server and protocol
      *
      * @return Response object
@@ -7156,7 +7156,7 @@ public final class DXAPI {
      */
     public static <T> T containerDescribe(String objectId, Object inputObject, Class<T> outputClass, DXEnvironment env) {
         JsonNode input = mapper.valueToTree(inputObject);
-        return DXJSON.safeTreeToValue(
+        return DXJSON.safeTreeToValueIgnoreUnknown(
             new DXHTTPRequest(env).request("/" + objectId + "/" + "describe",
                     input, RetryStrategy.SAFE_TO_RETRY), outputClass);
     }
@@ -7260,7 +7260,7 @@ public final class DXAPI {
      * Invokes the containerDestroy method with an empty input, deserializing to an object of the specified class.
      *
      * @param objectId ID of the object to operate on
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      *
      * @return Response object
      *
@@ -7279,7 +7279,7 @@ public final class DXAPI {
      *
      * @param objectId ID of the object to operate on
      * @param inputObject input object (to be JSON serialized to an input hash)
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      *
      * @return Response object
      *
@@ -7292,7 +7292,7 @@ public final class DXAPI {
      */
     public static <T> T containerDestroy(String objectId, Object inputObject, Class<T> outputClass) {
         JsonNode input = mapper.valueToTree(inputObject);
-        return DXJSON.safeTreeToValue(
+        return DXJSON.safeTreeToValueIgnoreUnknown(
                 new DXHTTPRequest().request("/" + objectId + "/" + "destroy",
                         input, RetryStrategy.SAFE_TO_RETRY), outputClass);
     }
@@ -7300,7 +7300,7 @@ public final class DXAPI {
      * Invokes the containerDestroy method with an empty input using the given environment, deserializing to an object of the specified class.
      *
      * @param objectId ID of the object to operate on
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      * @param env environment object specifying the auth token and remote server and protocol
      *
      * @return Response object
@@ -7320,7 +7320,7 @@ public final class DXAPI {
      *
      * @param objectId ID of the object to operate on
      * @param inputObject input object (to be JSON serialized to an input hash)
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      * @param env environment object specifying the auth token and remote server and protocol
      *
      * @return Response object
@@ -7334,7 +7334,7 @@ public final class DXAPI {
      */
     public static <T> T containerDestroy(String objectId, Object inputObject, Class<T> outputClass, DXEnvironment env) {
         JsonNode input = mapper.valueToTree(inputObject);
-        return DXJSON.safeTreeToValue(
+        return DXJSON.safeTreeToValueIgnoreUnknown(
             new DXHTTPRequest(env).request("/" + objectId + "/" + "destroy",
                     input, RetryStrategy.SAFE_TO_RETRY), outputClass);
     }
@@ -7432,7 +7432,7 @@ public final class DXAPI {
      * <p>For more information about this method, see the <a href="https://documentation.dnanexus.com/developer/api/data-containers/folders-and-deletion#api-method-class-xxxx-listfolder">API specification</a>.
      *
      * @param objectId ID of the object to operate on
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      *
      * @return Response object
      *
@@ -7453,7 +7453,7 @@ public final class DXAPI {
      *
      * @param objectId ID of the object to operate on
      * @param inputObject input object (to be JSON serialized to an input hash)
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      *
      * @return Response object
      *
@@ -7466,7 +7466,7 @@ public final class DXAPI {
      */
     public static <T> T containerListFolder(String objectId, Object inputObject, Class<T> outputClass) {
         JsonNode input = mapper.valueToTree(inputObject);
-        return DXJSON.safeTreeToValue(
+        return DXJSON.safeTreeToValueIgnoreUnknown(
                 new DXHTTPRequest().request("/" + objectId + "/" + "listFolder",
                         input, RetryStrategy.SAFE_TO_RETRY), outputClass);
     }
@@ -7476,7 +7476,7 @@ public final class DXAPI {
      * <p>For more information about this method, see the <a href="https://documentation.dnanexus.com/developer/api/data-containers/folders-and-deletion#api-method-class-xxxx-listfolder">API specification</a>.
      *
      * @param objectId ID of the object to operate on
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      * @param env environment object specifying the auth token and remote server and protocol
      *
      * @return Response object
@@ -7498,7 +7498,7 @@ public final class DXAPI {
      *
      * @param objectId ID of the object to operate on
      * @param inputObject input object (to be JSON serialized to an input hash)
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      * @param env environment object specifying the auth token and remote server and protocol
      *
      * @return Response object
@@ -7512,7 +7512,7 @@ public final class DXAPI {
      */
     public static <T> T containerListFolder(String objectId, Object inputObject, Class<T> outputClass, DXEnvironment env) {
         JsonNode input = mapper.valueToTree(inputObject);
-        return DXJSON.safeTreeToValue(
+        return DXJSON.safeTreeToValueIgnoreUnknown(
             new DXHTTPRequest(env).request("/" + objectId + "/" + "listFolder",
                     input, RetryStrategy.SAFE_TO_RETRY), outputClass);
     }
@@ -7618,7 +7618,7 @@ public final class DXAPI {
      * <p>For more information about this method, see the <a href="https://documentation.dnanexus.com/developer/api/data-containers/folders-and-deletion#api-method-class-xxxx-move">API specification</a>.
      *
      * @param objectId ID of the object to operate on
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      *
      * @return Response object
      *
@@ -7639,7 +7639,7 @@ public final class DXAPI {
      *
      * @param objectId ID of the object to operate on
      * @param inputObject input object (to be JSON serialized to an input hash)
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      *
      * @return Response object
      *
@@ -7652,7 +7652,7 @@ public final class DXAPI {
      */
     public static <T> T containerMove(String objectId, Object inputObject, Class<T> outputClass) {
         JsonNode input = mapper.valueToTree(inputObject);
-        return DXJSON.safeTreeToValue(
+        return DXJSON.safeTreeToValueIgnoreUnknown(
                 new DXHTTPRequest().request("/" + objectId + "/" + "move",
                         input, RetryStrategy.UNSAFE_TO_RETRY), outputClass);
     }
@@ -7662,7 +7662,7 @@ public final class DXAPI {
      * <p>For more information about this method, see the <a href="https://documentation.dnanexus.com/developer/api/data-containers/folders-and-deletion#api-method-class-xxxx-move">API specification</a>.
      *
      * @param objectId ID of the object to operate on
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      * @param env environment object specifying the auth token and remote server and protocol
      *
      * @return Response object
@@ -7684,7 +7684,7 @@ public final class DXAPI {
      *
      * @param objectId ID of the object to operate on
      * @param inputObject input object (to be JSON serialized to an input hash)
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      * @param env environment object specifying the auth token and remote server and protocol
      *
      * @return Response object
@@ -7698,7 +7698,7 @@ public final class DXAPI {
      */
     public static <T> T containerMove(String objectId, Object inputObject, Class<T> outputClass, DXEnvironment env) {
         JsonNode input = mapper.valueToTree(inputObject);
-        return DXJSON.safeTreeToValue(
+        return DXJSON.safeTreeToValueIgnoreUnknown(
             new DXHTTPRequest(env).request("/" + objectId + "/" + "move",
                     input, RetryStrategy.UNSAFE_TO_RETRY), outputClass);
     }
@@ -7804,7 +7804,7 @@ public final class DXAPI {
      * <p>For more information about this method, see the <a href="https://documentation.dnanexus.com/developer/api/data-containers/folders-and-deletion#api-method-class-xxxx-newfolder">API specification</a>.
      *
      * @param objectId ID of the object to operate on
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      *
      * @return Response object
      *
@@ -7825,7 +7825,7 @@ public final class DXAPI {
      *
      * @param objectId ID of the object to operate on
      * @param inputObject input object (to be JSON serialized to an input hash)
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      *
      * @return Response object
      *
@@ -7838,7 +7838,7 @@ public final class DXAPI {
      */
     public static <T> T containerNewFolder(String objectId, Object inputObject, Class<T> outputClass) {
         JsonNode input = mapper.valueToTree(inputObject);
-        return DXJSON.safeTreeToValue(
+        return DXJSON.safeTreeToValueIgnoreUnknown(
                 new DXHTTPRequest().request("/" + objectId + "/" + "newFolder",
                         input, RetryStrategy.SAFE_TO_RETRY), outputClass);
     }
@@ -7848,7 +7848,7 @@ public final class DXAPI {
      * <p>For more information about this method, see the <a href="https://documentation.dnanexus.com/developer/api/data-containers/folders-and-deletion#api-method-class-xxxx-newfolder">API specification</a>.
      *
      * @param objectId ID of the object to operate on
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      * @param env environment object specifying the auth token and remote server and protocol
      *
      * @return Response object
@@ -7870,7 +7870,7 @@ public final class DXAPI {
      *
      * @param objectId ID of the object to operate on
      * @param inputObject input object (to be JSON serialized to an input hash)
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      * @param env environment object specifying the auth token and remote server and protocol
      *
      * @return Response object
@@ -7884,7 +7884,7 @@ public final class DXAPI {
      */
     public static <T> T containerNewFolder(String objectId, Object inputObject, Class<T> outputClass, DXEnvironment env) {
         JsonNode input = mapper.valueToTree(inputObject);
-        return DXJSON.safeTreeToValue(
+        return DXJSON.safeTreeToValueIgnoreUnknown(
             new DXHTTPRequest(env).request("/" + objectId + "/" + "newFolder",
                     input, RetryStrategy.SAFE_TO_RETRY), outputClass);
     }
@@ -7990,7 +7990,7 @@ public final class DXAPI {
      * <p>For more information about this method, see the <a href="https://documentation.dnanexus.com/developer/api/data-containers/folders-and-deletion#api-method-class-xxxx-removefolder">API specification</a>.
      *
      * @param objectId ID of the object to operate on
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      *
      * @return Response object
      *
@@ -8011,7 +8011,7 @@ public final class DXAPI {
      *
      * @param objectId ID of the object to operate on
      * @param inputObject input object (to be JSON serialized to an input hash)
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      *
      * @return Response object
      *
@@ -8024,7 +8024,7 @@ public final class DXAPI {
      */
     public static <T> T containerRemoveFolder(String objectId, Object inputObject, Class<T> outputClass) {
         JsonNode input = mapper.valueToTree(inputObject);
-        return DXJSON.safeTreeToValue(
+        return DXJSON.safeTreeToValueIgnoreUnknown(
                 new DXHTTPRequest().request("/" + objectId + "/" + "removeFolder",
                         input, RetryStrategy.UNSAFE_TO_RETRY), outputClass);
     }
@@ -8034,7 +8034,7 @@ public final class DXAPI {
      * <p>For more information about this method, see the <a href="https://documentation.dnanexus.com/developer/api/data-containers/folders-and-deletion#api-method-class-xxxx-removefolder">API specification</a>.
      *
      * @param objectId ID of the object to operate on
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      * @param env environment object specifying the auth token and remote server and protocol
      *
      * @return Response object
@@ -8056,7 +8056,7 @@ public final class DXAPI {
      *
      * @param objectId ID of the object to operate on
      * @param inputObject input object (to be JSON serialized to an input hash)
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      * @param env environment object specifying the auth token and remote server and protocol
      *
      * @return Response object
@@ -8070,7 +8070,7 @@ public final class DXAPI {
      */
     public static <T> T containerRemoveFolder(String objectId, Object inputObject, Class<T> outputClass, DXEnvironment env) {
         JsonNode input = mapper.valueToTree(inputObject);
-        return DXJSON.safeTreeToValue(
+        return DXJSON.safeTreeToValueIgnoreUnknown(
             new DXHTTPRequest(env).request("/" + objectId + "/" + "removeFolder",
                     input, RetryStrategy.UNSAFE_TO_RETRY), outputClass);
     }
@@ -8176,7 +8176,7 @@ public final class DXAPI {
      * <p>For more information about this method, see the <a href="https://documentation.dnanexus.com/developer/api/data-containers/folders-and-deletion#api-method-class-xxxx-removeobjects">API specification</a>.
      *
      * @param objectId ID of the object to operate on
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      *
      * @return Response object
      *
@@ -8197,7 +8197,7 @@ public final class DXAPI {
      *
      * @param objectId ID of the object to operate on
      * @param inputObject input object (to be JSON serialized to an input hash)
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      *
      * @return Response object
      *
@@ -8210,7 +8210,7 @@ public final class DXAPI {
      */
     public static <T> T containerRemoveObjects(String objectId, Object inputObject, Class<T> outputClass) {
         JsonNode input = mapper.valueToTree(inputObject);
-        return DXJSON.safeTreeToValue(
+        return DXJSON.safeTreeToValueIgnoreUnknown(
                 new DXHTTPRequest().request("/" + objectId + "/" + "removeObjects",
                         input, RetryStrategy.UNSAFE_TO_RETRY), outputClass);
     }
@@ -8220,7 +8220,7 @@ public final class DXAPI {
      * <p>For more information about this method, see the <a href="https://documentation.dnanexus.com/developer/api/data-containers/folders-and-deletion#api-method-class-xxxx-removeobjects">API specification</a>.
      *
      * @param objectId ID of the object to operate on
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      * @param env environment object specifying the auth token and remote server and protocol
      *
      * @return Response object
@@ -8242,7 +8242,7 @@ public final class DXAPI {
      *
      * @param objectId ID of the object to operate on
      * @param inputObject input object (to be JSON serialized to an input hash)
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      * @param env environment object specifying the auth token and remote server and protocol
      *
      * @return Response object
@@ -8256,7 +8256,7 @@ public final class DXAPI {
      */
     public static <T> T containerRemoveObjects(String objectId, Object inputObject, Class<T> outputClass, DXEnvironment env) {
         JsonNode input = mapper.valueToTree(inputObject);
-        return DXJSON.safeTreeToValue(
+        return DXJSON.safeTreeToValueIgnoreUnknown(
             new DXHTTPRequest(env).request("/" + objectId + "/" + "removeObjects",
                     input, RetryStrategy.UNSAFE_TO_RETRY), outputClass);
     }
@@ -8362,7 +8362,7 @@ public final class DXAPI {
      * <p>For more information about this method, see the <a href="https://documentation.dnanexus.com/developer/api/data-containers/folders-and-deletion#api-method-class-xxxx-renamefolder">API specification</a>.
      *
      * @param objectId ID of the object to operate on
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      *
      * @return Response object
      *
@@ -8383,7 +8383,7 @@ public final class DXAPI {
      *
      * @param objectId ID of the object to operate on
      * @param inputObject input object (to be JSON serialized to an input hash)
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      *
      * @return Response object
      *
@@ -8396,7 +8396,7 @@ public final class DXAPI {
      */
     public static <T> T containerRenameFolder(String objectId, Object inputObject, Class<T> outputClass) {
         JsonNode input = mapper.valueToTree(inputObject);
-        return DXJSON.safeTreeToValue(
+        return DXJSON.safeTreeToValueIgnoreUnknown(
                 new DXHTTPRequest().request("/" + objectId + "/" + "renameFolder",
                         input, RetryStrategy.UNSAFE_TO_RETRY), outputClass);
     }
@@ -8406,7 +8406,7 @@ public final class DXAPI {
      * <p>For more information about this method, see the <a href="https://documentation.dnanexus.com/developer/api/data-containers/folders-and-deletion#api-method-class-xxxx-renamefolder">API specification</a>.
      *
      * @param objectId ID of the object to operate on
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      * @param env environment object specifying the auth token and remote server and protocol
      *
      * @return Response object
@@ -8428,7 +8428,7 @@ public final class DXAPI {
      *
      * @param objectId ID of the object to operate on
      * @param inputObject input object (to be JSON serialized to an input hash)
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      * @param env environment object specifying the auth token and remote server and protocol
      *
      * @return Response object
@@ -8442,7 +8442,7 @@ public final class DXAPI {
      */
     public static <T> T containerRenameFolder(String objectId, Object inputObject, Class<T> outputClass, DXEnvironment env) {
         JsonNode input = mapper.valueToTree(inputObject);
-        return DXJSON.safeTreeToValue(
+        return DXJSON.safeTreeToValueIgnoreUnknown(
             new DXHTTPRequest(env).request("/" + objectId + "/" + "renameFolder",
                     input, RetryStrategy.UNSAFE_TO_RETRY), outputClass);
     }
@@ -8548,7 +8548,7 @@ public final class DXAPI {
      * <p>For more information about this method, see the <a href="https://documentation.dnanexus.com/developer/api/introduction-to-data-object-metadata/tags#api-method-class-xxxx-addtags">API specification</a>.
      *
      * @param objectId ID of the object to operate on
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      *
      * @return Response object
      *
@@ -8569,7 +8569,7 @@ public final class DXAPI {
      *
      * @param objectId ID of the object to operate on
      * @param inputObject input object (to be JSON serialized to an input hash)
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      *
      * @return Response object
      *
@@ -8582,7 +8582,7 @@ public final class DXAPI {
      */
     public static <T> T databaseAddTags(String objectId, Object inputObject, Class<T> outputClass) {
         JsonNode input = mapper.valueToTree(inputObject);
-        return DXJSON.safeTreeToValue(
+        return DXJSON.safeTreeToValueIgnoreUnknown(
                 new DXHTTPRequest().request("/" + objectId + "/" + "addTags",
                         input, RetryStrategy.SAFE_TO_RETRY), outputClass);
     }
@@ -8592,7 +8592,7 @@ public final class DXAPI {
      * <p>For more information about this method, see the <a href="https://documentation.dnanexus.com/developer/api/introduction-to-data-object-metadata/tags#api-method-class-xxxx-addtags">API specification</a>.
      *
      * @param objectId ID of the object to operate on
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      * @param env environment object specifying the auth token and remote server and protocol
      *
      * @return Response object
@@ -8614,7 +8614,7 @@ public final class DXAPI {
      *
      * @param objectId ID of the object to operate on
      * @param inputObject input object (to be JSON serialized to an input hash)
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      * @param env environment object specifying the auth token and remote server and protocol
      *
      * @return Response object
@@ -8628,7 +8628,7 @@ public final class DXAPI {
      */
     public static <T> T databaseAddTags(String objectId, Object inputObject, Class<T> outputClass, DXEnvironment env) {
         JsonNode input = mapper.valueToTree(inputObject);
-        return DXJSON.safeTreeToValue(
+        return DXJSON.safeTreeToValueIgnoreUnknown(
             new DXHTTPRequest(env).request("/" + objectId + "/" + "addTags",
                     input, RetryStrategy.SAFE_TO_RETRY), outputClass);
     }
@@ -8734,7 +8734,7 @@ public final class DXAPI {
      * <p>For more information about this method, see the <a href="https://documentation.dnanexus.com/developer/api/data-object-lifecycle/types#api-method-class-xxxx-addtypes">API specification</a>.
      *
      * @param objectId ID of the object to operate on
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      *
      * @return Response object
      *
@@ -8755,7 +8755,7 @@ public final class DXAPI {
      *
      * @param objectId ID of the object to operate on
      * @param inputObject input object (to be JSON serialized to an input hash)
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      *
      * @return Response object
      *
@@ -8768,7 +8768,7 @@ public final class DXAPI {
      */
     public static <T> T databaseAddTypes(String objectId, Object inputObject, Class<T> outputClass) {
         JsonNode input = mapper.valueToTree(inputObject);
-        return DXJSON.safeTreeToValue(
+        return DXJSON.safeTreeToValueIgnoreUnknown(
                 new DXHTTPRequest().request("/" + objectId + "/" + "addTypes",
                         input, RetryStrategy.SAFE_TO_RETRY), outputClass);
     }
@@ -8778,7 +8778,7 @@ public final class DXAPI {
      * <p>For more information about this method, see the <a href="https://documentation.dnanexus.com/developer/api/data-object-lifecycle/types#api-method-class-xxxx-addtypes">API specification</a>.
      *
      * @param objectId ID of the object to operate on
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      * @param env environment object specifying the auth token and remote server and protocol
      *
      * @return Response object
@@ -8800,7 +8800,7 @@ public final class DXAPI {
      *
      * @param objectId ID of the object to operate on
      * @param inputObject input object (to be JSON serialized to an input hash)
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      * @param env environment object specifying the auth token and remote server and protocol
      *
      * @return Response object
@@ -8814,7 +8814,7 @@ public final class DXAPI {
      */
     public static <T> T databaseAddTypes(String objectId, Object inputObject, Class<T> outputClass, DXEnvironment env) {
         JsonNode input = mapper.valueToTree(inputObject);
-        return DXJSON.safeTreeToValue(
+        return DXJSON.safeTreeToValueIgnoreUnknown(
             new DXHTTPRequest(env).request("/" + objectId + "/" + "addTypes",
                     input, RetryStrategy.SAFE_TO_RETRY), outputClass);
     }
@@ -8920,7 +8920,7 @@ public final class DXAPI {
      * <p>For more information about this method, see the <a href="https://documentation.dnanexus.com/developer/api/data-object-lifecycle#api-method-class-xxxx-close">API specification</a>.
      *
      * @param objectId ID of the object to operate on
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      *
      * @return Response object
      *
@@ -8941,7 +8941,7 @@ public final class DXAPI {
      *
      * @param objectId ID of the object to operate on
      * @param inputObject input object (to be JSON serialized to an input hash)
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      *
      * @return Response object
      *
@@ -8954,7 +8954,7 @@ public final class DXAPI {
      */
     public static <T> T databaseClose(String objectId, Object inputObject, Class<T> outputClass) {
         JsonNode input = mapper.valueToTree(inputObject);
-        return DXJSON.safeTreeToValue(
+        return DXJSON.safeTreeToValueIgnoreUnknown(
                 new DXHTTPRequest().request("/" + objectId + "/" + "close",
                         input, RetryStrategy.SAFE_TO_RETRY), outputClass);
     }
@@ -8964,7 +8964,7 @@ public final class DXAPI {
      * <p>For more information about this method, see the <a href="https://documentation.dnanexus.com/developer/api/data-object-lifecycle#api-method-class-xxxx-close">API specification</a>.
      *
      * @param objectId ID of the object to operate on
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      * @param env environment object specifying the auth token and remote server and protocol
      *
      * @return Response object
@@ -8986,7 +8986,7 @@ public final class DXAPI {
      *
      * @param objectId ID of the object to operate on
      * @param inputObject input object (to be JSON serialized to an input hash)
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      * @param env environment object specifying the auth token and remote server and protocol
      *
      * @return Response object
@@ -9000,7 +9000,7 @@ public final class DXAPI {
      */
     public static <T> T databaseClose(String objectId, Object inputObject, Class<T> outputClass, DXEnvironment env) {
         JsonNode input = mapper.valueToTree(inputObject);
-        return DXJSON.safeTreeToValue(
+        return DXJSON.safeTreeToValueIgnoreUnknown(
             new DXHTTPRequest(env).request("/" + objectId + "/" + "close",
                     input, RetryStrategy.SAFE_TO_RETRY), outputClass);
     }
@@ -9106,7 +9106,7 @@ public final class DXAPI {
      * <p>For more information about this method, see the <a href="https://documentation.dnanexus.com/developer/api/introduction-to-data-object-classes/databases#api-method-database-xxxx-describe">API specification</a>.
      *
      * @param objectId ID of the object to operate on
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      *
      * @return Response object
      *
@@ -9127,7 +9127,7 @@ public final class DXAPI {
      *
      * @param objectId ID of the object to operate on
      * @param inputObject input object (to be JSON serialized to an input hash)
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      *
      * @return Response object
      *
@@ -9140,7 +9140,7 @@ public final class DXAPI {
      */
     public static <T> T databaseDescribe(String objectId, Object inputObject, Class<T> outputClass) {
         JsonNode input = mapper.valueToTree(inputObject);
-        return DXJSON.safeTreeToValue(
+        return DXJSON.safeTreeToValueIgnoreUnknown(
                 new DXHTTPRequest().request("/" + objectId + "/" + "describe",
                         input, RetryStrategy.SAFE_TO_RETRY), outputClass);
     }
@@ -9150,7 +9150,7 @@ public final class DXAPI {
      * <p>For more information about this method, see the <a href="https://documentation.dnanexus.com/developer/api/introduction-to-data-object-classes/databases#api-method-database-xxxx-describe">API specification</a>.
      *
      * @param objectId ID of the object to operate on
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      * @param env environment object specifying the auth token and remote server and protocol
      *
      * @return Response object
@@ -9172,7 +9172,7 @@ public final class DXAPI {
      *
      * @param objectId ID of the object to operate on
      * @param inputObject input object (to be JSON serialized to an input hash)
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      * @param env environment object specifying the auth token and remote server and protocol
      *
      * @return Response object
@@ -9186,7 +9186,7 @@ public final class DXAPI {
      */
     public static <T> T databaseDescribe(String objectId, Object inputObject, Class<T> outputClass, DXEnvironment env) {
         JsonNode input = mapper.valueToTree(inputObject);
-        return DXJSON.safeTreeToValue(
+        return DXJSON.safeTreeToValueIgnoreUnknown(
             new DXHTTPRequest(env).request("/" + objectId + "/" + "describe",
                     input, RetryStrategy.SAFE_TO_RETRY), outputClass);
     }
@@ -9292,7 +9292,7 @@ public final class DXAPI {
      * <p>For more information about this method, see the <a href="https://documentation.dnanexus.com/developer/api/data-object-lifecycle/details-and-links#api-method-class-xxxx-getdetails">API specification</a>.
      *
      * @param objectId ID of the object to operate on
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      *
      * @return Response object
      *
@@ -9313,7 +9313,7 @@ public final class DXAPI {
      *
      * @param objectId ID of the object to operate on
      * @param inputObject input object (to be JSON serialized to an input hash)
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      *
      * @return Response object
      *
@@ -9326,7 +9326,7 @@ public final class DXAPI {
      */
     public static <T> T databaseGetDetails(String objectId, Object inputObject, Class<T> outputClass) {
         JsonNode input = mapper.valueToTree(inputObject);
-        return DXJSON.safeTreeToValue(
+        return DXJSON.safeTreeToValueIgnoreUnknown(
                 new DXHTTPRequest().request("/" + objectId + "/" + "getDetails",
                         input, RetryStrategy.SAFE_TO_RETRY), outputClass);
     }
@@ -9336,7 +9336,7 @@ public final class DXAPI {
      * <p>For more information about this method, see the <a href="https://documentation.dnanexus.com/developer/api/data-object-lifecycle/details-and-links#api-method-class-xxxx-getdetails">API specification</a>.
      *
      * @param objectId ID of the object to operate on
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      * @param env environment object specifying the auth token and remote server and protocol
      *
      * @return Response object
@@ -9358,7 +9358,7 @@ public final class DXAPI {
      *
      * @param objectId ID of the object to operate on
      * @param inputObject input object (to be JSON serialized to an input hash)
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      * @param env environment object specifying the auth token and remote server and protocol
      *
      * @return Response object
@@ -9372,7 +9372,7 @@ public final class DXAPI {
      */
     public static <T> T databaseGetDetails(String objectId, Object inputObject, Class<T> outputClass, DXEnvironment env) {
         JsonNode input = mapper.valueToTree(inputObject);
-        return DXJSON.safeTreeToValue(
+        return DXJSON.safeTreeToValueIgnoreUnknown(
             new DXHTTPRequest(env).request("/" + objectId + "/" + "getDetails",
                     input, RetryStrategy.SAFE_TO_RETRY), outputClass);
     }
@@ -9478,7 +9478,7 @@ public final class DXAPI {
      * <p>For more information about this method, see the <a href="https://documentation.dnanexus.com/developer/api/data-containers/cloning#api-method-class-xxxx-listprojects">API specification</a>.
      *
      * @param objectId ID of the object to operate on
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      *
      * @return Response object
      *
@@ -9499,7 +9499,7 @@ public final class DXAPI {
      *
      * @param objectId ID of the object to operate on
      * @param inputObject input object (to be JSON serialized to an input hash)
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      *
      * @return Response object
      *
@@ -9512,7 +9512,7 @@ public final class DXAPI {
      */
     public static <T> T databaseListProjects(String objectId, Object inputObject, Class<T> outputClass) {
         JsonNode input = mapper.valueToTree(inputObject);
-        return DXJSON.safeTreeToValue(
+        return DXJSON.safeTreeToValueIgnoreUnknown(
                 new DXHTTPRequest().request("/" + objectId + "/" + "listProjects",
                         input, RetryStrategy.SAFE_TO_RETRY), outputClass);
     }
@@ -9522,7 +9522,7 @@ public final class DXAPI {
      * <p>For more information about this method, see the <a href="https://documentation.dnanexus.com/developer/api/data-containers/cloning#api-method-class-xxxx-listprojects">API specification</a>.
      *
      * @param objectId ID of the object to operate on
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      * @param env environment object specifying the auth token and remote server and protocol
      *
      * @return Response object
@@ -9544,7 +9544,7 @@ public final class DXAPI {
      *
      * @param objectId ID of the object to operate on
      * @param inputObject input object (to be JSON serialized to an input hash)
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      * @param env environment object specifying the auth token and remote server and protocol
      *
      * @return Response object
@@ -9558,7 +9558,7 @@ public final class DXAPI {
      */
     public static <T> T databaseListProjects(String objectId, Object inputObject, Class<T> outputClass, DXEnvironment env) {
         JsonNode input = mapper.valueToTree(inputObject);
-        return DXJSON.safeTreeToValue(
+        return DXJSON.safeTreeToValueIgnoreUnknown(
             new DXHTTPRequest(env).request("/" + objectId + "/" + "listProjects",
                     input, RetryStrategy.SAFE_TO_RETRY), outputClass);
     }
@@ -9664,7 +9664,7 @@ public final class DXAPI {
      * <p>For more information about this method, see the <a href="https://documentation.dnanexus.com/developer/api/introduction-to-data-object-classes/databases#api-method-database-xxxx-relocate">API specification</a>.
      *
      * @param objectId ID of the object to operate on
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      *
      * @return Response object
      *
@@ -9685,7 +9685,7 @@ public final class DXAPI {
      *
      * @param objectId ID of the object to operate on
      * @param inputObject input object (to be JSON serialized to an input hash)
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      *
      * @return Response object
      *
@@ -9698,7 +9698,7 @@ public final class DXAPI {
      */
     public static <T> T databaseRelocate(String objectId, Object inputObject, Class<T> outputClass) {
         JsonNode input = mapper.valueToTree(inputObject);
-        return DXJSON.safeTreeToValue(
+        return DXJSON.safeTreeToValueIgnoreUnknown(
                 new DXHTTPRequest().request("/" + objectId + "/" + "relocate",
                         input, RetryStrategy.UNSAFE_TO_RETRY), outputClass);
     }
@@ -9708,7 +9708,7 @@ public final class DXAPI {
      * <p>For more information about this method, see the <a href="https://documentation.dnanexus.com/developer/api/introduction-to-data-object-classes/databases#api-method-database-xxxx-relocate">API specification</a>.
      *
      * @param objectId ID of the object to operate on
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      * @param env environment object specifying the auth token and remote server and protocol
      *
      * @return Response object
@@ -9730,7 +9730,7 @@ public final class DXAPI {
      *
      * @param objectId ID of the object to operate on
      * @param inputObject input object (to be JSON serialized to an input hash)
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      * @param env environment object specifying the auth token and remote server and protocol
      *
      * @return Response object
@@ -9744,7 +9744,7 @@ public final class DXAPI {
      */
     public static <T> T databaseRelocate(String objectId, Object inputObject, Class<T> outputClass, DXEnvironment env) {
         JsonNode input = mapper.valueToTree(inputObject);
-        return DXJSON.safeTreeToValue(
+        return DXJSON.safeTreeToValueIgnoreUnknown(
             new DXHTTPRequest(env).request("/" + objectId + "/" + "relocate",
                     input, RetryStrategy.UNSAFE_TO_RETRY), outputClass);
     }
@@ -9850,7 +9850,7 @@ public final class DXAPI {
      * <p>For more information about this method, see the <a href="https://documentation.dnanexus.com/developer/api/introduction-to-data-object-metadata/tags#api-method-class-xxxx-removetags">API specification</a>.
      *
      * @param objectId ID of the object to operate on
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      *
      * @return Response object
      *
@@ -9871,7 +9871,7 @@ public final class DXAPI {
      *
      * @param objectId ID of the object to operate on
      * @param inputObject input object (to be JSON serialized to an input hash)
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      *
      * @return Response object
      *
@@ -9884,7 +9884,7 @@ public final class DXAPI {
      */
     public static <T> T databaseRemoveTags(String objectId, Object inputObject, Class<T> outputClass) {
         JsonNode input = mapper.valueToTree(inputObject);
-        return DXJSON.safeTreeToValue(
+        return DXJSON.safeTreeToValueIgnoreUnknown(
                 new DXHTTPRequest().request("/" + objectId + "/" + "removeTags",
                         input, RetryStrategy.SAFE_TO_RETRY), outputClass);
     }
@@ -9894,7 +9894,7 @@ public final class DXAPI {
      * <p>For more information about this method, see the <a href="https://documentation.dnanexus.com/developer/api/introduction-to-data-object-metadata/tags#api-method-class-xxxx-removetags">API specification</a>.
      *
      * @param objectId ID of the object to operate on
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      * @param env environment object specifying the auth token and remote server and protocol
      *
      * @return Response object
@@ -9916,7 +9916,7 @@ public final class DXAPI {
      *
      * @param objectId ID of the object to operate on
      * @param inputObject input object (to be JSON serialized to an input hash)
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      * @param env environment object specifying the auth token and remote server and protocol
      *
      * @return Response object
@@ -9930,7 +9930,7 @@ public final class DXAPI {
      */
     public static <T> T databaseRemoveTags(String objectId, Object inputObject, Class<T> outputClass, DXEnvironment env) {
         JsonNode input = mapper.valueToTree(inputObject);
-        return DXJSON.safeTreeToValue(
+        return DXJSON.safeTreeToValueIgnoreUnknown(
             new DXHTTPRequest(env).request("/" + objectId + "/" + "removeTags",
                     input, RetryStrategy.SAFE_TO_RETRY), outputClass);
     }
@@ -10036,7 +10036,7 @@ public final class DXAPI {
      * <p>For more information about this method, see the <a href="https://documentation.dnanexus.com/developer/api/data-object-lifecycle/types#api-method-class-xxxx-removetypes">API specification</a>.
      *
      * @param objectId ID of the object to operate on
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      *
      * @return Response object
      *
@@ -10057,7 +10057,7 @@ public final class DXAPI {
      *
      * @param objectId ID of the object to operate on
      * @param inputObject input object (to be JSON serialized to an input hash)
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      *
      * @return Response object
      *
@@ -10070,7 +10070,7 @@ public final class DXAPI {
      */
     public static <T> T databaseRemoveTypes(String objectId, Object inputObject, Class<T> outputClass) {
         JsonNode input = mapper.valueToTree(inputObject);
-        return DXJSON.safeTreeToValue(
+        return DXJSON.safeTreeToValueIgnoreUnknown(
                 new DXHTTPRequest().request("/" + objectId + "/" + "removeTypes",
                         input, RetryStrategy.SAFE_TO_RETRY), outputClass);
     }
@@ -10080,7 +10080,7 @@ public final class DXAPI {
      * <p>For more information about this method, see the <a href="https://documentation.dnanexus.com/developer/api/data-object-lifecycle/types#api-method-class-xxxx-removetypes">API specification</a>.
      *
      * @param objectId ID of the object to operate on
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      * @param env environment object specifying the auth token and remote server and protocol
      *
      * @return Response object
@@ -10102,7 +10102,7 @@ public final class DXAPI {
      *
      * @param objectId ID of the object to operate on
      * @param inputObject input object (to be JSON serialized to an input hash)
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      * @param env environment object specifying the auth token and remote server and protocol
      *
      * @return Response object
@@ -10116,7 +10116,7 @@ public final class DXAPI {
      */
     public static <T> T databaseRemoveTypes(String objectId, Object inputObject, Class<T> outputClass, DXEnvironment env) {
         JsonNode input = mapper.valueToTree(inputObject);
-        return DXJSON.safeTreeToValue(
+        return DXJSON.safeTreeToValueIgnoreUnknown(
             new DXHTTPRequest(env).request("/" + objectId + "/" + "removeTypes",
                     input, RetryStrategy.SAFE_TO_RETRY), outputClass);
     }
@@ -10222,7 +10222,7 @@ public final class DXAPI {
      * <p>For more information about this method, see the <a href="https://documentation.dnanexus.com/developer/api/introduction-to-data-object-metadata/name#api-method-class-xxxx-rename">API specification</a>.
      *
      * @param objectId ID of the object to operate on
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      *
      * @return Response object
      *
@@ -10243,7 +10243,7 @@ public final class DXAPI {
      *
      * @param objectId ID of the object to operate on
      * @param inputObject input object (to be JSON serialized to an input hash)
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      *
      * @return Response object
      *
@@ -10256,7 +10256,7 @@ public final class DXAPI {
      */
     public static <T> T databaseRename(String objectId, Object inputObject, Class<T> outputClass) {
         JsonNode input = mapper.valueToTree(inputObject);
-        return DXJSON.safeTreeToValue(
+        return DXJSON.safeTreeToValueIgnoreUnknown(
                 new DXHTTPRequest().request("/" + objectId + "/" + "rename",
                         input, RetryStrategy.SAFE_TO_RETRY), outputClass);
     }
@@ -10266,7 +10266,7 @@ public final class DXAPI {
      * <p>For more information about this method, see the <a href="https://documentation.dnanexus.com/developer/api/introduction-to-data-object-metadata/name#api-method-class-xxxx-rename">API specification</a>.
      *
      * @param objectId ID of the object to operate on
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      * @param env environment object specifying the auth token and remote server and protocol
      *
      * @return Response object
@@ -10288,7 +10288,7 @@ public final class DXAPI {
      *
      * @param objectId ID of the object to operate on
      * @param inputObject input object (to be JSON serialized to an input hash)
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      * @param env environment object specifying the auth token and remote server and protocol
      *
      * @return Response object
@@ -10302,7 +10302,7 @@ public final class DXAPI {
      */
     public static <T> T databaseRename(String objectId, Object inputObject, Class<T> outputClass, DXEnvironment env) {
         JsonNode input = mapper.valueToTree(inputObject);
-        return DXJSON.safeTreeToValue(
+        return DXJSON.safeTreeToValueIgnoreUnknown(
             new DXHTTPRequest(env).request("/" + objectId + "/" + "rename",
                     input, RetryStrategy.SAFE_TO_RETRY), outputClass);
     }
@@ -10408,7 +10408,7 @@ public final class DXAPI {
      * <p>For more information about this method, see the <a href="https://documentation.dnanexus.com/developer/api/data-object-lifecycle/details-and-links#api-method-class-xxxx-setdetails">API specification</a>.
      *
      * @param objectId ID of the object to operate on
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      *
      * @return Response object
      *
@@ -10429,7 +10429,7 @@ public final class DXAPI {
      *
      * @param objectId ID of the object to operate on
      * @param inputObject input object (to be JSON serialized to an input hash)
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      *
      * @return Response object
      *
@@ -10442,7 +10442,7 @@ public final class DXAPI {
      */
     public static <T> T databaseSetDetails(String objectId, Object inputObject, Class<T> outputClass) {
         JsonNode input = mapper.valueToTree(inputObject);
-        return DXJSON.safeTreeToValue(
+        return DXJSON.safeTreeToValueIgnoreUnknown(
                 new DXHTTPRequest().request("/" + objectId + "/" + "setDetails",
                         input, RetryStrategy.SAFE_TO_RETRY), outputClass);
     }
@@ -10452,7 +10452,7 @@ public final class DXAPI {
      * <p>For more information about this method, see the <a href="https://documentation.dnanexus.com/developer/api/data-object-lifecycle/details-and-links#api-method-class-xxxx-setdetails">API specification</a>.
      *
      * @param objectId ID of the object to operate on
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      * @param env environment object specifying the auth token and remote server and protocol
      *
      * @return Response object
@@ -10474,7 +10474,7 @@ public final class DXAPI {
      *
      * @param objectId ID of the object to operate on
      * @param inputObject input object (to be JSON serialized to an input hash)
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      * @param env environment object specifying the auth token and remote server and protocol
      *
      * @return Response object
@@ -10488,7 +10488,7 @@ public final class DXAPI {
      */
     public static <T> T databaseSetDetails(String objectId, Object inputObject, Class<T> outputClass, DXEnvironment env) {
         JsonNode input = mapper.valueToTree(inputObject);
-        return DXJSON.safeTreeToValue(
+        return DXJSON.safeTreeToValueIgnoreUnknown(
             new DXHTTPRequest(env).request("/" + objectId + "/" + "setDetails",
                     input, RetryStrategy.SAFE_TO_RETRY), outputClass);
     }
@@ -10594,7 +10594,7 @@ public final class DXAPI {
      * <p>For more information about this method, see the <a href="https://documentation.dnanexus.com/developer/api/introduction-to-data-object-metadata/properties#api-method-class-xxxx-setproperties">API specification</a>.
      *
      * @param objectId ID of the object to operate on
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      *
      * @return Response object
      *
@@ -10615,7 +10615,7 @@ public final class DXAPI {
      *
      * @param objectId ID of the object to operate on
      * @param inputObject input object (to be JSON serialized to an input hash)
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      *
      * @return Response object
      *
@@ -10628,7 +10628,7 @@ public final class DXAPI {
      */
     public static <T> T databaseSetProperties(String objectId, Object inputObject, Class<T> outputClass) {
         JsonNode input = mapper.valueToTree(inputObject);
-        return DXJSON.safeTreeToValue(
+        return DXJSON.safeTreeToValueIgnoreUnknown(
                 new DXHTTPRequest().request("/" + objectId + "/" + "setProperties",
                         input, RetryStrategy.SAFE_TO_RETRY), outputClass);
     }
@@ -10638,7 +10638,7 @@ public final class DXAPI {
      * <p>For more information about this method, see the <a href="https://documentation.dnanexus.com/developer/api/introduction-to-data-object-metadata/properties#api-method-class-xxxx-setproperties">API specification</a>.
      *
      * @param objectId ID of the object to operate on
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      * @param env environment object specifying the auth token and remote server and protocol
      *
      * @return Response object
@@ -10660,7 +10660,7 @@ public final class DXAPI {
      *
      * @param objectId ID of the object to operate on
      * @param inputObject input object (to be JSON serialized to an input hash)
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      * @param env environment object specifying the auth token and remote server and protocol
      *
      * @return Response object
@@ -10674,7 +10674,7 @@ public final class DXAPI {
      */
     public static <T> T databaseSetProperties(String objectId, Object inputObject, Class<T> outputClass, DXEnvironment env) {
         JsonNode input = mapper.valueToTree(inputObject);
-        return DXJSON.safeTreeToValue(
+        return DXJSON.safeTreeToValueIgnoreUnknown(
             new DXHTTPRequest(env).request("/" + objectId + "/" + "setProperties",
                     input, RetryStrategy.SAFE_TO_RETRY), outputClass);
     }
@@ -10780,7 +10780,7 @@ public final class DXAPI {
      * <p>For more information about this method, see the <a href="https://documentation.dnanexus.com/developer/api/data-object-lifecycle/visibility#api-method-class-xxxx-setvisibility">API specification</a>.
      *
      * @param objectId ID of the object to operate on
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      *
      * @return Response object
      *
@@ -10801,7 +10801,7 @@ public final class DXAPI {
      *
      * @param objectId ID of the object to operate on
      * @param inputObject input object (to be JSON serialized to an input hash)
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      *
      * @return Response object
      *
@@ -10814,7 +10814,7 @@ public final class DXAPI {
      */
     public static <T> T databaseSetVisibility(String objectId, Object inputObject, Class<T> outputClass) {
         JsonNode input = mapper.valueToTree(inputObject);
-        return DXJSON.safeTreeToValue(
+        return DXJSON.safeTreeToValueIgnoreUnknown(
                 new DXHTTPRequest().request("/" + objectId + "/" + "setVisibility",
                         input, RetryStrategy.SAFE_TO_RETRY), outputClass);
     }
@@ -10824,7 +10824,7 @@ public final class DXAPI {
      * <p>For more information about this method, see the <a href="https://documentation.dnanexus.com/developer/api/data-object-lifecycle/visibility#api-method-class-xxxx-setvisibility">API specification</a>.
      *
      * @param objectId ID of the object to operate on
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      * @param env environment object specifying the auth token and remote server and protocol
      *
      * @return Response object
@@ -10846,7 +10846,7 @@ public final class DXAPI {
      *
      * @param objectId ID of the object to operate on
      * @param inputObject input object (to be JSON serialized to an input hash)
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      * @param env environment object specifying the auth token and remote server and protocol
      *
      * @return Response object
@@ -10860,7 +10860,7 @@ public final class DXAPI {
      */
     public static <T> T databaseSetVisibility(String objectId, Object inputObject, Class<T> outputClass, DXEnvironment env) {
         JsonNode input = mapper.valueToTree(inputObject);
-        return DXJSON.safeTreeToValue(
+        return DXJSON.safeTreeToValueIgnoreUnknown(
             new DXHTTPRequest(env).request("/" + objectId + "/" + "setVisibility",
                     input, RetryStrategy.SAFE_TO_RETRY), outputClass);
     }
@@ -10964,7 +10964,7 @@ public final class DXAPI {
      * Invokes the databaseDownloadFile method with an empty input, deserializing to an object of the specified class.
      *
      * @param objectId ID of the object to operate on
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      *
      * @return Response object
      *
@@ -10983,7 +10983,7 @@ public final class DXAPI {
      *
      * @param objectId ID of the object to operate on
      * @param inputObject input object (to be JSON serialized to an input hash)
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      *
      * @return Response object
      *
@@ -10996,7 +10996,7 @@ public final class DXAPI {
      */
     public static <T> T databaseDownloadFile(String objectId, Object inputObject, Class<T> outputClass) {
         JsonNode input = mapper.valueToTree(inputObject);
-        return DXJSON.safeTreeToValue(
+        return DXJSON.safeTreeToValueIgnoreUnknown(
                 new DXHTTPRequest().request("/" + objectId + "/" + "downloadFile",
                         input, RetryStrategy.SAFE_TO_RETRY), outputClass);
     }
@@ -11004,7 +11004,7 @@ public final class DXAPI {
      * Invokes the databaseDownloadFile method with an empty input using the given environment, deserializing to an object of the specified class.
      *
      * @param objectId ID of the object to operate on
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      * @param env environment object specifying the auth token and remote server and protocol
      *
      * @return Response object
@@ -11024,7 +11024,7 @@ public final class DXAPI {
      *
      * @param objectId ID of the object to operate on
      * @param inputObject input object (to be JSON serialized to an input hash)
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      * @param env environment object specifying the auth token and remote server and protocol
      *
      * @return Response object
@@ -11038,7 +11038,7 @@ public final class DXAPI {
      */
     public static <T> T databaseDownloadFile(String objectId, Object inputObject, Class<T> outputClass, DXEnvironment env) {
         JsonNode input = mapper.valueToTree(inputObject);
-        return DXJSON.safeTreeToValue(
+        return DXJSON.safeTreeToValueIgnoreUnknown(
             new DXHTTPRequest(env).request("/" + objectId + "/" + "downloadFile",
                     input, RetryStrategy.SAFE_TO_RETRY), outputClass);
     }
@@ -11136,7 +11136,7 @@ public final class DXAPI {
      * <p>For more information about this method, see the <a href="https://documentation.dnanexus.com/developer/api/data-containers/folders-and-deletion#api-method-class-xxxx-listfolder">API specification</a>.
      *
      * @param objectId ID of the object to operate on
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      *
      * @return Response object
      *
@@ -11157,7 +11157,7 @@ public final class DXAPI {
      *
      * @param objectId ID of the object to operate on
      * @param inputObject input object (to be JSON serialized to an input hash)
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      *
      * @return Response object
      *
@@ -11170,7 +11170,7 @@ public final class DXAPI {
      */
     public static <T> T databaseListFolder(String objectId, Object inputObject, Class<T> outputClass) {
         JsonNode input = mapper.valueToTree(inputObject);
-        return DXJSON.safeTreeToValue(
+        return DXJSON.safeTreeToValueIgnoreUnknown(
                 new DXHTTPRequest().request("/" + objectId + "/" + "listFolder",
                         input, RetryStrategy.SAFE_TO_RETRY), outputClass);
     }
@@ -11180,7 +11180,7 @@ public final class DXAPI {
      * <p>For more information about this method, see the <a href="https://documentation.dnanexus.com/developer/api/data-containers/folders-and-deletion#api-method-class-xxxx-listfolder">API specification</a>.
      *
      * @param objectId ID of the object to operate on
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      * @param env environment object specifying the auth token and remote server and protocol
      *
      * @return Response object
@@ -11202,7 +11202,7 @@ public final class DXAPI {
      *
      * @param objectId ID of the object to operate on
      * @param inputObject input object (to be JSON serialized to an input hash)
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      * @param env environment object specifying the auth token and remote server and protocol
      *
      * @return Response object
@@ -11216,7 +11216,7 @@ public final class DXAPI {
      */
     public static <T> T databaseListFolder(String objectId, Object inputObject, Class<T> outputClass, DXEnvironment env) {
         JsonNode input = mapper.valueToTree(inputObject);
-        return DXJSON.safeTreeToValue(
+        return DXJSON.safeTreeToValueIgnoreUnknown(
             new DXHTTPRequest(env).request("/" + objectId + "/" + "listFolder",
                     input, RetryStrategy.SAFE_TO_RETRY), outputClass);
     }
@@ -11322,7 +11322,7 @@ public final class DXAPI {
      * <p>For more information about this method, see the <a href="https://documentation.dnanexus.com/developer/api/introduction-to-data-object-metadata/tags#api-method-class-xxxx-addtags">API specification</a>.
      *
      * @param objectId ID of the object to operate on
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      *
      * @return Response object
      *
@@ -11343,7 +11343,7 @@ public final class DXAPI {
      *
      * @param objectId ID of the object to operate on
      * @param inputObject input object (to be JSON serialized to an input hash)
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      *
      * @return Response object
      *
@@ -11356,7 +11356,7 @@ public final class DXAPI {
      */
     public static <T> T dbclusterAddTags(String objectId, Object inputObject, Class<T> outputClass) {
         JsonNode input = mapper.valueToTree(inputObject);
-        return DXJSON.safeTreeToValue(
+        return DXJSON.safeTreeToValueIgnoreUnknown(
                 new DXHTTPRequest().request("/" + objectId + "/" + "addTags",
                         input, RetryStrategy.SAFE_TO_RETRY), outputClass);
     }
@@ -11366,7 +11366,7 @@ public final class DXAPI {
      * <p>For more information about this method, see the <a href="https://documentation.dnanexus.com/developer/api/introduction-to-data-object-metadata/tags#api-method-class-xxxx-addtags">API specification</a>.
      *
      * @param objectId ID of the object to operate on
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      * @param env environment object specifying the auth token and remote server and protocol
      *
      * @return Response object
@@ -11388,7 +11388,7 @@ public final class DXAPI {
      *
      * @param objectId ID of the object to operate on
      * @param inputObject input object (to be JSON serialized to an input hash)
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      * @param env environment object specifying the auth token and remote server and protocol
      *
      * @return Response object
@@ -11402,7 +11402,7 @@ public final class DXAPI {
      */
     public static <T> T dbclusterAddTags(String objectId, Object inputObject, Class<T> outputClass, DXEnvironment env) {
         JsonNode input = mapper.valueToTree(inputObject);
-        return DXJSON.safeTreeToValue(
+        return DXJSON.safeTreeToValueIgnoreUnknown(
             new DXHTTPRequest(env).request("/" + objectId + "/" + "addTags",
                     input, RetryStrategy.SAFE_TO_RETRY), outputClass);
     }
@@ -11508,7 +11508,7 @@ public final class DXAPI {
      * <p>For more information about this method, see the <a href="https://documentation.dnanexus.com/developer/api/data-object-lifecycle/types#api-method-class-xxxx-addtypes">API specification</a>.
      *
      * @param objectId ID of the object to operate on
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      *
      * @return Response object
      *
@@ -11529,7 +11529,7 @@ public final class DXAPI {
      *
      * @param objectId ID of the object to operate on
      * @param inputObject input object (to be JSON serialized to an input hash)
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      *
      * @return Response object
      *
@@ -11542,7 +11542,7 @@ public final class DXAPI {
      */
     public static <T> T dbclusterAddTypes(String objectId, Object inputObject, Class<T> outputClass) {
         JsonNode input = mapper.valueToTree(inputObject);
-        return DXJSON.safeTreeToValue(
+        return DXJSON.safeTreeToValueIgnoreUnknown(
                 new DXHTTPRequest().request("/" + objectId + "/" + "addTypes",
                         input, RetryStrategy.SAFE_TO_RETRY), outputClass);
     }
@@ -11552,7 +11552,7 @@ public final class DXAPI {
      * <p>For more information about this method, see the <a href="https://documentation.dnanexus.com/developer/api/data-object-lifecycle/types#api-method-class-xxxx-addtypes">API specification</a>.
      *
      * @param objectId ID of the object to operate on
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      * @param env environment object specifying the auth token and remote server and protocol
      *
      * @return Response object
@@ -11574,7 +11574,7 @@ public final class DXAPI {
      *
      * @param objectId ID of the object to operate on
      * @param inputObject input object (to be JSON serialized to an input hash)
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      * @param env environment object specifying the auth token and remote server and protocol
      *
      * @return Response object
@@ -11588,7 +11588,7 @@ public final class DXAPI {
      */
     public static <T> T dbclusterAddTypes(String objectId, Object inputObject, Class<T> outputClass, DXEnvironment env) {
         JsonNode input = mapper.valueToTree(inputObject);
-        return DXJSON.safeTreeToValue(
+        return DXJSON.safeTreeToValueIgnoreUnknown(
             new DXHTTPRequest(env).request("/" + objectId + "/" + "addTypes",
                     input, RetryStrategy.SAFE_TO_RETRY), outputClass);
     }
@@ -11694,7 +11694,7 @@ public final class DXAPI {
      * <p>For more information about this method, see the <a href="https://documentation.dnanexus.com/developer/api/introduction-to-data-object-classes/dbclusters#api-method-dbcluster-xxxx-describe">API specification</a>.
      *
      * @param objectId ID of the object to operate on
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      *
      * @return Response object
      *
@@ -11715,7 +11715,7 @@ public final class DXAPI {
      *
      * @param objectId ID of the object to operate on
      * @param inputObject input object (to be JSON serialized to an input hash)
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      *
      * @return Response object
      *
@@ -11728,7 +11728,7 @@ public final class DXAPI {
      */
     public static <T> T dbclusterDescribe(String objectId, Object inputObject, Class<T> outputClass) {
         JsonNode input = mapper.valueToTree(inputObject);
-        return DXJSON.safeTreeToValue(
+        return DXJSON.safeTreeToValueIgnoreUnknown(
                 new DXHTTPRequest().request("/" + objectId + "/" + "describe",
                         input, RetryStrategy.SAFE_TO_RETRY), outputClass);
     }
@@ -11738,7 +11738,7 @@ public final class DXAPI {
      * <p>For more information about this method, see the <a href="https://documentation.dnanexus.com/developer/api/introduction-to-data-object-classes/dbclusters#api-method-dbcluster-xxxx-describe">API specification</a>.
      *
      * @param objectId ID of the object to operate on
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      * @param env environment object specifying the auth token and remote server and protocol
      *
      * @return Response object
@@ -11760,7 +11760,7 @@ public final class DXAPI {
      *
      * @param objectId ID of the object to operate on
      * @param inputObject input object (to be JSON serialized to an input hash)
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      * @param env environment object specifying the auth token and remote server and protocol
      *
      * @return Response object
@@ -11774,7 +11774,7 @@ public final class DXAPI {
      */
     public static <T> T dbclusterDescribe(String objectId, Object inputObject, Class<T> outputClass, DXEnvironment env) {
         JsonNode input = mapper.valueToTree(inputObject);
-        return DXJSON.safeTreeToValue(
+        return DXJSON.safeTreeToValueIgnoreUnknown(
             new DXHTTPRequest(env).request("/" + objectId + "/" + "describe",
                     input, RetryStrategy.SAFE_TO_RETRY), outputClass);
     }
@@ -11880,7 +11880,7 @@ public final class DXAPI {
      * <p>For more information about this method, see the <a href="https://documentation.dnanexus.com/developer/api/data-object-lifecycle/details-and-links#api-method-class-xxxx-getdetails">API specification</a>.
      *
      * @param objectId ID of the object to operate on
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      *
      * @return Response object
      *
@@ -11901,7 +11901,7 @@ public final class DXAPI {
      *
      * @param objectId ID of the object to operate on
      * @param inputObject input object (to be JSON serialized to an input hash)
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      *
      * @return Response object
      *
@@ -11914,7 +11914,7 @@ public final class DXAPI {
      */
     public static <T> T dbclusterGetDetails(String objectId, Object inputObject, Class<T> outputClass) {
         JsonNode input = mapper.valueToTree(inputObject);
-        return DXJSON.safeTreeToValue(
+        return DXJSON.safeTreeToValueIgnoreUnknown(
                 new DXHTTPRequest().request("/" + objectId + "/" + "getDetails",
                         input, RetryStrategy.SAFE_TO_RETRY), outputClass);
     }
@@ -11924,7 +11924,7 @@ public final class DXAPI {
      * <p>For more information about this method, see the <a href="https://documentation.dnanexus.com/developer/api/data-object-lifecycle/details-and-links#api-method-class-xxxx-getdetails">API specification</a>.
      *
      * @param objectId ID of the object to operate on
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      * @param env environment object specifying the auth token and remote server and protocol
      *
      * @return Response object
@@ -11946,7 +11946,7 @@ public final class DXAPI {
      *
      * @param objectId ID of the object to operate on
      * @param inputObject input object (to be JSON serialized to an input hash)
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      * @param env environment object specifying the auth token and remote server and protocol
      *
      * @return Response object
@@ -11960,7 +11960,7 @@ public final class DXAPI {
      */
     public static <T> T dbclusterGetDetails(String objectId, Object inputObject, Class<T> outputClass, DXEnvironment env) {
         JsonNode input = mapper.valueToTree(inputObject);
-        return DXJSON.safeTreeToValue(
+        return DXJSON.safeTreeToValueIgnoreUnknown(
             new DXHTTPRequest(env).request("/" + objectId + "/" + "getDetails",
                     input, RetryStrategy.SAFE_TO_RETRY), outputClass);
     }
@@ -12065,7 +12065,7 @@ public final class DXAPI {
      *
      * <p>For more information about this method, see the <a href="https://documentation.dnanexus.com/developer/api/introduction-to-data-object-classes/dbclusters#api-method-dbcluster-new">API specification</a>.
      *
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      *
      * @return Server response parsed from JSON
      *
@@ -12084,7 +12084,7 @@ public final class DXAPI {
      *
      * <p>For more information about this method, see the <a href="https://documentation.dnanexus.com/developer/api/introduction-to-data-object-classes/dbclusters#api-method-dbcluster-new">API specification</a>.
      *
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      * @param env environment object specifying the auth token and remote server and protocol
      *
      * @return Server response parsed from JSON
@@ -12105,7 +12105,7 @@ public final class DXAPI {
      * <p>For more information about this method, see the <a href="https://documentation.dnanexus.com/developer/api/introduction-to-data-object-classes/dbclusters#api-method-dbcluster-new">API specification</a>.
      *
      * @param inputObject input object (to be JSON serialized to an input hash)
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      *
      * @return Server response parsed from JSON
      *
@@ -12118,7 +12118,7 @@ public final class DXAPI {
      */
     public static <T> T dbclusterNew(Object inputObject, Class<T> outputClass) {
         JsonNode input = mapper.valueToTree(inputObject);
-        return DXJSON.safeTreeToValue(
+        return DXJSON.safeTreeToValueIgnoreUnknown(
                 new DXHTTPRequest().request("/dbcluster/new", input, RetryStrategy.UNSAFE_TO_RETRY),
                 outputClass);
     }
@@ -12128,7 +12128,7 @@ public final class DXAPI {
      * <p>For more information about this method, see the <a href="https://documentation.dnanexus.com/developer/api/introduction-to-data-object-classes/dbclusters#api-method-dbcluster-new">API specification</a>.
      *
      * @param inputObject input object (to be JSON serialized to an input hash)
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      * @param env environment object specifying the auth token and remote server and protocol
      *
      * @return Server response parsed from JSON
@@ -12142,7 +12142,7 @@ public final class DXAPI {
      */
     public static <T> T dbclusterNew(Object inputObject, Class<T> outputClass, DXEnvironment env) {
         JsonNode input = mapper.valueToTree(inputObject);
-        return DXJSON.safeTreeToValue(
+        return DXJSON.safeTreeToValueIgnoreUnknown(
                 new DXHTTPRequest(env).request("/dbcluster/new", input, RetryStrategy.UNSAFE_TO_RETRY),
                 outputClass);
     }
@@ -12241,7 +12241,7 @@ public final class DXAPI {
      * <p>For more information about this method, see the <a href="https://documentation.dnanexus.com/developer/api/introduction-to-data-object-metadata/tags#api-method-class-xxxx-removetags">API specification</a>.
      *
      * @param objectId ID of the object to operate on
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      *
      * @return Response object
      *
@@ -12262,7 +12262,7 @@ public final class DXAPI {
      *
      * @param objectId ID of the object to operate on
      * @param inputObject input object (to be JSON serialized to an input hash)
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      *
      * @return Response object
      *
@@ -12275,7 +12275,7 @@ public final class DXAPI {
      */
     public static <T> T dbclusterRemoveTags(String objectId, Object inputObject, Class<T> outputClass) {
         JsonNode input = mapper.valueToTree(inputObject);
-        return DXJSON.safeTreeToValue(
+        return DXJSON.safeTreeToValueIgnoreUnknown(
                 new DXHTTPRequest().request("/" + objectId + "/" + "removeTags",
                         input, RetryStrategy.SAFE_TO_RETRY), outputClass);
     }
@@ -12285,7 +12285,7 @@ public final class DXAPI {
      * <p>For more information about this method, see the <a href="https://documentation.dnanexus.com/developer/api/introduction-to-data-object-metadata/tags#api-method-class-xxxx-removetags">API specification</a>.
      *
      * @param objectId ID of the object to operate on
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      * @param env environment object specifying the auth token and remote server and protocol
      *
      * @return Response object
@@ -12307,7 +12307,7 @@ public final class DXAPI {
      *
      * @param objectId ID of the object to operate on
      * @param inputObject input object (to be JSON serialized to an input hash)
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      * @param env environment object specifying the auth token and remote server and protocol
      *
      * @return Response object
@@ -12321,7 +12321,7 @@ public final class DXAPI {
      */
     public static <T> T dbclusterRemoveTags(String objectId, Object inputObject, Class<T> outputClass, DXEnvironment env) {
         JsonNode input = mapper.valueToTree(inputObject);
-        return DXJSON.safeTreeToValue(
+        return DXJSON.safeTreeToValueIgnoreUnknown(
             new DXHTTPRequest(env).request("/" + objectId + "/" + "removeTags",
                     input, RetryStrategy.SAFE_TO_RETRY), outputClass);
     }
@@ -12427,7 +12427,7 @@ public final class DXAPI {
      * <p>For more information about this method, see the <a href="https://documentation.dnanexus.com/developer/api/data-object-lifecycle/types#api-method-class-xxxx-removetypes">API specification</a>.
      *
      * @param objectId ID of the object to operate on
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      *
      * @return Response object
      *
@@ -12448,7 +12448,7 @@ public final class DXAPI {
      *
      * @param objectId ID of the object to operate on
      * @param inputObject input object (to be JSON serialized to an input hash)
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      *
      * @return Response object
      *
@@ -12461,7 +12461,7 @@ public final class DXAPI {
      */
     public static <T> T dbclusterRemoveTypes(String objectId, Object inputObject, Class<T> outputClass) {
         JsonNode input = mapper.valueToTree(inputObject);
-        return DXJSON.safeTreeToValue(
+        return DXJSON.safeTreeToValueIgnoreUnknown(
                 new DXHTTPRequest().request("/" + objectId + "/" + "removeTypes",
                         input, RetryStrategy.SAFE_TO_RETRY), outputClass);
     }
@@ -12471,7 +12471,7 @@ public final class DXAPI {
      * <p>For more information about this method, see the <a href="https://documentation.dnanexus.com/developer/api/data-object-lifecycle/types#api-method-class-xxxx-removetypes">API specification</a>.
      *
      * @param objectId ID of the object to operate on
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      * @param env environment object specifying the auth token and remote server and protocol
      *
      * @return Response object
@@ -12493,7 +12493,7 @@ public final class DXAPI {
      *
      * @param objectId ID of the object to operate on
      * @param inputObject input object (to be JSON serialized to an input hash)
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      * @param env environment object specifying the auth token and remote server and protocol
      *
      * @return Response object
@@ -12507,7 +12507,7 @@ public final class DXAPI {
      */
     public static <T> T dbclusterRemoveTypes(String objectId, Object inputObject, Class<T> outputClass, DXEnvironment env) {
         JsonNode input = mapper.valueToTree(inputObject);
-        return DXJSON.safeTreeToValue(
+        return DXJSON.safeTreeToValueIgnoreUnknown(
             new DXHTTPRequest(env).request("/" + objectId + "/" + "removeTypes",
                     input, RetryStrategy.SAFE_TO_RETRY), outputClass);
     }
@@ -12613,7 +12613,7 @@ public final class DXAPI {
      * <p>For more information about this method, see the <a href="https://documentation.dnanexus.com/developer/api/introduction-to-data-object-metadata/name#api-method-class-xxxx-rename">API specification</a>.
      *
      * @param objectId ID of the object to operate on
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      *
      * @return Response object
      *
@@ -12634,7 +12634,7 @@ public final class DXAPI {
      *
      * @param objectId ID of the object to operate on
      * @param inputObject input object (to be JSON serialized to an input hash)
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      *
      * @return Response object
      *
@@ -12647,7 +12647,7 @@ public final class DXAPI {
      */
     public static <T> T dbclusterRename(String objectId, Object inputObject, Class<T> outputClass) {
         JsonNode input = mapper.valueToTree(inputObject);
-        return DXJSON.safeTreeToValue(
+        return DXJSON.safeTreeToValueIgnoreUnknown(
                 new DXHTTPRequest().request("/" + objectId + "/" + "rename",
                         input, RetryStrategy.SAFE_TO_RETRY), outputClass);
     }
@@ -12657,7 +12657,7 @@ public final class DXAPI {
      * <p>For more information about this method, see the <a href="https://documentation.dnanexus.com/developer/api/introduction-to-data-object-metadata/name#api-method-class-xxxx-rename">API specification</a>.
      *
      * @param objectId ID of the object to operate on
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      * @param env environment object specifying the auth token and remote server and protocol
      *
      * @return Response object
@@ -12679,7 +12679,7 @@ public final class DXAPI {
      *
      * @param objectId ID of the object to operate on
      * @param inputObject input object (to be JSON serialized to an input hash)
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      * @param env environment object specifying the auth token and remote server and protocol
      *
      * @return Response object
@@ -12693,7 +12693,7 @@ public final class DXAPI {
      */
     public static <T> T dbclusterRename(String objectId, Object inputObject, Class<T> outputClass, DXEnvironment env) {
         JsonNode input = mapper.valueToTree(inputObject);
-        return DXJSON.safeTreeToValue(
+        return DXJSON.safeTreeToValueIgnoreUnknown(
             new DXHTTPRequest(env).request("/" + objectId + "/" + "rename",
                     input, RetryStrategy.SAFE_TO_RETRY), outputClass);
     }
@@ -12799,7 +12799,7 @@ public final class DXAPI {
      * <p>For more information about this method, see the <a href="https://documentation.dnanexus.com/developer/api/data-object-lifecycle/details-and-links#api-method-class-xxxx-setdetails">API specification</a>.
      *
      * @param objectId ID of the object to operate on
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      *
      * @return Response object
      *
@@ -12820,7 +12820,7 @@ public final class DXAPI {
      *
      * @param objectId ID of the object to operate on
      * @param inputObject input object (to be JSON serialized to an input hash)
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      *
      * @return Response object
      *
@@ -12833,7 +12833,7 @@ public final class DXAPI {
      */
     public static <T> T dbclusterSetDetails(String objectId, Object inputObject, Class<T> outputClass) {
         JsonNode input = mapper.valueToTree(inputObject);
-        return DXJSON.safeTreeToValue(
+        return DXJSON.safeTreeToValueIgnoreUnknown(
                 new DXHTTPRequest().request("/" + objectId + "/" + "setDetails",
                         input, RetryStrategy.SAFE_TO_RETRY), outputClass);
     }
@@ -12843,7 +12843,7 @@ public final class DXAPI {
      * <p>For more information about this method, see the <a href="https://documentation.dnanexus.com/developer/api/data-object-lifecycle/details-and-links#api-method-class-xxxx-setdetails">API specification</a>.
      *
      * @param objectId ID of the object to operate on
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      * @param env environment object specifying the auth token and remote server and protocol
      *
      * @return Response object
@@ -12865,7 +12865,7 @@ public final class DXAPI {
      *
      * @param objectId ID of the object to operate on
      * @param inputObject input object (to be JSON serialized to an input hash)
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      * @param env environment object specifying the auth token and remote server and protocol
      *
      * @return Response object
@@ -12879,7 +12879,7 @@ public final class DXAPI {
      */
     public static <T> T dbclusterSetDetails(String objectId, Object inputObject, Class<T> outputClass, DXEnvironment env) {
         JsonNode input = mapper.valueToTree(inputObject);
-        return DXJSON.safeTreeToValue(
+        return DXJSON.safeTreeToValueIgnoreUnknown(
             new DXHTTPRequest(env).request("/" + objectId + "/" + "setDetails",
                     input, RetryStrategy.SAFE_TO_RETRY), outputClass);
     }
@@ -12985,7 +12985,7 @@ public final class DXAPI {
      * <p>For more information about this method, see the <a href="https://documentation.dnanexus.com/developer/api/introduction-to-data-object-metadata/properties#api-method-class-xxxx-setproperties">API specification</a>.
      *
      * @param objectId ID of the object to operate on
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      *
      * @return Response object
      *
@@ -13006,7 +13006,7 @@ public final class DXAPI {
      *
      * @param objectId ID of the object to operate on
      * @param inputObject input object (to be JSON serialized to an input hash)
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      *
      * @return Response object
      *
@@ -13019,7 +13019,7 @@ public final class DXAPI {
      */
     public static <T> T dbclusterSetProperties(String objectId, Object inputObject, Class<T> outputClass) {
         JsonNode input = mapper.valueToTree(inputObject);
-        return DXJSON.safeTreeToValue(
+        return DXJSON.safeTreeToValueIgnoreUnknown(
                 new DXHTTPRequest().request("/" + objectId + "/" + "setProperties",
                         input, RetryStrategy.SAFE_TO_RETRY), outputClass);
     }
@@ -13029,7 +13029,7 @@ public final class DXAPI {
      * <p>For more information about this method, see the <a href="https://documentation.dnanexus.com/developer/api/introduction-to-data-object-metadata/properties#api-method-class-xxxx-setproperties">API specification</a>.
      *
      * @param objectId ID of the object to operate on
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      * @param env environment object specifying the auth token and remote server and protocol
      *
      * @return Response object
@@ -13051,7 +13051,7 @@ public final class DXAPI {
      *
      * @param objectId ID of the object to operate on
      * @param inputObject input object (to be JSON serialized to an input hash)
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      * @param env environment object specifying the auth token and remote server and protocol
      *
      * @return Response object
@@ -13065,7 +13065,7 @@ public final class DXAPI {
      */
     public static <T> T dbclusterSetProperties(String objectId, Object inputObject, Class<T> outputClass, DXEnvironment env) {
         JsonNode input = mapper.valueToTree(inputObject);
-        return DXJSON.safeTreeToValue(
+        return DXJSON.safeTreeToValueIgnoreUnknown(
             new DXHTTPRequest(env).request("/" + objectId + "/" + "setProperties",
                     input, RetryStrategy.SAFE_TO_RETRY), outputClass);
     }
@@ -13171,7 +13171,7 @@ public final class DXAPI {
      * <p>For more information about this method, see the <a href="https://documentation.dnanexus.com/developer/api/data-object-lifecycle/visibility#api-method-class-xxxx-setvisibility">API specification</a>.
      *
      * @param objectId ID of the object to operate on
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      *
      * @return Response object
      *
@@ -13192,7 +13192,7 @@ public final class DXAPI {
      *
      * @param objectId ID of the object to operate on
      * @param inputObject input object (to be JSON serialized to an input hash)
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      *
      * @return Response object
      *
@@ -13205,7 +13205,7 @@ public final class DXAPI {
      */
     public static <T> T dbclusterSetVisibility(String objectId, Object inputObject, Class<T> outputClass) {
         JsonNode input = mapper.valueToTree(inputObject);
-        return DXJSON.safeTreeToValue(
+        return DXJSON.safeTreeToValueIgnoreUnknown(
                 new DXHTTPRequest().request("/" + objectId + "/" + "setVisibility",
                         input, RetryStrategy.SAFE_TO_RETRY), outputClass);
     }
@@ -13215,7 +13215,7 @@ public final class DXAPI {
      * <p>For more information about this method, see the <a href="https://documentation.dnanexus.com/developer/api/data-object-lifecycle/visibility#api-method-class-xxxx-setvisibility">API specification</a>.
      *
      * @param objectId ID of the object to operate on
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      * @param env environment object specifying the auth token and remote server and protocol
      *
      * @return Response object
@@ -13237,7 +13237,7 @@ public final class DXAPI {
      *
      * @param objectId ID of the object to operate on
      * @param inputObject input object (to be JSON serialized to an input hash)
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      * @param env environment object specifying the auth token and remote server and protocol
      *
      * @return Response object
@@ -13251,7 +13251,7 @@ public final class DXAPI {
      */
     public static <T> T dbclusterSetVisibility(String objectId, Object inputObject, Class<T> outputClass, DXEnvironment env) {
         JsonNode input = mapper.valueToTree(inputObject);
-        return DXJSON.safeTreeToValue(
+        return DXJSON.safeTreeToValueIgnoreUnknown(
             new DXHTTPRequest(env).request("/" + objectId + "/" + "setVisibility",
                     input, RetryStrategy.SAFE_TO_RETRY), outputClass);
     }
@@ -13357,7 +13357,7 @@ public final class DXAPI {
      * <p>For more information about this method, see the <a href="https://documentation.dnanexus.com/developer/api/introduction-to-data-object-classes/dbclusters#api-method-dbcluster-xxxx-start">API specification</a>.
      *
      * @param objectId ID of the object to operate on
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      *
      * @return Response object
      *
@@ -13378,7 +13378,7 @@ public final class DXAPI {
      *
      * @param objectId ID of the object to operate on
      * @param inputObject input object (to be JSON serialized to an input hash)
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      *
      * @return Response object
      *
@@ -13391,7 +13391,7 @@ public final class DXAPI {
      */
     public static <T> T dbclusterStart(String objectId, Object inputObject, Class<T> outputClass) {
         JsonNode input = mapper.valueToTree(inputObject);
-        return DXJSON.safeTreeToValue(
+        return DXJSON.safeTreeToValueIgnoreUnknown(
                 new DXHTTPRequest().request("/" + objectId + "/" + "start",
                         input, RetryStrategy.SAFE_TO_RETRY), outputClass);
     }
@@ -13401,7 +13401,7 @@ public final class DXAPI {
      * <p>For more information about this method, see the <a href="https://documentation.dnanexus.com/developer/api/introduction-to-data-object-classes/dbclusters#api-method-dbcluster-xxxx-start">API specification</a>.
      *
      * @param objectId ID of the object to operate on
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      * @param env environment object specifying the auth token and remote server and protocol
      *
      * @return Response object
@@ -13423,7 +13423,7 @@ public final class DXAPI {
      *
      * @param objectId ID of the object to operate on
      * @param inputObject input object (to be JSON serialized to an input hash)
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      * @param env environment object specifying the auth token and remote server and protocol
      *
      * @return Response object
@@ -13437,7 +13437,7 @@ public final class DXAPI {
      */
     public static <T> T dbclusterStart(String objectId, Object inputObject, Class<T> outputClass, DXEnvironment env) {
         JsonNode input = mapper.valueToTree(inputObject);
-        return DXJSON.safeTreeToValue(
+        return DXJSON.safeTreeToValueIgnoreUnknown(
             new DXHTTPRequest(env).request("/" + objectId + "/" + "start",
                     input, RetryStrategy.SAFE_TO_RETRY), outputClass);
     }
@@ -13543,7 +13543,7 @@ public final class DXAPI {
      * <p>For more information about this method, see the <a href="https://documentation.dnanexus.com/developer/api/introduction-to-data-object-classes/dbclusters#api-method-dbcluster-xxxx-stop">API specification</a>.
      *
      * @param objectId ID of the object to operate on
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      *
      * @return Response object
      *
@@ -13564,7 +13564,7 @@ public final class DXAPI {
      *
      * @param objectId ID of the object to operate on
      * @param inputObject input object (to be JSON serialized to an input hash)
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      *
      * @return Response object
      *
@@ -13577,7 +13577,7 @@ public final class DXAPI {
      */
     public static <T> T dbclusterStop(String objectId, Object inputObject, Class<T> outputClass) {
         JsonNode input = mapper.valueToTree(inputObject);
-        return DXJSON.safeTreeToValue(
+        return DXJSON.safeTreeToValueIgnoreUnknown(
                 new DXHTTPRequest().request("/" + objectId + "/" + "stop",
                         input, RetryStrategy.SAFE_TO_RETRY), outputClass);
     }
@@ -13587,7 +13587,7 @@ public final class DXAPI {
      * <p>For more information about this method, see the <a href="https://documentation.dnanexus.com/developer/api/introduction-to-data-object-classes/dbclusters#api-method-dbcluster-xxxx-stop">API specification</a>.
      *
      * @param objectId ID of the object to operate on
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      * @param env environment object specifying the auth token and remote server and protocol
      *
      * @return Response object
@@ -13609,7 +13609,7 @@ public final class DXAPI {
      *
      * @param objectId ID of the object to operate on
      * @param inputObject input object (to be JSON serialized to an input hash)
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      * @param env environment object specifying the auth token and remote server and protocol
      *
      * @return Response object
@@ -13623,7 +13623,7 @@ public final class DXAPI {
      */
     public static <T> T dbclusterStop(String objectId, Object inputObject, Class<T> outputClass, DXEnvironment env) {
         JsonNode input = mapper.valueToTree(inputObject);
-        return DXJSON.safeTreeToValue(
+        return DXJSON.safeTreeToValueIgnoreUnknown(
             new DXHTTPRequest(env).request("/" + objectId + "/" + "stop",
                     input, RetryStrategy.SAFE_TO_RETRY), outputClass);
     }
@@ -13729,7 +13729,7 @@ public final class DXAPI {
      * <p>For more information about this method, see the <a href="https://documentation.dnanexus.com/developer/api/introduction-to-data-object-classes/dbclusters#api-method-dbcluster-xxxx-terminate">API specification</a>.
      *
      * @param objectId ID of the object to operate on
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      *
      * @return Response object
      *
@@ -13750,7 +13750,7 @@ public final class DXAPI {
      *
      * @param objectId ID of the object to operate on
      * @param inputObject input object (to be JSON serialized to an input hash)
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      *
      * @return Response object
      *
@@ -13763,7 +13763,7 @@ public final class DXAPI {
      */
     public static <T> T dbclusterTerminate(String objectId, Object inputObject, Class<T> outputClass) {
         JsonNode input = mapper.valueToTree(inputObject);
-        return DXJSON.safeTreeToValue(
+        return DXJSON.safeTreeToValueIgnoreUnknown(
                 new DXHTTPRequest().request("/" + objectId + "/" + "terminate",
                         input, RetryStrategy.SAFE_TO_RETRY), outputClass);
     }
@@ -13773,7 +13773,7 @@ public final class DXAPI {
      * <p>For more information about this method, see the <a href="https://documentation.dnanexus.com/developer/api/introduction-to-data-object-classes/dbclusters#api-method-dbcluster-xxxx-terminate">API specification</a>.
      *
      * @param objectId ID of the object to operate on
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      * @param env environment object specifying the auth token and remote server and protocol
      *
      * @return Response object
@@ -13795,7 +13795,7 @@ public final class DXAPI {
      *
      * @param objectId ID of the object to operate on
      * @param inputObject input object (to be JSON serialized to an input hash)
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      * @param env environment object specifying the auth token and remote server and protocol
      *
      * @return Response object
@@ -13809,7 +13809,7 @@ public final class DXAPI {
      */
     public static <T> T dbclusterTerminate(String objectId, Object inputObject, Class<T> outputClass, DXEnvironment env) {
         JsonNode input = mapper.valueToTree(inputObject);
-        return DXJSON.safeTreeToValue(
+        return DXJSON.safeTreeToValueIgnoreUnknown(
             new DXHTTPRequest(env).request("/" + objectId + "/" + "terminate",
                     input, RetryStrategy.SAFE_TO_RETRY), outputClass);
     }
@@ -13915,7 +13915,7 @@ public final class DXAPI {
      * <p>For more information about this method, see the <a href="https://documentation.dnanexus.com/developer/api/introduction-to-data-object-metadata/tags#api-method-class-xxxx-addtags">API specification</a>.
      *
      * @param objectId ID of the object to operate on
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      *
      * @return Response object
      *
@@ -13936,7 +13936,7 @@ public final class DXAPI {
      *
      * @param objectId ID of the object to operate on
      * @param inputObject input object (to be JSON serialized to an input hash)
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      *
      * @return Response object
      *
@@ -13949,7 +13949,7 @@ public final class DXAPI {
      */
     public static <T> T fileAddTags(String objectId, Object inputObject, Class<T> outputClass) {
         JsonNode input = mapper.valueToTree(inputObject);
-        return DXJSON.safeTreeToValue(
+        return DXJSON.safeTreeToValueIgnoreUnknown(
                 new DXHTTPRequest().request("/" + objectId + "/" + "addTags",
                         input, RetryStrategy.SAFE_TO_RETRY), outputClass);
     }
@@ -13959,7 +13959,7 @@ public final class DXAPI {
      * <p>For more information about this method, see the <a href="https://documentation.dnanexus.com/developer/api/introduction-to-data-object-metadata/tags#api-method-class-xxxx-addtags">API specification</a>.
      *
      * @param objectId ID of the object to operate on
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      * @param env environment object specifying the auth token and remote server and protocol
      *
      * @return Response object
@@ -13981,7 +13981,7 @@ public final class DXAPI {
      *
      * @param objectId ID of the object to operate on
      * @param inputObject input object (to be JSON serialized to an input hash)
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      * @param env environment object specifying the auth token and remote server and protocol
      *
      * @return Response object
@@ -13995,7 +13995,7 @@ public final class DXAPI {
      */
     public static <T> T fileAddTags(String objectId, Object inputObject, Class<T> outputClass, DXEnvironment env) {
         JsonNode input = mapper.valueToTree(inputObject);
-        return DXJSON.safeTreeToValue(
+        return DXJSON.safeTreeToValueIgnoreUnknown(
             new DXHTTPRequest(env).request("/" + objectId + "/" + "addTags",
                     input, RetryStrategy.SAFE_TO_RETRY), outputClass);
     }
@@ -14101,7 +14101,7 @@ public final class DXAPI {
      * <p>For more information about this method, see the <a href="https://documentation.dnanexus.com/developer/api/data-object-lifecycle/types#api-method-class-xxxx-addtypes">API specification</a>.
      *
      * @param objectId ID of the object to operate on
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      *
      * @return Response object
      *
@@ -14122,7 +14122,7 @@ public final class DXAPI {
      *
      * @param objectId ID of the object to operate on
      * @param inputObject input object (to be JSON serialized to an input hash)
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      *
      * @return Response object
      *
@@ -14135,7 +14135,7 @@ public final class DXAPI {
      */
     public static <T> T fileAddTypes(String objectId, Object inputObject, Class<T> outputClass) {
         JsonNode input = mapper.valueToTree(inputObject);
-        return DXJSON.safeTreeToValue(
+        return DXJSON.safeTreeToValueIgnoreUnknown(
                 new DXHTTPRequest().request("/" + objectId + "/" + "addTypes",
                         input, RetryStrategy.SAFE_TO_RETRY), outputClass);
     }
@@ -14145,7 +14145,7 @@ public final class DXAPI {
      * <p>For more information about this method, see the <a href="https://documentation.dnanexus.com/developer/api/data-object-lifecycle/types#api-method-class-xxxx-addtypes">API specification</a>.
      *
      * @param objectId ID of the object to operate on
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      * @param env environment object specifying the auth token and remote server and protocol
      *
      * @return Response object
@@ -14167,7 +14167,7 @@ public final class DXAPI {
      *
      * @param objectId ID of the object to operate on
      * @param inputObject input object (to be JSON serialized to an input hash)
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      * @param env environment object specifying the auth token and remote server and protocol
      *
      * @return Response object
@@ -14181,7 +14181,7 @@ public final class DXAPI {
      */
     public static <T> T fileAddTypes(String objectId, Object inputObject, Class<T> outputClass, DXEnvironment env) {
         JsonNode input = mapper.valueToTree(inputObject);
-        return DXJSON.safeTreeToValue(
+        return DXJSON.safeTreeToValueIgnoreUnknown(
             new DXHTTPRequest(env).request("/" + objectId + "/" + "addTypes",
                     input, RetryStrategy.SAFE_TO_RETRY), outputClass);
     }
@@ -14287,7 +14287,7 @@ public final class DXAPI {
      * <p>For more information about this method, see the <a href="https://documentation.dnanexus.com/developer/api/introduction-to-data-object-classes/files#api-method-file-xxxx-close">API specification</a>.
      *
      * @param objectId ID of the object to operate on
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      *
      * @return Response object
      *
@@ -14308,7 +14308,7 @@ public final class DXAPI {
      *
      * @param objectId ID of the object to operate on
      * @param inputObject input object (to be JSON serialized to an input hash)
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      *
      * @return Response object
      *
@@ -14321,7 +14321,7 @@ public final class DXAPI {
      */
     public static <T> T fileClose(String objectId, Object inputObject, Class<T> outputClass) {
         JsonNode input = mapper.valueToTree(inputObject);
-        return DXJSON.safeTreeToValue(
+        return DXJSON.safeTreeToValueIgnoreUnknown(
                 new DXHTTPRequest().request("/" + objectId + "/" + "close",
                         input, RetryStrategy.SAFE_TO_RETRY), outputClass);
     }
@@ -14331,7 +14331,7 @@ public final class DXAPI {
      * <p>For more information about this method, see the <a href="https://documentation.dnanexus.com/developer/api/introduction-to-data-object-classes/files#api-method-file-xxxx-close">API specification</a>.
      *
      * @param objectId ID of the object to operate on
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      * @param env environment object specifying the auth token and remote server and protocol
      *
      * @return Response object
@@ -14353,7 +14353,7 @@ public final class DXAPI {
      *
      * @param objectId ID of the object to operate on
      * @param inputObject input object (to be JSON serialized to an input hash)
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      * @param env environment object specifying the auth token and remote server and protocol
      *
      * @return Response object
@@ -14367,7 +14367,7 @@ public final class DXAPI {
      */
     public static <T> T fileClose(String objectId, Object inputObject, Class<T> outputClass, DXEnvironment env) {
         JsonNode input = mapper.valueToTree(inputObject);
-        return DXJSON.safeTreeToValue(
+        return DXJSON.safeTreeToValueIgnoreUnknown(
             new DXHTTPRequest(env).request("/" + objectId + "/" + "close",
                     input, RetryStrategy.SAFE_TO_RETRY), outputClass);
     }
@@ -14473,7 +14473,7 @@ public final class DXAPI {
      * <p>For more information about this method, see the <a href="https://documentation.dnanexus.com/developer/api/introduction-to-data-object-classes/files#api-method-file-xxxx-describe">API specification</a>.
      *
      * @param objectId ID of the object to operate on
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      *
      * @return Response object
      *
@@ -14494,7 +14494,7 @@ public final class DXAPI {
      *
      * @param objectId ID of the object to operate on
      * @param inputObject input object (to be JSON serialized to an input hash)
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      *
      * @return Response object
      *
@@ -14507,7 +14507,7 @@ public final class DXAPI {
      */
     public static <T> T fileDescribe(String objectId, Object inputObject, Class<T> outputClass) {
         JsonNode input = mapper.valueToTree(inputObject);
-        return DXJSON.safeTreeToValue(
+        return DXJSON.safeTreeToValueIgnoreUnknown(
                 new DXHTTPRequest().request("/" + objectId + "/" + "describe",
                         input, RetryStrategy.SAFE_TO_RETRY), outputClass);
     }
@@ -14517,7 +14517,7 @@ public final class DXAPI {
      * <p>For more information about this method, see the <a href="https://documentation.dnanexus.com/developer/api/introduction-to-data-object-classes/files#api-method-file-xxxx-describe">API specification</a>.
      *
      * @param objectId ID of the object to operate on
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      * @param env environment object specifying the auth token and remote server and protocol
      *
      * @return Response object
@@ -14539,7 +14539,7 @@ public final class DXAPI {
      *
      * @param objectId ID of the object to operate on
      * @param inputObject input object (to be JSON serialized to an input hash)
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      * @param env environment object specifying the auth token and remote server and protocol
      *
      * @return Response object
@@ -14553,7 +14553,7 @@ public final class DXAPI {
      */
     public static <T> T fileDescribe(String objectId, Object inputObject, Class<T> outputClass, DXEnvironment env) {
         JsonNode input = mapper.valueToTree(inputObject);
-        return DXJSON.safeTreeToValue(
+        return DXJSON.safeTreeToValueIgnoreUnknown(
             new DXHTTPRequest(env).request("/" + objectId + "/" + "describe",
                     input, RetryStrategy.SAFE_TO_RETRY), outputClass);
     }
@@ -14659,7 +14659,7 @@ public final class DXAPI {
      * <p>For more information about this method, see the <a href="https://documentation.dnanexus.com/developer/api/introduction-to-data-object-classes/files#api-method-file-xxxx-download">API specification</a>.
      *
      * @param objectId ID of the object to operate on
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      *
      * @return Response object
      *
@@ -14680,7 +14680,7 @@ public final class DXAPI {
      *
      * @param objectId ID of the object to operate on
      * @param inputObject input object (to be JSON serialized to an input hash)
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      *
      * @return Response object
      *
@@ -14693,7 +14693,7 @@ public final class DXAPI {
      */
     public static <T> T fileDownload(String objectId, Object inputObject, Class<T> outputClass) {
         JsonNode input = mapper.valueToTree(inputObject);
-        return DXJSON.safeTreeToValue(
+        return DXJSON.safeTreeToValueIgnoreUnknown(
                 new DXHTTPRequest().request("/" + objectId + "/" + "download",
                         input, RetryStrategy.SAFE_TO_RETRY), outputClass);
     }
@@ -14703,7 +14703,7 @@ public final class DXAPI {
      * <p>For more information about this method, see the <a href="https://documentation.dnanexus.com/developer/api/introduction-to-data-object-classes/files#api-method-file-xxxx-download">API specification</a>.
      *
      * @param objectId ID of the object to operate on
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      * @param env environment object specifying the auth token and remote server and protocol
      *
      * @return Response object
@@ -14725,7 +14725,7 @@ public final class DXAPI {
      *
      * @param objectId ID of the object to operate on
      * @param inputObject input object (to be JSON serialized to an input hash)
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      * @param env environment object specifying the auth token and remote server and protocol
      *
      * @return Response object
@@ -14739,7 +14739,7 @@ public final class DXAPI {
      */
     public static <T> T fileDownload(String objectId, Object inputObject, Class<T> outputClass, DXEnvironment env) {
         JsonNode input = mapper.valueToTree(inputObject);
-        return DXJSON.safeTreeToValue(
+        return DXJSON.safeTreeToValueIgnoreUnknown(
             new DXHTTPRequest(env).request("/" + objectId + "/" + "download",
                     input, RetryStrategy.SAFE_TO_RETRY), outputClass);
     }
@@ -14845,7 +14845,7 @@ public final class DXAPI {
      * <p>For more information about this method, see the <a href="https://documentation.dnanexus.com/developer/api/data-object-lifecycle/details-and-links#api-method-class-xxxx-getdetails">API specification</a>.
      *
      * @param objectId ID of the object to operate on
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      *
      * @return Response object
      *
@@ -14866,7 +14866,7 @@ public final class DXAPI {
      *
      * @param objectId ID of the object to operate on
      * @param inputObject input object (to be JSON serialized to an input hash)
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      *
      * @return Response object
      *
@@ -14879,7 +14879,7 @@ public final class DXAPI {
      */
     public static <T> T fileGetDetails(String objectId, Object inputObject, Class<T> outputClass) {
         JsonNode input = mapper.valueToTree(inputObject);
-        return DXJSON.safeTreeToValue(
+        return DXJSON.safeTreeToValueIgnoreUnknown(
                 new DXHTTPRequest().request("/" + objectId + "/" + "getDetails",
                         input, RetryStrategy.SAFE_TO_RETRY), outputClass);
     }
@@ -14889,7 +14889,7 @@ public final class DXAPI {
      * <p>For more information about this method, see the <a href="https://documentation.dnanexus.com/developer/api/data-object-lifecycle/details-and-links#api-method-class-xxxx-getdetails">API specification</a>.
      *
      * @param objectId ID of the object to operate on
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      * @param env environment object specifying the auth token and remote server and protocol
      *
      * @return Response object
@@ -14911,7 +14911,7 @@ public final class DXAPI {
      *
      * @param objectId ID of the object to operate on
      * @param inputObject input object (to be JSON serialized to an input hash)
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      * @param env environment object specifying the auth token and remote server and protocol
      *
      * @return Response object
@@ -14925,7 +14925,7 @@ public final class DXAPI {
      */
     public static <T> T fileGetDetails(String objectId, Object inputObject, Class<T> outputClass, DXEnvironment env) {
         JsonNode input = mapper.valueToTree(inputObject);
-        return DXJSON.safeTreeToValue(
+        return DXJSON.safeTreeToValueIgnoreUnknown(
             new DXHTTPRequest(env).request("/" + objectId + "/" + "getDetails",
                     input, RetryStrategy.SAFE_TO_RETRY), outputClass);
     }
@@ -15031,7 +15031,7 @@ public final class DXAPI {
      * <p>For more information about this method, see the <a href="https://documentation.dnanexus.com/developer/api/data-containers/cloning#api-method-class-xxxx-listprojects">API specification</a>.
      *
      * @param objectId ID of the object to operate on
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      *
      * @return Response object
      *
@@ -15052,7 +15052,7 @@ public final class DXAPI {
      *
      * @param objectId ID of the object to operate on
      * @param inputObject input object (to be JSON serialized to an input hash)
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      *
      * @return Response object
      *
@@ -15065,7 +15065,7 @@ public final class DXAPI {
      */
     public static <T> T fileListProjects(String objectId, Object inputObject, Class<T> outputClass) {
         JsonNode input = mapper.valueToTree(inputObject);
-        return DXJSON.safeTreeToValue(
+        return DXJSON.safeTreeToValueIgnoreUnknown(
                 new DXHTTPRequest().request("/" + objectId + "/" + "listProjects",
                         input, RetryStrategy.SAFE_TO_RETRY), outputClass);
     }
@@ -15075,7 +15075,7 @@ public final class DXAPI {
      * <p>For more information about this method, see the <a href="https://documentation.dnanexus.com/developer/api/data-containers/cloning#api-method-class-xxxx-listprojects">API specification</a>.
      *
      * @param objectId ID of the object to operate on
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      * @param env environment object specifying the auth token and remote server and protocol
      *
      * @return Response object
@@ -15097,7 +15097,7 @@ public final class DXAPI {
      *
      * @param objectId ID of the object to operate on
      * @param inputObject input object (to be JSON serialized to an input hash)
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      * @param env environment object specifying the auth token and remote server and protocol
      *
      * @return Response object
@@ -15111,7 +15111,7 @@ public final class DXAPI {
      */
     public static <T> T fileListProjects(String objectId, Object inputObject, Class<T> outputClass, DXEnvironment env) {
         JsonNode input = mapper.valueToTree(inputObject);
-        return DXJSON.safeTreeToValue(
+        return DXJSON.safeTreeToValueIgnoreUnknown(
             new DXHTTPRequest(env).request("/" + objectId + "/" + "listProjects",
                     input, RetryStrategy.SAFE_TO_RETRY), outputClass);
     }
@@ -15217,7 +15217,7 @@ public final class DXAPI {
      * <p>For more information about this method, see the <a href="https://documentation.dnanexus.com/developer/api/introduction-to-data-object-metadata/tags#api-method-class-xxxx-removetags">API specification</a>.
      *
      * @param objectId ID of the object to operate on
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      *
      * @return Response object
      *
@@ -15238,7 +15238,7 @@ public final class DXAPI {
      *
      * @param objectId ID of the object to operate on
      * @param inputObject input object (to be JSON serialized to an input hash)
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      *
      * @return Response object
      *
@@ -15251,7 +15251,7 @@ public final class DXAPI {
      */
     public static <T> T fileRemoveTags(String objectId, Object inputObject, Class<T> outputClass) {
         JsonNode input = mapper.valueToTree(inputObject);
-        return DXJSON.safeTreeToValue(
+        return DXJSON.safeTreeToValueIgnoreUnknown(
                 new DXHTTPRequest().request("/" + objectId + "/" + "removeTags",
                         input, RetryStrategy.SAFE_TO_RETRY), outputClass);
     }
@@ -15261,7 +15261,7 @@ public final class DXAPI {
      * <p>For more information about this method, see the <a href="https://documentation.dnanexus.com/developer/api/introduction-to-data-object-metadata/tags#api-method-class-xxxx-removetags">API specification</a>.
      *
      * @param objectId ID of the object to operate on
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      * @param env environment object specifying the auth token and remote server and protocol
      *
      * @return Response object
@@ -15283,7 +15283,7 @@ public final class DXAPI {
      *
      * @param objectId ID of the object to operate on
      * @param inputObject input object (to be JSON serialized to an input hash)
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      * @param env environment object specifying the auth token and remote server and protocol
      *
      * @return Response object
@@ -15297,7 +15297,7 @@ public final class DXAPI {
      */
     public static <T> T fileRemoveTags(String objectId, Object inputObject, Class<T> outputClass, DXEnvironment env) {
         JsonNode input = mapper.valueToTree(inputObject);
-        return DXJSON.safeTreeToValue(
+        return DXJSON.safeTreeToValueIgnoreUnknown(
             new DXHTTPRequest(env).request("/" + objectId + "/" + "removeTags",
                     input, RetryStrategy.SAFE_TO_RETRY), outputClass);
     }
@@ -15403,7 +15403,7 @@ public final class DXAPI {
      * <p>For more information about this method, see the <a href="https://documentation.dnanexus.com/developer/api/data-object-lifecycle/types#api-method-class-xxxx-removetypes">API specification</a>.
      *
      * @param objectId ID of the object to operate on
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      *
      * @return Response object
      *
@@ -15424,7 +15424,7 @@ public final class DXAPI {
      *
      * @param objectId ID of the object to operate on
      * @param inputObject input object (to be JSON serialized to an input hash)
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      *
      * @return Response object
      *
@@ -15437,7 +15437,7 @@ public final class DXAPI {
      */
     public static <T> T fileRemoveTypes(String objectId, Object inputObject, Class<T> outputClass) {
         JsonNode input = mapper.valueToTree(inputObject);
-        return DXJSON.safeTreeToValue(
+        return DXJSON.safeTreeToValueIgnoreUnknown(
                 new DXHTTPRequest().request("/" + objectId + "/" + "removeTypes",
                         input, RetryStrategy.SAFE_TO_RETRY), outputClass);
     }
@@ -15447,7 +15447,7 @@ public final class DXAPI {
      * <p>For more information about this method, see the <a href="https://documentation.dnanexus.com/developer/api/data-object-lifecycle/types#api-method-class-xxxx-removetypes">API specification</a>.
      *
      * @param objectId ID of the object to operate on
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      * @param env environment object specifying the auth token and remote server and protocol
      *
      * @return Response object
@@ -15469,7 +15469,7 @@ public final class DXAPI {
      *
      * @param objectId ID of the object to operate on
      * @param inputObject input object (to be JSON serialized to an input hash)
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      * @param env environment object specifying the auth token and remote server and protocol
      *
      * @return Response object
@@ -15483,7 +15483,7 @@ public final class DXAPI {
      */
     public static <T> T fileRemoveTypes(String objectId, Object inputObject, Class<T> outputClass, DXEnvironment env) {
         JsonNode input = mapper.valueToTree(inputObject);
-        return DXJSON.safeTreeToValue(
+        return DXJSON.safeTreeToValueIgnoreUnknown(
             new DXHTTPRequest(env).request("/" + objectId + "/" + "removeTypes",
                     input, RetryStrategy.SAFE_TO_RETRY), outputClass);
     }
@@ -15589,7 +15589,7 @@ public final class DXAPI {
      * <p>For more information about this method, see the <a href="https://documentation.dnanexus.com/developer/api/introduction-to-data-object-metadata/name#api-method-class-xxxx-rename">API specification</a>.
      *
      * @param objectId ID of the object to operate on
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      *
      * @return Response object
      *
@@ -15610,7 +15610,7 @@ public final class DXAPI {
      *
      * @param objectId ID of the object to operate on
      * @param inputObject input object (to be JSON serialized to an input hash)
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      *
      * @return Response object
      *
@@ -15623,7 +15623,7 @@ public final class DXAPI {
      */
     public static <T> T fileRename(String objectId, Object inputObject, Class<T> outputClass) {
         JsonNode input = mapper.valueToTree(inputObject);
-        return DXJSON.safeTreeToValue(
+        return DXJSON.safeTreeToValueIgnoreUnknown(
                 new DXHTTPRequest().request("/" + objectId + "/" + "rename",
                         input, RetryStrategy.SAFE_TO_RETRY), outputClass);
     }
@@ -15633,7 +15633,7 @@ public final class DXAPI {
      * <p>For more information about this method, see the <a href="https://documentation.dnanexus.com/developer/api/introduction-to-data-object-metadata/name#api-method-class-xxxx-rename">API specification</a>.
      *
      * @param objectId ID of the object to operate on
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      * @param env environment object specifying the auth token and remote server and protocol
      *
      * @return Response object
@@ -15655,7 +15655,7 @@ public final class DXAPI {
      *
      * @param objectId ID of the object to operate on
      * @param inputObject input object (to be JSON serialized to an input hash)
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      * @param env environment object specifying the auth token and remote server and protocol
      *
      * @return Response object
@@ -15669,7 +15669,7 @@ public final class DXAPI {
      */
     public static <T> T fileRename(String objectId, Object inputObject, Class<T> outputClass, DXEnvironment env) {
         JsonNode input = mapper.valueToTree(inputObject);
-        return DXJSON.safeTreeToValue(
+        return DXJSON.safeTreeToValueIgnoreUnknown(
             new DXHTTPRequest(env).request("/" + objectId + "/" + "rename",
                     input, RetryStrategy.SAFE_TO_RETRY), outputClass);
     }
@@ -15775,7 +15775,7 @@ public final class DXAPI {
      * <p>For more information about this method, see the <a href="https://documentation.dnanexus.com/developer/api/data-object-lifecycle/details-and-links#api-method-class-xxxx-setdetails">API specification</a>.
      *
      * @param objectId ID of the object to operate on
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      *
      * @return Response object
      *
@@ -15796,7 +15796,7 @@ public final class DXAPI {
      *
      * @param objectId ID of the object to operate on
      * @param inputObject input object (to be JSON serialized to an input hash)
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      *
      * @return Response object
      *
@@ -15809,7 +15809,7 @@ public final class DXAPI {
      */
     public static <T> T fileSetDetails(String objectId, Object inputObject, Class<T> outputClass) {
         JsonNode input = mapper.valueToTree(inputObject);
-        return DXJSON.safeTreeToValue(
+        return DXJSON.safeTreeToValueIgnoreUnknown(
                 new DXHTTPRequest().request("/" + objectId + "/" + "setDetails",
                         input, RetryStrategy.SAFE_TO_RETRY), outputClass);
     }
@@ -15819,7 +15819,7 @@ public final class DXAPI {
      * <p>For more information about this method, see the <a href="https://documentation.dnanexus.com/developer/api/data-object-lifecycle/details-and-links#api-method-class-xxxx-setdetails">API specification</a>.
      *
      * @param objectId ID of the object to operate on
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      * @param env environment object specifying the auth token and remote server and protocol
      *
      * @return Response object
@@ -15841,7 +15841,7 @@ public final class DXAPI {
      *
      * @param objectId ID of the object to operate on
      * @param inputObject input object (to be JSON serialized to an input hash)
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      * @param env environment object specifying the auth token and remote server and protocol
      *
      * @return Response object
@@ -15855,7 +15855,7 @@ public final class DXAPI {
      */
     public static <T> T fileSetDetails(String objectId, Object inputObject, Class<T> outputClass, DXEnvironment env) {
         JsonNode input = mapper.valueToTree(inputObject);
-        return DXJSON.safeTreeToValue(
+        return DXJSON.safeTreeToValueIgnoreUnknown(
             new DXHTTPRequest(env).request("/" + objectId + "/" + "setDetails",
                     input, RetryStrategy.SAFE_TO_RETRY), outputClass);
     }
@@ -15961,7 +15961,7 @@ public final class DXAPI {
      * <p>For more information about this method, see the <a href="https://documentation.dnanexus.com/developer/api/introduction-to-data-object-metadata/properties#api-method-class-xxxx-setproperties">API specification</a>.
      *
      * @param objectId ID of the object to operate on
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      *
      * @return Response object
      *
@@ -15982,7 +15982,7 @@ public final class DXAPI {
      *
      * @param objectId ID of the object to operate on
      * @param inputObject input object (to be JSON serialized to an input hash)
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      *
      * @return Response object
      *
@@ -15995,7 +15995,7 @@ public final class DXAPI {
      */
     public static <T> T fileSetProperties(String objectId, Object inputObject, Class<T> outputClass) {
         JsonNode input = mapper.valueToTree(inputObject);
-        return DXJSON.safeTreeToValue(
+        return DXJSON.safeTreeToValueIgnoreUnknown(
                 new DXHTTPRequest().request("/" + objectId + "/" + "setProperties",
                         input, RetryStrategy.SAFE_TO_RETRY), outputClass);
     }
@@ -16005,7 +16005,7 @@ public final class DXAPI {
      * <p>For more information about this method, see the <a href="https://documentation.dnanexus.com/developer/api/introduction-to-data-object-metadata/properties#api-method-class-xxxx-setproperties">API specification</a>.
      *
      * @param objectId ID of the object to operate on
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      * @param env environment object specifying the auth token and remote server and protocol
      *
      * @return Response object
@@ -16027,7 +16027,7 @@ public final class DXAPI {
      *
      * @param objectId ID of the object to operate on
      * @param inputObject input object (to be JSON serialized to an input hash)
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      * @param env environment object specifying the auth token and remote server and protocol
      *
      * @return Response object
@@ -16041,7 +16041,7 @@ public final class DXAPI {
      */
     public static <T> T fileSetProperties(String objectId, Object inputObject, Class<T> outputClass, DXEnvironment env) {
         JsonNode input = mapper.valueToTree(inputObject);
-        return DXJSON.safeTreeToValue(
+        return DXJSON.safeTreeToValueIgnoreUnknown(
             new DXHTTPRequest(env).request("/" + objectId + "/" + "setProperties",
                     input, RetryStrategy.SAFE_TO_RETRY), outputClass);
     }
@@ -16147,7 +16147,7 @@ public final class DXAPI {
      * <p>For more information about this method, see the <a href="https://documentation.dnanexus.com/developer/api/data-object-lifecycle/visibility#api-method-class-xxxx-setvisibility">API specification</a>.
      *
      * @param objectId ID of the object to operate on
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      *
      * @return Response object
      *
@@ -16168,7 +16168,7 @@ public final class DXAPI {
      *
      * @param objectId ID of the object to operate on
      * @param inputObject input object (to be JSON serialized to an input hash)
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      *
      * @return Response object
      *
@@ -16181,7 +16181,7 @@ public final class DXAPI {
      */
     public static <T> T fileSetVisibility(String objectId, Object inputObject, Class<T> outputClass) {
         JsonNode input = mapper.valueToTree(inputObject);
-        return DXJSON.safeTreeToValue(
+        return DXJSON.safeTreeToValueIgnoreUnknown(
                 new DXHTTPRequest().request("/" + objectId + "/" + "setVisibility",
                         input, RetryStrategy.SAFE_TO_RETRY), outputClass);
     }
@@ -16191,7 +16191,7 @@ public final class DXAPI {
      * <p>For more information about this method, see the <a href="https://documentation.dnanexus.com/developer/api/data-object-lifecycle/visibility#api-method-class-xxxx-setvisibility">API specification</a>.
      *
      * @param objectId ID of the object to operate on
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      * @param env environment object specifying the auth token and remote server and protocol
      *
      * @return Response object
@@ -16213,7 +16213,7 @@ public final class DXAPI {
      *
      * @param objectId ID of the object to operate on
      * @param inputObject input object (to be JSON serialized to an input hash)
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      * @param env environment object specifying the auth token and remote server and protocol
      *
      * @return Response object
@@ -16227,7 +16227,7 @@ public final class DXAPI {
      */
     public static <T> T fileSetVisibility(String objectId, Object inputObject, Class<T> outputClass, DXEnvironment env) {
         JsonNode input = mapper.valueToTree(inputObject);
-        return DXJSON.safeTreeToValue(
+        return DXJSON.safeTreeToValueIgnoreUnknown(
             new DXHTTPRequest(env).request("/" + objectId + "/" + "setVisibility",
                     input, RetryStrategy.SAFE_TO_RETRY), outputClass);
     }
@@ -16333,7 +16333,7 @@ public final class DXAPI {
      * <p>For more information about this method, see the <a href="https://documentation.dnanexus.com/developer/api/introduction-to-data-object-classes/files#api-method-file-xxxx-upload">API specification</a>.
      *
      * @param objectId ID of the object to operate on
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      *
      * @return Response object
      *
@@ -16354,7 +16354,7 @@ public final class DXAPI {
      *
      * @param objectId ID of the object to operate on
      * @param inputObject input object (to be JSON serialized to an input hash)
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      *
      * @return Response object
      *
@@ -16367,7 +16367,7 @@ public final class DXAPI {
      */
     public static <T> T fileUpload(String objectId, Object inputObject, Class<T> outputClass) {
         JsonNode input = mapper.valueToTree(inputObject);
-        return DXJSON.safeTreeToValue(
+        return DXJSON.safeTreeToValueIgnoreUnknown(
                 new DXHTTPRequest().request("/" + objectId + "/" + "upload",
                         input, RetryStrategy.SAFE_TO_RETRY), outputClass);
     }
@@ -16377,7 +16377,7 @@ public final class DXAPI {
      * <p>For more information about this method, see the <a href="https://documentation.dnanexus.com/developer/api/introduction-to-data-object-classes/files#api-method-file-xxxx-upload">API specification</a>.
      *
      * @param objectId ID of the object to operate on
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      * @param env environment object specifying the auth token and remote server and protocol
      *
      * @return Response object
@@ -16399,7 +16399,7 @@ public final class DXAPI {
      *
      * @param objectId ID of the object to operate on
      * @param inputObject input object (to be JSON serialized to an input hash)
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      * @param env environment object specifying the auth token and remote server and protocol
      *
      * @return Response object
@@ -16413,7 +16413,7 @@ public final class DXAPI {
      */
     public static <T> T fileUpload(String objectId, Object inputObject, Class<T> outputClass, DXEnvironment env) {
         JsonNode input = mapper.valueToTree(inputObject);
-        return DXJSON.safeTreeToValue(
+        return DXJSON.safeTreeToValueIgnoreUnknown(
             new DXHTTPRequest(env).request("/" + objectId + "/" + "upload",
                     input, RetryStrategy.SAFE_TO_RETRY), outputClass);
     }
@@ -16518,7 +16518,7 @@ public final class DXAPI {
      *
      * <p>For more information about this method, see the <a href="https://documentation.dnanexus.com/developer/api/introduction-to-data-object-classes/files#api-method-file-new">API specification</a>.
      *
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      *
      * @return Server response parsed from JSON
      *
@@ -16537,7 +16537,7 @@ public final class DXAPI {
      *
      * <p>For more information about this method, see the <a href="https://documentation.dnanexus.com/developer/api/introduction-to-data-object-classes/files#api-method-file-new">API specification</a>.
      *
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      * @param env environment object specifying the auth token and remote server and protocol
      *
      * @return Server response parsed from JSON
@@ -16558,7 +16558,7 @@ public final class DXAPI {
      * <p>For more information about this method, see the <a href="https://documentation.dnanexus.com/developer/api/introduction-to-data-object-classes/files#api-method-file-new">API specification</a>.
      *
      * @param inputObject input object (to be JSON serialized to an input hash)
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      *
      * @return Server response parsed from JSON
      *
@@ -16571,7 +16571,7 @@ public final class DXAPI {
      */
     public static <T> T fileNew(Object inputObject, Class<T> outputClass) {
         JsonNode input = Nonce.updateNonce(mapper.valueToTree(inputObject));
-        return DXJSON.safeTreeToValue(
+        return DXJSON.safeTreeToValueIgnoreUnknown(
                 new DXHTTPRequest().request("/file/new", input, RetryStrategy.SAFE_TO_RETRY),
                 outputClass);
     }
@@ -16581,7 +16581,7 @@ public final class DXAPI {
      * <p>For more information about this method, see the <a href="https://documentation.dnanexus.com/developer/api/introduction-to-data-object-classes/files#api-method-file-new">API specification</a>.
      *
      * @param inputObject input object (to be JSON serialized to an input hash)
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      * @param env environment object specifying the auth token and remote server and protocol
      *
      * @return Server response parsed from JSON
@@ -16595,7 +16595,7 @@ public final class DXAPI {
      */
     public static <T> T fileNew(Object inputObject, Class<T> outputClass, DXEnvironment env) {
         JsonNode input = Nonce.updateNonce(mapper.valueToTree(inputObject));
-        return DXJSON.safeTreeToValue(
+        return DXJSON.safeTreeToValueIgnoreUnknown(
                 new DXHTTPRequest(env).request("/file/new", input, RetryStrategy.SAFE_TO_RETRY),
                 outputClass);
     }
@@ -16694,7 +16694,7 @@ public final class DXAPI {
      * <p>For more information about this method, see the <a href="https://documentation.dnanexus.com/developer/api/running-analyses/global-workflows#api-method-globalworkflow-xxxx-yyyy-addauthorizedusers">API specification</a>.
      *
      * @param objectId ID of the object to operate on
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      *
      * @return Response object
      *
@@ -16715,7 +16715,7 @@ public final class DXAPI {
      *
      * @param objectId ID of the object to operate on
      * @param inputObject input object (to be JSON serialized to an input hash)
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      *
      * @return Response object
      *
@@ -16728,7 +16728,7 @@ public final class DXAPI {
      */
     public static <T> T globalWorkflowAddAuthorizedUsers(String objectId, Object inputObject, Class<T> outputClass) {
         JsonNode input = mapper.valueToTree(inputObject);
-        return DXJSON.safeTreeToValue(
+        return DXJSON.safeTreeToValueIgnoreUnknown(
                 new DXHTTPRequest().request("/" + objectId + "/" + "addAuthorizedUsers",
                         input, RetryStrategy.SAFE_TO_RETRY), outputClass);
     }
@@ -16738,7 +16738,7 @@ public final class DXAPI {
      * <p>For more information about this method, see the <a href="https://documentation.dnanexus.com/developer/api/running-analyses/global-workflows#api-method-globalworkflow-xxxx-yyyy-addauthorizedusers">API specification</a>.
      *
      * @param objectId ID of the object to operate on
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      * @param env environment object specifying the auth token and remote server and protocol
      *
      * @return Response object
@@ -16760,7 +16760,7 @@ public final class DXAPI {
      *
      * @param objectId ID of the object to operate on
      * @param inputObject input object (to be JSON serialized to an input hash)
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      * @param env environment object specifying the auth token and remote server and protocol
      *
      * @return Response object
@@ -16774,7 +16774,7 @@ public final class DXAPI {
      */
     public static <T> T globalWorkflowAddAuthorizedUsers(String objectId, Object inputObject, Class<T> outputClass, DXEnvironment env) {
         JsonNode input = mapper.valueToTree(inputObject);
-        return DXJSON.safeTreeToValue(
+        return DXJSON.safeTreeToValueIgnoreUnknown(
             new DXHTTPRequest(env).request("/" + objectId + "/" + "addAuthorizedUsers",
                     input, RetryStrategy.SAFE_TO_RETRY), outputClass);
     }
@@ -16880,7 +16880,7 @@ public final class DXAPI {
      * <p>For more information about this method, see the <a href="https://documentation.dnanexus.com/developer/api/running-analyses/global-workflows#api-method-globalworkflow-xxxx-yyyy-addcategories">API specification</a>.
      *
      * @param objectId ID of the object to operate on
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      *
      * @return Response object
      *
@@ -16901,7 +16901,7 @@ public final class DXAPI {
      *
      * @param objectId ID of the object to operate on
      * @param inputObject input object (to be JSON serialized to an input hash)
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      *
      * @return Response object
      *
@@ -16914,7 +16914,7 @@ public final class DXAPI {
      */
     public static <T> T globalWorkflowAddCategories(String objectId, Object inputObject, Class<T> outputClass) {
         JsonNode input = mapper.valueToTree(inputObject);
-        return DXJSON.safeTreeToValue(
+        return DXJSON.safeTreeToValueIgnoreUnknown(
                 new DXHTTPRequest().request("/" + objectId + "/" + "addCategories",
                         input, RetryStrategy.SAFE_TO_RETRY), outputClass);
     }
@@ -16924,7 +16924,7 @@ public final class DXAPI {
      * <p>For more information about this method, see the <a href="https://documentation.dnanexus.com/developer/api/running-analyses/global-workflows#api-method-globalworkflow-xxxx-yyyy-addcategories">API specification</a>.
      *
      * @param objectId ID of the object to operate on
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      * @param env environment object specifying the auth token and remote server and protocol
      *
      * @return Response object
@@ -16946,7 +16946,7 @@ public final class DXAPI {
      *
      * @param objectId ID of the object to operate on
      * @param inputObject input object (to be JSON serialized to an input hash)
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      * @param env environment object specifying the auth token and remote server and protocol
      *
      * @return Response object
@@ -16960,7 +16960,7 @@ public final class DXAPI {
      */
     public static <T> T globalWorkflowAddCategories(String objectId, Object inputObject, Class<T> outputClass, DXEnvironment env) {
         JsonNode input = mapper.valueToTree(inputObject);
-        return DXJSON.safeTreeToValue(
+        return DXJSON.safeTreeToValueIgnoreUnknown(
             new DXHTTPRequest(env).request("/" + objectId + "/" + "addCategories",
                     input, RetryStrategy.SAFE_TO_RETRY), outputClass);
     }
@@ -17066,7 +17066,7 @@ public final class DXAPI {
      * <p>For more information about this method, see the <a href="https://documentation.dnanexus.com/developer/api/running-analyses/global-workflows#api-method-globalworkflow-xxxx-yyyy-adddevelopers">API specification</a>.
      *
      * @param objectId ID of the object to operate on
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      *
      * @return Response object
      *
@@ -17087,7 +17087,7 @@ public final class DXAPI {
      *
      * @param objectId ID of the object to operate on
      * @param inputObject input object (to be JSON serialized to an input hash)
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      *
      * @return Response object
      *
@@ -17100,7 +17100,7 @@ public final class DXAPI {
      */
     public static <T> T globalWorkflowAddDevelopers(String objectId, Object inputObject, Class<T> outputClass) {
         JsonNode input = mapper.valueToTree(inputObject);
-        return DXJSON.safeTreeToValue(
+        return DXJSON.safeTreeToValueIgnoreUnknown(
                 new DXHTTPRequest().request("/" + objectId + "/" + "addDevelopers",
                         input, RetryStrategy.SAFE_TO_RETRY), outputClass);
     }
@@ -17110,7 +17110,7 @@ public final class DXAPI {
      * <p>For more information about this method, see the <a href="https://documentation.dnanexus.com/developer/api/running-analyses/global-workflows#api-method-globalworkflow-xxxx-yyyy-adddevelopers">API specification</a>.
      *
      * @param objectId ID of the object to operate on
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      * @param env environment object specifying the auth token and remote server and protocol
      *
      * @return Response object
@@ -17132,7 +17132,7 @@ public final class DXAPI {
      *
      * @param objectId ID of the object to operate on
      * @param inputObject input object (to be JSON serialized to an input hash)
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      * @param env environment object specifying the auth token and remote server and protocol
      *
      * @return Response object
@@ -17146,7 +17146,7 @@ public final class DXAPI {
      */
     public static <T> T globalWorkflowAddDevelopers(String objectId, Object inputObject, Class<T> outputClass, DXEnvironment env) {
         JsonNode input = mapper.valueToTree(inputObject);
-        return DXJSON.safeTreeToValue(
+        return DXJSON.safeTreeToValueIgnoreUnknown(
             new DXHTTPRequest(env).request("/" + objectId + "/" + "addDevelopers",
                     input, RetryStrategy.SAFE_TO_RETRY), outputClass);
     }
@@ -17252,7 +17252,7 @@ public final class DXAPI {
      * <p>For more information about this method, see the <a href="https://documentation.dnanexus.com/developer/api/running-analyses/global-workflows#api-method-globalworkflow-xxxx-yyyy-addtags">API specification</a>.
      *
      * @param objectId ID of the object to operate on
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      *
      * @return Response object
      *
@@ -17273,7 +17273,7 @@ public final class DXAPI {
      *
      * @param objectId ID of the object to operate on
      * @param inputObject input object (to be JSON serialized to an input hash)
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      *
      * @return Response object
      *
@@ -17286,7 +17286,7 @@ public final class DXAPI {
      */
     public static <T> T globalWorkflowAddTags(String objectId, Object inputObject, Class<T> outputClass) {
         JsonNode input = mapper.valueToTree(inputObject);
-        return DXJSON.safeTreeToValue(
+        return DXJSON.safeTreeToValueIgnoreUnknown(
                 new DXHTTPRequest().request("/" + objectId + "/" + "addTags",
                         input, RetryStrategy.SAFE_TO_RETRY), outputClass);
     }
@@ -17296,7 +17296,7 @@ public final class DXAPI {
      * <p>For more information about this method, see the <a href="https://documentation.dnanexus.com/developer/api/running-analyses/global-workflows#api-method-globalworkflow-xxxx-yyyy-addtags">API specification</a>.
      *
      * @param objectId ID of the object to operate on
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      * @param env environment object specifying the auth token and remote server and protocol
      *
      * @return Response object
@@ -17318,7 +17318,7 @@ public final class DXAPI {
      *
      * @param objectId ID of the object to operate on
      * @param inputObject input object (to be JSON serialized to an input hash)
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      * @param env environment object specifying the auth token and remote server and protocol
      *
      * @return Response object
@@ -17332,7 +17332,7 @@ public final class DXAPI {
      */
     public static <T> T globalWorkflowAddTags(String objectId, Object inputObject, Class<T> outputClass, DXEnvironment env) {
         JsonNode input = mapper.valueToTree(inputObject);
-        return DXJSON.safeTreeToValue(
+        return DXJSON.safeTreeToValueIgnoreUnknown(
             new DXHTTPRequest(env).request("/" + objectId + "/" + "addTags",
                     input, RetryStrategy.SAFE_TO_RETRY), outputClass);
     }
@@ -17438,7 +17438,7 @@ public final class DXAPI {
      * <p>For more information about this method, see the <a href="https://documentation.dnanexus.com/developer/api/running-analyses/global-workflows#api-method-globalworkflow-xxxx-yyyy-delete">API specification</a>.
      *
      * @param objectId ID of the object to operate on
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      *
      * @return Response object
      *
@@ -17459,7 +17459,7 @@ public final class DXAPI {
      *
      * @param objectId ID of the object to operate on
      * @param inputObject input object (to be JSON serialized to an input hash)
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      *
      * @return Response object
      *
@@ -17472,7 +17472,7 @@ public final class DXAPI {
      */
     public static <T> T globalWorkflowDelete(String objectId, Object inputObject, Class<T> outputClass) {
         JsonNode input = mapper.valueToTree(inputObject);
-        return DXJSON.safeTreeToValue(
+        return DXJSON.safeTreeToValueIgnoreUnknown(
                 new DXHTTPRequest().request("/" + objectId + "/" + "delete",
                         input, RetryStrategy.SAFE_TO_RETRY), outputClass);
     }
@@ -17482,7 +17482,7 @@ public final class DXAPI {
      * <p>For more information about this method, see the <a href="https://documentation.dnanexus.com/developer/api/running-analyses/global-workflows#api-method-globalworkflow-xxxx-yyyy-delete">API specification</a>.
      *
      * @param objectId ID of the object to operate on
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      * @param env environment object specifying the auth token and remote server and protocol
      *
      * @return Response object
@@ -17504,7 +17504,7 @@ public final class DXAPI {
      *
      * @param objectId ID of the object to operate on
      * @param inputObject input object (to be JSON serialized to an input hash)
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      * @param env environment object specifying the auth token and remote server and protocol
      *
      * @return Response object
@@ -17518,7 +17518,7 @@ public final class DXAPI {
      */
     public static <T> T globalWorkflowDelete(String objectId, Object inputObject, Class<T> outputClass, DXEnvironment env) {
         JsonNode input = mapper.valueToTree(inputObject);
-        return DXJSON.safeTreeToValue(
+        return DXJSON.safeTreeToValueIgnoreUnknown(
             new DXHTTPRequest(env).request("/" + objectId + "/" + "delete",
                     input, RetryStrategy.SAFE_TO_RETRY), outputClass);
     }
@@ -17624,7 +17624,7 @@ public final class DXAPI {
      * <p>For more information about this method, see the <a href="https://documentation.dnanexus.com/developer/api/running-analyses/global-workflows#api-method-globalworkflow-xxxx-yyyy-describe">API specification</a>.
      *
      * @param objectId ID of the object to operate on
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      *
      * @return Response object
      *
@@ -17645,7 +17645,7 @@ public final class DXAPI {
      *
      * @param objectId ID of the object to operate on
      * @param inputObject input object (to be JSON serialized to an input hash)
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      *
      * @return Response object
      *
@@ -17658,7 +17658,7 @@ public final class DXAPI {
      */
     public static <T> T globalWorkflowDescribe(String objectId, Object inputObject, Class<T> outputClass) {
         JsonNode input = mapper.valueToTree(inputObject);
-        return DXJSON.safeTreeToValue(
+        return DXJSON.safeTreeToValueIgnoreUnknown(
                 new DXHTTPRequest().request("/" + objectId + "/" + "describe",
                         input, RetryStrategy.SAFE_TO_RETRY), outputClass);
     }
@@ -17668,7 +17668,7 @@ public final class DXAPI {
      * <p>For more information about this method, see the <a href="https://documentation.dnanexus.com/developer/api/running-analyses/global-workflows#api-method-globalworkflow-xxxx-yyyy-describe">API specification</a>.
      *
      * @param objectId ID of the object to operate on
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      * @param env environment object specifying the auth token and remote server and protocol
      *
      * @return Response object
@@ -17690,7 +17690,7 @@ public final class DXAPI {
      *
      * @param objectId ID of the object to operate on
      * @param inputObject input object (to be JSON serialized to an input hash)
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      * @param env environment object specifying the auth token and remote server and protocol
      *
      * @return Response object
@@ -17704,7 +17704,7 @@ public final class DXAPI {
      */
     public static <T> T globalWorkflowDescribe(String objectId, Object inputObject, Class<T> outputClass, DXEnvironment env) {
         JsonNode input = mapper.valueToTree(inputObject);
-        return DXJSON.safeTreeToValue(
+        return DXJSON.safeTreeToValueIgnoreUnknown(
             new DXHTTPRequest(env).request("/" + objectId + "/" + "describe",
                     input, RetryStrategy.SAFE_TO_RETRY), outputClass);
     }
@@ -17810,7 +17810,7 @@ public final class DXAPI {
      * <p>For more information about this method, see the <a href="https://documentation.dnanexus.com/developer/api/running-analyses/global-workflows#api-method-globalworkflow-xxxx-yyyy-listauthorizedusers">API specification</a>.
      *
      * @param objectId ID of the object to operate on
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      *
      * @return Response object
      *
@@ -17831,7 +17831,7 @@ public final class DXAPI {
      *
      * @param objectId ID of the object to operate on
      * @param inputObject input object (to be JSON serialized to an input hash)
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      *
      * @return Response object
      *
@@ -17844,7 +17844,7 @@ public final class DXAPI {
      */
     public static <T> T globalWorkflowListAuthorizedUsers(String objectId, Object inputObject, Class<T> outputClass) {
         JsonNode input = mapper.valueToTree(inputObject);
-        return DXJSON.safeTreeToValue(
+        return DXJSON.safeTreeToValueIgnoreUnknown(
                 new DXHTTPRequest().request("/" + objectId + "/" + "listAuthorizedUsers",
                         input, RetryStrategy.SAFE_TO_RETRY), outputClass);
     }
@@ -17854,7 +17854,7 @@ public final class DXAPI {
      * <p>For more information about this method, see the <a href="https://documentation.dnanexus.com/developer/api/running-analyses/global-workflows#api-method-globalworkflow-xxxx-yyyy-listauthorizedusers">API specification</a>.
      *
      * @param objectId ID of the object to operate on
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      * @param env environment object specifying the auth token and remote server and protocol
      *
      * @return Response object
@@ -17876,7 +17876,7 @@ public final class DXAPI {
      *
      * @param objectId ID of the object to operate on
      * @param inputObject input object (to be JSON serialized to an input hash)
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      * @param env environment object specifying the auth token and remote server and protocol
      *
      * @return Response object
@@ -17890,7 +17890,7 @@ public final class DXAPI {
      */
     public static <T> T globalWorkflowListAuthorizedUsers(String objectId, Object inputObject, Class<T> outputClass, DXEnvironment env) {
         JsonNode input = mapper.valueToTree(inputObject);
-        return DXJSON.safeTreeToValue(
+        return DXJSON.safeTreeToValueIgnoreUnknown(
             new DXHTTPRequest(env).request("/" + objectId + "/" + "listAuthorizedUsers",
                     input, RetryStrategy.SAFE_TO_RETRY), outputClass);
     }
@@ -17996,7 +17996,7 @@ public final class DXAPI {
      * <p>For more information about this method, see the <a href="https://documentation.dnanexus.com/developer/api/running-analyses/global-workflows#api-method-globalworkflow-xxxx-yyyy-listcategories">API specification</a>.
      *
      * @param objectId ID of the object to operate on
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      *
      * @return Response object
      *
@@ -18017,7 +18017,7 @@ public final class DXAPI {
      *
      * @param objectId ID of the object to operate on
      * @param inputObject input object (to be JSON serialized to an input hash)
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      *
      * @return Response object
      *
@@ -18030,7 +18030,7 @@ public final class DXAPI {
      */
     public static <T> T globalWorkflowListCategories(String objectId, Object inputObject, Class<T> outputClass) {
         JsonNode input = mapper.valueToTree(inputObject);
-        return DXJSON.safeTreeToValue(
+        return DXJSON.safeTreeToValueIgnoreUnknown(
                 new DXHTTPRequest().request("/" + objectId + "/" + "listCategories",
                         input, RetryStrategy.SAFE_TO_RETRY), outputClass);
     }
@@ -18040,7 +18040,7 @@ public final class DXAPI {
      * <p>For more information about this method, see the <a href="https://documentation.dnanexus.com/developer/api/running-analyses/global-workflows#api-method-globalworkflow-xxxx-yyyy-listcategories">API specification</a>.
      *
      * @param objectId ID of the object to operate on
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      * @param env environment object specifying the auth token and remote server and protocol
      *
      * @return Response object
@@ -18062,7 +18062,7 @@ public final class DXAPI {
      *
      * @param objectId ID of the object to operate on
      * @param inputObject input object (to be JSON serialized to an input hash)
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      * @param env environment object specifying the auth token and remote server and protocol
      *
      * @return Response object
@@ -18076,7 +18076,7 @@ public final class DXAPI {
      */
     public static <T> T globalWorkflowListCategories(String objectId, Object inputObject, Class<T> outputClass, DXEnvironment env) {
         JsonNode input = mapper.valueToTree(inputObject);
-        return DXJSON.safeTreeToValue(
+        return DXJSON.safeTreeToValueIgnoreUnknown(
             new DXHTTPRequest(env).request("/" + objectId + "/" + "listCategories",
                     input, RetryStrategy.SAFE_TO_RETRY), outputClass);
     }
@@ -18182,7 +18182,7 @@ public final class DXAPI {
      * <p>For more information about this method, see the <a href="https://documentation.dnanexus.com/developer/api/running-analyses/global-workflows#api-method-globalworkflow-xxxx-yyyy-listdevelopers">API specification</a>.
      *
      * @param objectId ID of the object to operate on
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      *
      * @return Response object
      *
@@ -18203,7 +18203,7 @@ public final class DXAPI {
      *
      * @param objectId ID of the object to operate on
      * @param inputObject input object (to be JSON serialized to an input hash)
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      *
      * @return Response object
      *
@@ -18216,7 +18216,7 @@ public final class DXAPI {
      */
     public static <T> T globalWorkflowListDevelopers(String objectId, Object inputObject, Class<T> outputClass) {
         JsonNode input = mapper.valueToTree(inputObject);
-        return DXJSON.safeTreeToValue(
+        return DXJSON.safeTreeToValueIgnoreUnknown(
                 new DXHTTPRequest().request("/" + objectId + "/" + "listDevelopers",
                         input, RetryStrategy.SAFE_TO_RETRY), outputClass);
     }
@@ -18226,7 +18226,7 @@ public final class DXAPI {
      * <p>For more information about this method, see the <a href="https://documentation.dnanexus.com/developer/api/running-analyses/global-workflows#api-method-globalworkflow-xxxx-yyyy-listdevelopers">API specification</a>.
      *
      * @param objectId ID of the object to operate on
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      * @param env environment object specifying the auth token and remote server and protocol
      *
      * @return Response object
@@ -18248,7 +18248,7 @@ public final class DXAPI {
      *
      * @param objectId ID of the object to operate on
      * @param inputObject input object (to be JSON serialized to an input hash)
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      * @param env environment object specifying the auth token and remote server and protocol
      *
      * @return Response object
@@ -18262,7 +18262,7 @@ public final class DXAPI {
      */
     public static <T> T globalWorkflowListDevelopers(String objectId, Object inputObject, Class<T> outputClass, DXEnvironment env) {
         JsonNode input = mapper.valueToTree(inputObject);
-        return DXJSON.safeTreeToValue(
+        return DXJSON.safeTreeToValueIgnoreUnknown(
             new DXHTTPRequest(env).request("/" + objectId + "/" + "listDevelopers",
                     input, RetryStrategy.SAFE_TO_RETRY), outputClass);
     }
@@ -18368,7 +18368,7 @@ public final class DXAPI {
      * <p>For more information about this method, see the <a href="https://documentation.dnanexus.com/developer/api/running-analyses/global-workflows#api-method-globalworkflow-xxxx-yyyy-publish">API specification</a>.
      *
      * @param objectId ID of the object to operate on
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      *
      * @return Response object
      *
@@ -18389,7 +18389,7 @@ public final class DXAPI {
      *
      * @param objectId ID of the object to operate on
      * @param inputObject input object (to be JSON serialized to an input hash)
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      *
      * @return Response object
      *
@@ -18402,7 +18402,7 @@ public final class DXAPI {
      */
     public static <T> T globalWorkflowPublish(String objectId, Object inputObject, Class<T> outputClass) {
         JsonNode input = mapper.valueToTree(inputObject);
-        return DXJSON.safeTreeToValue(
+        return DXJSON.safeTreeToValueIgnoreUnknown(
                 new DXHTTPRequest().request("/" + objectId + "/" + "publish",
                         input, RetryStrategy.SAFE_TO_RETRY), outputClass);
     }
@@ -18412,7 +18412,7 @@ public final class DXAPI {
      * <p>For more information about this method, see the <a href="https://documentation.dnanexus.com/developer/api/running-analyses/global-workflows#api-method-globalworkflow-xxxx-yyyy-publish">API specification</a>.
      *
      * @param objectId ID of the object to operate on
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      * @param env environment object specifying the auth token and remote server and protocol
      *
      * @return Response object
@@ -18434,7 +18434,7 @@ public final class DXAPI {
      *
      * @param objectId ID of the object to operate on
      * @param inputObject input object (to be JSON serialized to an input hash)
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      * @param env environment object specifying the auth token and remote server and protocol
      *
      * @return Response object
@@ -18448,7 +18448,7 @@ public final class DXAPI {
      */
     public static <T> T globalWorkflowPublish(String objectId, Object inputObject, Class<T> outputClass, DXEnvironment env) {
         JsonNode input = mapper.valueToTree(inputObject);
-        return DXJSON.safeTreeToValue(
+        return DXJSON.safeTreeToValueIgnoreUnknown(
             new DXHTTPRequest(env).request("/" + objectId + "/" + "publish",
                     input, RetryStrategy.SAFE_TO_RETRY), outputClass);
     }
@@ -18554,7 +18554,7 @@ public final class DXAPI {
      * <p>For more information about this method, see the <a href="https://documentation.dnanexus.com/developer/api/running-analyses/global-workflows#api-method-globalworkflow-xxxx-yyyy-removeauthorizedusers">API specification</a>.
      *
      * @param objectId ID of the object to operate on
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      *
      * @return Response object
      *
@@ -18575,7 +18575,7 @@ public final class DXAPI {
      *
      * @param objectId ID of the object to operate on
      * @param inputObject input object (to be JSON serialized to an input hash)
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      *
      * @return Response object
      *
@@ -18588,7 +18588,7 @@ public final class DXAPI {
      */
     public static <T> T globalWorkflowRemoveAuthorizedUsers(String objectId, Object inputObject, Class<T> outputClass) {
         JsonNode input = mapper.valueToTree(inputObject);
-        return DXJSON.safeTreeToValue(
+        return DXJSON.safeTreeToValueIgnoreUnknown(
                 new DXHTTPRequest().request("/" + objectId + "/" + "removeAuthorizedUsers",
                         input, RetryStrategy.SAFE_TO_RETRY), outputClass);
     }
@@ -18598,7 +18598,7 @@ public final class DXAPI {
      * <p>For more information about this method, see the <a href="https://documentation.dnanexus.com/developer/api/running-analyses/global-workflows#api-method-globalworkflow-xxxx-yyyy-removeauthorizedusers">API specification</a>.
      *
      * @param objectId ID of the object to operate on
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      * @param env environment object specifying the auth token and remote server and protocol
      *
      * @return Response object
@@ -18620,7 +18620,7 @@ public final class DXAPI {
      *
      * @param objectId ID of the object to operate on
      * @param inputObject input object (to be JSON serialized to an input hash)
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      * @param env environment object specifying the auth token and remote server and protocol
      *
      * @return Response object
@@ -18634,7 +18634,7 @@ public final class DXAPI {
      */
     public static <T> T globalWorkflowRemoveAuthorizedUsers(String objectId, Object inputObject, Class<T> outputClass, DXEnvironment env) {
         JsonNode input = mapper.valueToTree(inputObject);
-        return DXJSON.safeTreeToValue(
+        return DXJSON.safeTreeToValueIgnoreUnknown(
             new DXHTTPRequest(env).request("/" + objectId + "/" + "removeAuthorizedUsers",
                     input, RetryStrategy.SAFE_TO_RETRY), outputClass);
     }
@@ -18740,7 +18740,7 @@ public final class DXAPI {
      * <p>For more information about this method, see the <a href="https://documentation.dnanexus.com/developer/api/running-analyses/global-workflows#api-method-globalworkflow-xxxx-yyyy-removecategories">API specification</a>.
      *
      * @param objectId ID of the object to operate on
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      *
      * @return Response object
      *
@@ -18761,7 +18761,7 @@ public final class DXAPI {
      *
      * @param objectId ID of the object to operate on
      * @param inputObject input object (to be JSON serialized to an input hash)
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      *
      * @return Response object
      *
@@ -18774,7 +18774,7 @@ public final class DXAPI {
      */
     public static <T> T globalWorkflowRemoveCategories(String objectId, Object inputObject, Class<T> outputClass) {
         JsonNode input = mapper.valueToTree(inputObject);
-        return DXJSON.safeTreeToValue(
+        return DXJSON.safeTreeToValueIgnoreUnknown(
                 new DXHTTPRequest().request("/" + objectId + "/" + "removeCategories",
                         input, RetryStrategy.SAFE_TO_RETRY), outputClass);
     }
@@ -18784,7 +18784,7 @@ public final class DXAPI {
      * <p>For more information about this method, see the <a href="https://documentation.dnanexus.com/developer/api/running-analyses/global-workflows#api-method-globalworkflow-xxxx-yyyy-removecategories">API specification</a>.
      *
      * @param objectId ID of the object to operate on
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      * @param env environment object specifying the auth token and remote server and protocol
      *
      * @return Response object
@@ -18806,7 +18806,7 @@ public final class DXAPI {
      *
      * @param objectId ID of the object to operate on
      * @param inputObject input object (to be JSON serialized to an input hash)
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      * @param env environment object specifying the auth token and remote server and protocol
      *
      * @return Response object
@@ -18820,7 +18820,7 @@ public final class DXAPI {
      */
     public static <T> T globalWorkflowRemoveCategories(String objectId, Object inputObject, Class<T> outputClass, DXEnvironment env) {
         JsonNode input = mapper.valueToTree(inputObject);
-        return DXJSON.safeTreeToValue(
+        return DXJSON.safeTreeToValueIgnoreUnknown(
             new DXHTTPRequest(env).request("/" + objectId + "/" + "removeCategories",
                     input, RetryStrategy.SAFE_TO_RETRY), outputClass);
     }
@@ -18926,7 +18926,7 @@ public final class DXAPI {
      * <p>For more information about this method, see the <a href="https://documentation.dnanexus.com/developer/api/running-analyses/global-workflows#api-method-globalworkflow-xxxx-yyyy-removedevelopers">API specification</a>.
      *
      * @param objectId ID of the object to operate on
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      *
      * @return Response object
      *
@@ -18947,7 +18947,7 @@ public final class DXAPI {
      *
      * @param objectId ID of the object to operate on
      * @param inputObject input object (to be JSON serialized to an input hash)
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      *
      * @return Response object
      *
@@ -18960,7 +18960,7 @@ public final class DXAPI {
      */
     public static <T> T globalWorkflowRemoveDevelopers(String objectId, Object inputObject, Class<T> outputClass) {
         JsonNode input = mapper.valueToTree(inputObject);
-        return DXJSON.safeTreeToValue(
+        return DXJSON.safeTreeToValueIgnoreUnknown(
                 new DXHTTPRequest().request("/" + objectId + "/" + "removeDevelopers",
                         input, RetryStrategy.SAFE_TO_RETRY), outputClass);
     }
@@ -18970,7 +18970,7 @@ public final class DXAPI {
      * <p>For more information about this method, see the <a href="https://documentation.dnanexus.com/developer/api/running-analyses/global-workflows#api-method-globalworkflow-xxxx-yyyy-removedevelopers">API specification</a>.
      *
      * @param objectId ID of the object to operate on
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      * @param env environment object specifying the auth token and remote server and protocol
      *
      * @return Response object
@@ -18992,7 +18992,7 @@ public final class DXAPI {
      *
      * @param objectId ID of the object to operate on
      * @param inputObject input object (to be JSON serialized to an input hash)
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      * @param env environment object specifying the auth token and remote server and protocol
      *
      * @return Response object
@@ -19006,7 +19006,7 @@ public final class DXAPI {
      */
     public static <T> T globalWorkflowRemoveDevelopers(String objectId, Object inputObject, Class<T> outputClass, DXEnvironment env) {
         JsonNode input = mapper.valueToTree(inputObject);
-        return DXJSON.safeTreeToValue(
+        return DXJSON.safeTreeToValueIgnoreUnknown(
             new DXHTTPRequest(env).request("/" + objectId + "/" + "removeDevelopers",
                     input, RetryStrategy.SAFE_TO_RETRY), outputClass);
     }
@@ -19112,7 +19112,7 @@ public final class DXAPI {
      * <p>For more information about this method, see the <a href="https://documentation.dnanexus.com/developer/api/running-analyses/global-workflows#api-method-globalworkflow-xxxx-yyyy-removetags">API specification</a>.
      *
      * @param objectId ID of the object to operate on
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      *
      * @return Response object
      *
@@ -19133,7 +19133,7 @@ public final class DXAPI {
      *
      * @param objectId ID of the object to operate on
      * @param inputObject input object (to be JSON serialized to an input hash)
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      *
      * @return Response object
      *
@@ -19146,7 +19146,7 @@ public final class DXAPI {
      */
     public static <T> T globalWorkflowRemoveTags(String objectId, Object inputObject, Class<T> outputClass) {
         JsonNode input = mapper.valueToTree(inputObject);
-        return DXJSON.safeTreeToValue(
+        return DXJSON.safeTreeToValueIgnoreUnknown(
                 new DXHTTPRequest().request("/" + objectId + "/" + "removeTags",
                         input, RetryStrategy.SAFE_TO_RETRY), outputClass);
     }
@@ -19156,7 +19156,7 @@ public final class DXAPI {
      * <p>For more information about this method, see the <a href="https://documentation.dnanexus.com/developer/api/running-analyses/global-workflows#api-method-globalworkflow-xxxx-yyyy-removetags">API specification</a>.
      *
      * @param objectId ID of the object to operate on
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      * @param env environment object specifying the auth token and remote server and protocol
      *
      * @return Response object
@@ -19178,7 +19178,7 @@ public final class DXAPI {
      *
      * @param objectId ID of the object to operate on
      * @param inputObject input object (to be JSON serialized to an input hash)
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      * @param env environment object specifying the auth token and remote server and protocol
      *
      * @return Response object
@@ -19192,7 +19192,7 @@ public final class DXAPI {
      */
     public static <T> T globalWorkflowRemoveTags(String objectId, Object inputObject, Class<T> outputClass, DXEnvironment env) {
         JsonNode input = mapper.valueToTree(inputObject);
-        return DXJSON.safeTreeToValue(
+        return DXJSON.safeTreeToValueIgnoreUnknown(
             new DXHTTPRequest(env).request("/" + objectId + "/" + "removeTags",
                     input, RetryStrategy.SAFE_TO_RETRY), outputClass);
     }
@@ -19298,7 +19298,7 @@ public final class DXAPI {
      * <p>For more information about this method, see the <a href="https://documentation.dnanexus.com/developer/api/running-analyses/global-workflows#api-method-globalworkflow-xxxx-yyyy-run">API specification</a>.
      *
      * @param objectId ID of the object to operate on
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      *
      * @return Response object
      *
@@ -19319,7 +19319,7 @@ public final class DXAPI {
      *
      * @param objectId ID of the object to operate on
      * @param inputObject input object (to be JSON serialized to an input hash)
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      *
      * @return Response object
      *
@@ -19332,7 +19332,7 @@ public final class DXAPI {
      */
     public static <T> T globalWorkflowRun(String objectId, Object inputObject, Class<T> outputClass) {
         JsonNode input = Nonce.updateNonce(mapper.valueToTree(inputObject));
-        return DXJSON.safeTreeToValue(
+        return DXJSON.safeTreeToValueIgnoreUnknown(
                 new DXHTTPRequest().request("/" + objectId + "/" + "run",
                         input, RetryStrategy.SAFE_TO_RETRY), outputClass);
     }
@@ -19342,7 +19342,7 @@ public final class DXAPI {
      * <p>For more information about this method, see the <a href="https://documentation.dnanexus.com/developer/api/running-analyses/global-workflows#api-method-globalworkflow-xxxx-yyyy-run">API specification</a>.
      *
      * @param objectId ID of the object to operate on
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      * @param env environment object specifying the auth token and remote server and protocol
      *
      * @return Response object
@@ -19364,7 +19364,7 @@ public final class DXAPI {
      *
      * @param objectId ID of the object to operate on
      * @param inputObject input object (to be JSON serialized to an input hash)
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      * @param env environment object specifying the auth token and remote server and protocol
      *
      * @return Response object
@@ -19378,7 +19378,7 @@ public final class DXAPI {
      */
     public static <T> T globalWorkflowRun(String objectId, Object inputObject, Class<T> outputClass, DXEnvironment env) {
         JsonNode input = Nonce.updateNonce(mapper.valueToTree(inputObject));
-        return DXJSON.safeTreeToValue(
+        return DXJSON.safeTreeToValueIgnoreUnknown(
             new DXHTTPRequest(env).request("/" + objectId + "/" + "run",
                     input, RetryStrategy.SAFE_TO_RETRY), outputClass);
     }
@@ -19484,7 +19484,7 @@ public final class DXAPI {
      * <p>For more information about this method, see the <a href="https://documentation.dnanexus.com/developer/api/running-analyses/global-workflows#api-method-globalworkflow-xxxx-yyyy-update">API specification</a>.
      *
      * @param objectId ID of the object to operate on
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      *
      * @return Response object
      *
@@ -19505,7 +19505,7 @@ public final class DXAPI {
      *
      * @param objectId ID of the object to operate on
      * @param inputObject input object (to be JSON serialized to an input hash)
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      *
      * @return Response object
      *
@@ -19518,7 +19518,7 @@ public final class DXAPI {
      */
     public static <T> T globalWorkflowUpdate(String objectId, Object inputObject, Class<T> outputClass) {
         JsonNode input = mapper.valueToTree(inputObject);
-        return DXJSON.safeTreeToValue(
+        return DXJSON.safeTreeToValueIgnoreUnknown(
                 new DXHTTPRequest().request("/" + objectId + "/" + "update",
                         input, RetryStrategy.SAFE_TO_RETRY), outputClass);
     }
@@ -19528,7 +19528,7 @@ public final class DXAPI {
      * <p>For more information about this method, see the <a href="https://documentation.dnanexus.com/developer/api/running-analyses/global-workflows#api-method-globalworkflow-xxxx-yyyy-update">API specification</a>.
      *
      * @param objectId ID of the object to operate on
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      * @param env environment object specifying the auth token and remote server and protocol
      *
      * @return Response object
@@ -19550,7 +19550,7 @@ public final class DXAPI {
      *
      * @param objectId ID of the object to operate on
      * @param inputObject input object (to be JSON serialized to an input hash)
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      * @param env environment object specifying the auth token and remote server and protocol
      *
      * @return Response object
@@ -19564,7 +19564,7 @@ public final class DXAPI {
      */
     public static <T> T globalWorkflowUpdate(String objectId, Object inputObject, Class<T> outputClass, DXEnvironment env) {
         JsonNode input = mapper.valueToTree(inputObject);
-        return DXJSON.safeTreeToValue(
+        return DXJSON.safeTreeToValueIgnoreUnknown(
             new DXHTTPRequest(env).request("/" + objectId + "/" + "update",
                     input, RetryStrategy.SAFE_TO_RETRY), outputClass);
     }
@@ -19669,7 +19669,7 @@ public final class DXAPI {
      *
      * <p>For more information about this method, see the <a href="https://documentation.dnanexus.com/developer/api/running-analyses/global-workflows#api-method-globalworkflow-new">API specification</a>.
      *
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      *
      * @return Server response parsed from JSON
      *
@@ -19688,7 +19688,7 @@ public final class DXAPI {
      *
      * <p>For more information about this method, see the <a href="https://documentation.dnanexus.com/developer/api/running-analyses/global-workflows#api-method-globalworkflow-new">API specification</a>.
      *
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      * @param env environment object specifying the auth token and remote server and protocol
      *
      * @return Server response parsed from JSON
@@ -19709,7 +19709,7 @@ public final class DXAPI {
      * <p>For more information about this method, see the <a href="https://documentation.dnanexus.com/developer/api/running-analyses/global-workflows#api-method-globalworkflow-new">API specification</a>.
      *
      * @param inputObject input object (to be JSON serialized to an input hash)
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      *
      * @return Server response parsed from JSON
      *
@@ -19722,7 +19722,7 @@ public final class DXAPI {
      */
     public static <T> T globalWorkflowNew(Object inputObject, Class<T> outputClass) {
         JsonNode input = Nonce.updateNonce(mapper.valueToTree(inputObject));
-        return DXJSON.safeTreeToValue(
+        return DXJSON.safeTreeToValueIgnoreUnknown(
                 new DXHTTPRequest().request("/globalworkflow/new", input, RetryStrategy.SAFE_TO_RETRY),
                 outputClass);
     }
@@ -19732,7 +19732,7 @@ public final class DXAPI {
      * <p>For more information about this method, see the <a href="https://documentation.dnanexus.com/developer/api/running-analyses/global-workflows#api-method-globalworkflow-new">API specification</a>.
      *
      * @param inputObject input object (to be JSON serialized to an input hash)
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      * @param env environment object specifying the auth token and remote server and protocol
      *
      * @return Server response parsed from JSON
@@ -19746,7 +19746,7 @@ public final class DXAPI {
      */
     public static <T> T globalWorkflowNew(Object inputObject, Class<T> outputClass, DXEnvironment env) {
         JsonNode input = Nonce.updateNonce(mapper.valueToTree(inputObject));
-        return DXJSON.safeTreeToValue(
+        return DXJSON.safeTreeToValueIgnoreUnknown(
                 new DXHTTPRequest(env).request("/globalworkflow/new", input, RetryStrategy.SAFE_TO_RETRY),
                 outputClass);
     }
@@ -19845,7 +19845,7 @@ public final class DXAPI {
      * <p>For more information about this method, see the <a href="https://documentation.dnanexus.com/developer/api/running-analyses/applets-and-entry-points#api-method-job-xxxx-addtags">API specification</a>.
      *
      * @param objectId ID of the object to operate on
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      *
      * @return Response object
      *
@@ -19866,7 +19866,7 @@ public final class DXAPI {
      *
      * @param objectId ID of the object to operate on
      * @param inputObject input object (to be JSON serialized to an input hash)
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      *
      * @return Response object
      *
@@ -19879,7 +19879,7 @@ public final class DXAPI {
      */
     public static <T> T jobAddTags(String objectId, Object inputObject, Class<T> outputClass) {
         JsonNode input = mapper.valueToTree(inputObject);
-        return DXJSON.safeTreeToValue(
+        return DXJSON.safeTreeToValueIgnoreUnknown(
                 new DXHTTPRequest().request("/" + objectId + "/" + "addTags",
                         input, RetryStrategy.SAFE_TO_RETRY), outputClass);
     }
@@ -19889,7 +19889,7 @@ public final class DXAPI {
      * <p>For more information about this method, see the <a href="https://documentation.dnanexus.com/developer/api/running-analyses/applets-and-entry-points#api-method-job-xxxx-addtags">API specification</a>.
      *
      * @param objectId ID of the object to operate on
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      * @param env environment object specifying the auth token and remote server and protocol
      *
      * @return Response object
@@ -19911,7 +19911,7 @@ public final class DXAPI {
      *
      * @param objectId ID of the object to operate on
      * @param inputObject input object (to be JSON serialized to an input hash)
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      * @param env environment object specifying the auth token and remote server and protocol
      *
      * @return Response object
@@ -19925,7 +19925,7 @@ public final class DXAPI {
      */
     public static <T> T jobAddTags(String objectId, Object inputObject, Class<T> outputClass, DXEnvironment env) {
         JsonNode input = mapper.valueToTree(inputObject);
-        return DXJSON.safeTreeToValue(
+        return DXJSON.safeTreeToValueIgnoreUnknown(
             new DXHTTPRequest(env).request("/" + objectId + "/" + "addTags",
                     input, RetryStrategy.SAFE_TO_RETRY), outputClass);
     }
@@ -20031,7 +20031,7 @@ public final class DXAPI {
      * <p>For more information about this method, see the <a href="https://documentation.dnanexus.com/developer/api/running-analyses/applets-and-entry-points#api-method-job-xxxx-describe">API specification</a>.
      *
      * @param objectId ID of the object to operate on
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      *
      * @return Response object
      *
@@ -20052,7 +20052,7 @@ public final class DXAPI {
      *
      * @param objectId ID of the object to operate on
      * @param inputObject input object (to be JSON serialized to an input hash)
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      *
      * @return Response object
      *
@@ -20065,7 +20065,7 @@ public final class DXAPI {
      */
     public static <T> T jobDescribe(String objectId, Object inputObject, Class<T> outputClass) {
         JsonNode input = mapper.valueToTree(inputObject);
-        return DXJSON.safeTreeToValue(
+        return DXJSON.safeTreeToValueIgnoreUnknown(
                 new DXHTTPRequest().request("/" + objectId + "/" + "describe",
                         input, RetryStrategy.SAFE_TO_RETRY), outputClass);
     }
@@ -20075,7 +20075,7 @@ public final class DXAPI {
      * <p>For more information about this method, see the <a href="https://documentation.dnanexus.com/developer/api/running-analyses/applets-and-entry-points#api-method-job-xxxx-describe">API specification</a>.
      *
      * @param objectId ID of the object to operate on
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      * @param env environment object specifying the auth token and remote server and protocol
      *
      * @return Response object
@@ -20097,7 +20097,7 @@ public final class DXAPI {
      *
      * @param objectId ID of the object to operate on
      * @param inputObject input object (to be JSON serialized to an input hash)
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      * @param env environment object specifying the auth token and remote server and protocol
      *
      * @return Response object
@@ -20111,7 +20111,7 @@ public final class DXAPI {
      */
     public static <T> T jobDescribe(String objectId, Object inputObject, Class<T> outputClass, DXEnvironment env) {
         JsonNode input = mapper.valueToTree(inputObject);
-        return DXJSON.safeTreeToValue(
+        return DXJSON.safeTreeToValueIgnoreUnknown(
             new DXHTTPRequest(env).request("/" + objectId + "/" + "describe",
                     input, RetryStrategy.SAFE_TO_RETRY), outputClass);
     }
@@ -20217,7 +20217,7 @@ public final class DXAPI {
      * <p>For more information about this method, see the <a href="https://documentation.dnanexus.com/developer/api/running-analyses/applets-and-entry-points#api-method-job-xxxx-getlog">API specification</a>.
      *
      * @param objectId ID of the object to operate on
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      *
      * @return Response object
      *
@@ -20238,7 +20238,7 @@ public final class DXAPI {
      *
      * @param objectId ID of the object to operate on
      * @param inputObject input object (to be JSON serialized to an input hash)
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      *
      * @return Response object
      *
@@ -20251,7 +20251,7 @@ public final class DXAPI {
      */
     public static <T> T jobGetLog(String objectId, Object inputObject, Class<T> outputClass) {
         JsonNode input = mapper.valueToTree(inputObject);
-        return DXJSON.safeTreeToValue(
+        return DXJSON.safeTreeToValueIgnoreUnknown(
                 new DXHTTPRequest().request("/" + objectId + "/" + "getLog",
                         input, RetryStrategy.UNSAFE_TO_RETRY), outputClass);
     }
@@ -20261,7 +20261,7 @@ public final class DXAPI {
      * <p>For more information about this method, see the <a href="https://documentation.dnanexus.com/developer/api/running-analyses/applets-and-entry-points#api-method-job-xxxx-getlog">API specification</a>.
      *
      * @param objectId ID of the object to operate on
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      * @param env environment object specifying the auth token and remote server and protocol
      *
      * @return Response object
@@ -20283,7 +20283,7 @@ public final class DXAPI {
      *
      * @param objectId ID of the object to operate on
      * @param inputObject input object (to be JSON serialized to an input hash)
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      * @param env environment object specifying the auth token and remote server and protocol
      *
      * @return Response object
@@ -20297,7 +20297,7 @@ public final class DXAPI {
      */
     public static <T> T jobGetLog(String objectId, Object inputObject, Class<T> outputClass, DXEnvironment env) {
         JsonNode input = mapper.valueToTree(inputObject);
-        return DXJSON.safeTreeToValue(
+        return DXJSON.safeTreeToValueIgnoreUnknown(
             new DXHTTPRequest(env).request("/" + objectId + "/" + "getLog",
                     input, RetryStrategy.UNSAFE_TO_RETRY), outputClass);
     }
@@ -20403,7 +20403,7 @@ public final class DXAPI {
      * <p>For more information about this method, see the <a href="https://documentation.dnanexus.com/developer/api/running-analyses/applets-and-entry-points#api-method-job-xxxx-removetags">API specification</a>.
      *
      * @param objectId ID of the object to operate on
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      *
      * @return Response object
      *
@@ -20424,7 +20424,7 @@ public final class DXAPI {
      *
      * @param objectId ID of the object to operate on
      * @param inputObject input object (to be JSON serialized to an input hash)
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      *
      * @return Response object
      *
@@ -20437,7 +20437,7 @@ public final class DXAPI {
      */
     public static <T> T jobRemoveTags(String objectId, Object inputObject, Class<T> outputClass) {
         JsonNode input = mapper.valueToTree(inputObject);
-        return DXJSON.safeTreeToValue(
+        return DXJSON.safeTreeToValueIgnoreUnknown(
                 new DXHTTPRequest().request("/" + objectId + "/" + "removeTags",
                         input, RetryStrategy.SAFE_TO_RETRY), outputClass);
     }
@@ -20447,7 +20447,7 @@ public final class DXAPI {
      * <p>For more information about this method, see the <a href="https://documentation.dnanexus.com/developer/api/running-analyses/applets-and-entry-points#api-method-job-xxxx-removetags">API specification</a>.
      *
      * @param objectId ID of the object to operate on
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      * @param env environment object specifying the auth token and remote server and protocol
      *
      * @return Response object
@@ -20469,7 +20469,7 @@ public final class DXAPI {
      *
      * @param objectId ID of the object to operate on
      * @param inputObject input object (to be JSON serialized to an input hash)
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      * @param env environment object specifying the auth token and remote server and protocol
      *
      * @return Response object
@@ -20483,7 +20483,7 @@ public final class DXAPI {
      */
     public static <T> T jobRemoveTags(String objectId, Object inputObject, Class<T> outputClass, DXEnvironment env) {
         JsonNode input = mapper.valueToTree(inputObject);
-        return DXJSON.safeTreeToValue(
+        return DXJSON.safeTreeToValueIgnoreUnknown(
             new DXHTTPRequest(env).request("/" + objectId + "/" + "removeTags",
                     input, RetryStrategy.SAFE_TO_RETRY), outputClass);
     }
@@ -20589,7 +20589,7 @@ public final class DXAPI {
      * <p>For more information about this method, see the <a href="https://documentation.dnanexus.com/developer/api/running-analyses/applets-and-entry-points#api-method-job-xxxx-setproperties">API specification</a>.
      *
      * @param objectId ID of the object to operate on
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      *
      * @return Response object
      *
@@ -20610,7 +20610,7 @@ public final class DXAPI {
      *
      * @param objectId ID of the object to operate on
      * @param inputObject input object (to be JSON serialized to an input hash)
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      *
      * @return Response object
      *
@@ -20623,7 +20623,7 @@ public final class DXAPI {
      */
     public static <T> T jobSetProperties(String objectId, Object inputObject, Class<T> outputClass) {
         JsonNode input = mapper.valueToTree(inputObject);
-        return DXJSON.safeTreeToValue(
+        return DXJSON.safeTreeToValueIgnoreUnknown(
                 new DXHTTPRequest().request("/" + objectId + "/" + "setProperties",
                         input, RetryStrategy.SAFE_TO_RETRY), outputClass);
     }
@@ -20633,7 +20633,7 @@ public final class DXAPI {
      * <p>For more information about this method, see the <a href="https://documentation.dnanexus.com/developer/api/running-analyses/applets-and-entry-points#api-method-job-xxxx-setproperties">API specification</a>.
      *
      * @param objectId ID of the object to operate on
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      * @param env environment object specifying the auth token and remote server and protocol
      *
      * @return Response object
@@ -20655,7 +20655,7 @@ public final class DXAPI {
      *
      * @param objectId ID of the object to operate on
      * @param inputObject input object (to be JSON serialized to an input hash)
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      * @param env environment object specifying the auth token and remote server and protocol
      *
      * @return Response object
@@ -20669,7 +20669,7 @@ public final class DXAPI {
      */
     public static <T> T jobSetProperties(String objectId, Object inputObject, Class<T> outputClass, DXEnvironment env) {
         JsonNode input = mapper.valueToTree(inputObject);
-        return DXJSON.safeTreeToValue(
+        return DXJSON.safeTreeToValueIgnoreUnknown(
             new DXHTTPRequest(env).request("/" + objectId + "/" + "setProperties",
                     input, RetryStrategy.SAFE_TO_RETRY), outputClass);
     }
@@ -20775,7 +20775,7 @@ public final class DXAPI {
      * <p>For more information about this method, see the <a href="https://documentation.dnanexus.com/developer/api/running-analyses/applets-and-entry-points#api-method-job-xxxx-terminate">API specification</a>.
      *
      * @param objectId ID of the object to operate on
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      *
      * @return Response object
      *
@@ -20796,7 +20796,7 @@ public final class DXAPI {
      *
      * @param objectId ID of the object to operate on
      * @param inputObject input object (to be JSON serialized to an input hash)
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      *
      * @return Response object
      *
@@ -20809,7 +20809,7 @@ public final class DXAPI {
      */
     public static <T> T jobTerminate(String objectId, Object inputObject, Class<T> outputClass) {
         JsonNode input = mapper.valueToTree(inputObject);
-        return DXJSON.safeTreeToValue(
+        return DXJSON.safeTreeToValueIgnoreUnknown(
                 new DXHTTPRequest().request("/" + objectId + "/" + "terminate",
                         input, RetryStrategy.SAFE_TO_RETRY), outputClass);
     }
@@ -20819,7 +20819,7 @@ public final class DXAPI {
      * <p>For more information about this method, see the <a href="https://documentation.dnanexus.com/developer/api/running-analyses/applets-and-entry-points#api-method-job-xxxx-terminate">API specification</a>.
      *
      * @param objectId ID of the object to operate on
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      * @param env environment object specifying the auth token and remote server and protocol
      *
      * @return Response object
@@ -20841,7 +20841,7 @@ public final class DXAPI {
      *
      * @param objectId ID of the object to operate on
      * @param inputObject input object (to be JSON serialized to an input hash)
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      * @param env environment object specifying the auth token and remote server and protocol
      *
      * @return Response object
@@ -20855,7 +20855,7 @@ public final class DXAPI {
      */
     public static <T> T jobTerminate(String objectId, Object inputObject, Class<T> outputClass, DXEnvironment env) {
         JsonNode input = mapper.valueToTree(inputObject);
-        return DXJSON.safeTreeToValue(
+        return DXJSON.safeTreeToValueIgnoreUnknown(
             new DXHTTPRequest(env).request("/" + objectId + "/" + "terminate",
                     input, RetryStrategy.SAFE_TO_RETRY), outputClass);
     }
@@ -20961,7 +20961,7 @@ public final class DXAPI {
      * <p>For more information about this method, see the <a href="https://documentation.dnanexus.com/developer/api/running-analyses/applets-and-entry-points#api-method-job-xxxx-update">API specification</a>.
      *
      * @param objectId ID of the object to operate on
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      *
      * @return Response object
      *
@@ -20982,7 +20982,7 @@ public final class DXAPI {
      *
      * @param objectId ID of the object to operate on
      * @param inputObject input object (to be JSON serialized to an input hash)
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      *
      * @return Response object
      *
@@ -20995,7 +20995,7 @@ public final class DXAPI {
      */
     public static <T> T jobUpdate(String objectId, Object inputObject, Class<T> outputClass) {
         JsonNode input = mapper.valueToTree(inputObject);
-        return DXJSON.safeTreeToValue(
+        return DXJSON.safeTreeToValueIgnoreUnknown(
                 new DXHTTPRequest().request("/" + objectId + "/" + "update",
                         input, RetryStrategy.SAFE_TO_RETRY), outputClass);
     }
@@ -21005,7 +21005,7 @@ public final class DXAPI {
      * <p>For more information about this method, see the <a href="https://documentation.dnanexus.com/developer/api/running-analyses/applets-and-entry-points#api-method-job-xxxx-update">API specification</a>.
      *
      * @param objectId ID of the object to operate on
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      * @param env environment object specifying the auth token and remote server and protocol
      *
      * @return Response object
@@ -21027,7 +21027,7 @@ public final class DXAPI {
      *
      * @param objectId ID of the object to operate on
      * @param inputObject input object (to be JSON serialized to an input hash)
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      * @param env environment object specifying the auth token and remote server and protocol
      *
      * @return Response object
@@ -21041,7 +21041,7 @@ public final class DXAPI {
      */
     public static <T> T jobUpdate(String objectId, Object inputObject, Class<T> outputClass, DXEnvironment env) {
         JsonNode input = mapper.valueToTree(inputObject);
-        return DXJSON.safeTreeToValue(
+        return DXJSON.safeTreeToValueIgnoreUnknown(
             new DXHTTPRequest(env).request("/" + objectId + "/" + "update",
                     input, RetryStrategy.SAFE_TO_RETRY), outputClass);
     }
@@ -21147,7 +21147,7 @@ public final class DXAPI {
      * <p>For more information about this method, see the <a href="https://documentation.dnanexus.com/developer/api/running-analyses/applets-and-entry-points#api-method-job-xxxx-getIdentityToken">API specification</a>.
      *
      * @param objectId ID of the object to operate on
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      *
      * @return Response object
      *
@@ -21168,7 +21168,7 @@ public final class DXAPI {
      *
      * @param objectId ID of the object to operate on
      * @param inputObject input object (to be JSON serialized to an input hash)
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      *
      * @return Response object
      *
@@ -21181,7 +21181,7 @@ public final class DXAPI {
      */
     public static <T> T jobGetIdentityToken(String objectId, Object inputObject, Class<T> outputClass) {
         JsonNode input = mapper.valueToTree(inputObject);
-        return DXJSON.safeTreeToValue(
+        return DXJSON.safeTreeToValueIgnoreUnknown(
                 new DXHTTPRequest().request("/" + objectId + "/" + "getIdentityToken",
                         input, RetryStrategy.SAFE_TO_RETRY), outputClass);
     }
@@ -21191,7 +21191,7 @@ public final class DXAPI {
      * <p>For more information about this method, see the <a href="https://documentation.dnanexus.com/developer/api/running-analyses/applets-and-entry-points#api-method-job-xxxx-getIdentityToken">API specification</a>.
      *
      * @param objectId ID of the object to operate on
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      * @param env environment object specifying the auth token and remote server and protocol
      *
      * @return Response object
@@ -21213,7 +21213,7 @@ public final class DXAPI {
      *
      * @param objectId ID of the object to operate on
      * @param inputObject input object (to be JSON serialized to an input hash)
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      * @param env environment object specifying the auth token and remote server and protocol
      *
      * @return Response object
@@ -21227,7 +21227,7 @@ public final class DXAPI {
      */
     public static <T> T jobGetIdentityToken(String objectId, Object inputObject, Class<T> outputClass, DXEnvironment env) {
         JsonNode input = mapper.valueToTree(inputObject);
-        return DXJSON.safeTreeToValue(
+        return DXJSON.safeTreeToValueIgnoreUnknown(
             new DXHTTPRequest(env).request("/" + objectId + "/" + "getIdentityToken",
                     input, RetryStrategy.SAFE_TO_RETRY), outputClass);
     }
@@ -21332,7 +21332,7 @@ public final class DXAPI {
      *
      * <p>For more information about this method, see the <a href="https://documentation.dnanexus.com/developer/api/running-analyses/applets-and-entry-points#api-method-job-new">API specification</a>.
      *
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      *
      * @return Server response parsed from JSON
      *
@@ -21351,7 +21351,7 @@ public final class DXAPI {
      *
      * <p>For more information about this method, see the <a href="https://documentation.dnanexus.com/developer/api/running-analyses/applets-and-entry-points#api-method-job-new">API specification</a>.
      *
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      * @param env environment object specifying the auth token and remote server and protocol
      *
      * @return Server response parsed from JSON
@@ -21372,7 +21372,7 @@ public final class DXAPI {
      * <p>For more information about this method, see the <a href="https://documentation.dnanexus.com/developer/api/running-analyses/applets-and-entry-points#api-method-job-new">API specification</a>.
      *
      * @param inputObject input object (to be JSON serialized to an input hash)
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      *
      * @return Server response parsed from JSON
      *
@@ -21385,7 +21385,7 @@ public final class DXAPI {
      */
     public static <T> T jobNew(Object inputObject, Class<T> outputClass) {
         JsonNode input = Nonce.updateNonce(mapper.valueToTree(inputObject));
-        return DXJSON.safeTreeToValue(
+        return DXJSON.safeTreeToValueIgnoreUnknown(
                 new DXHTTPRequest().request("/job/new", input, RetryStrategy.SAFE_TO_RETRY),
                 outputClass);
     }
@@ -21395,7 +21395,7 @@ public final class DXAPI {
      * <p>For more information about this method, see the <a href="https://documentation.dnanexus.com/developer/api/running-analyses/applets-and-entry-points#api-method-job-new">API specification</a>.
      *
      * @param inputObject input object (to be JSON serialized to an input hash)
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      * @param env environment object specifying the auth token and remote server and protocol
      *
      * @return Server response parsed from JSON
@@ -21409,7 +21409,7 @@ public final class DXAPI {
      */
     public static <T> T jobNew(Object inputObject, Class<T> outputClass, DXEnvironment env) {
         JsonNode input = Nonce.updateNonce(mapper.valueToTree(inputObject));
-        return DXJSON.safeTreeToValue(
+        return DXJSON.safeTreeToValueIgnoreUnknown(
                 new DXHTTPRequest(env).request("/job/new", input, RetryStrategy.SAFE_TO_RETRY),
                 outputClass);
     }
@@ -21505,7 +21505,7 @@ public final class DXAPI {
     /**
      * Invokes the notificationsGet method with an empty input, deserializing to an object of the specified class.
      *
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      *
      * @return Server response parsed from JSON
      *
@@ -21522,7 +21522,7 @@ public final class DXAPI {
     /**
      * Invokes the notificationsGet method with an empty input using the specified environment, deserializing to an object of the specified class.
      *
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      * @param env environment object specifying the auth token and remote server and protocol
      *
      * @return Server response parsed from JSON
@@ -21541,7 +21541,7 @@ public final class DXAPI {
      * Invokes the notificationsGet method with the specified input, deserializing to an object of the specified class.
      *
      * @param inputObject input object (to be JSON serialized to an input hash)
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      *
      * @return Server response parsed from JSON
      *
@@ -21554,7 +21554,7 @@ public final class DXAPI {
      */
     public static <T> T notificationsGet(Object inputObject, Class<T> outputClass) {
         JsonNode input = mapper.valueToTree(inputObject);
-        return DXJSON.safeTreeToValue(
+        return DXJSON.safeTreeToValueIgnoreUnknown(
                 new DXHTTPRequest().request("/notifications/get", input, RetryStrategy.SAFE_TO_RETRY),
                 outputClass);
     }
@@ -21562,7 +21562,7 @@ public final class DXAPI {
      * Invokes the notificationsGet method with the specified input using the specified environment, deserializing to an object of the specified class.
      *
      * @param inputObject input object (to be JSON serialized to an input hash)
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      * @param env environment object specifying the auth token and remote server and protocol
      *
      * @return Server response parsed from JSON
@@ -21576,7 +21576,7 @@ public final class DXAPI {
      */
     public static <T> T notificationsGet(Object inputObject, Class<T> outputClass, DXEnvironment env) {
         JsonNode input = mapper.valueToTree(inputObject);
-        return DXJSON.safeTreeToValue(
+        return DXJSON.safeTreeToValueIgnoreUnknown(
                 new DXHTTPRequest(env).request("/notifications/get", input, RetryStrategy.SAFE_TO_RETRY),
                 outputClass);
     }
@@ -21664,7 +21664,7 @@ public final class DXAPI {
     /**
      * Invokes the notificationsMarkRead method with an empty input, deserializing to an object of the specified class.
      *
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      *
      * @return Server response parsed from JSON
      *
@@ -21681,7 +21681,7 @@ public final class DXAPI {
     /**
      * Invokes the notificationsMarkRead method with an empty input using the specified environment, deserializing to an object of the specified class.
      *
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      * @param env environment object specifying the auth token and remote server and protocol
      *
      * @return Server response parsed from JSON
@@ -21700,7 +21700,7 @@ public final class DXAPI {
      * Invokes the notificationsMarkRead method with the specified input, deserializing to an object of the specified class.
      *
      * @param inputObject input object (to be JSON serialized to an input hash)
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      *
      * @return Server response parsed from JSON
      *
@@ -21713,7 +21713,7 @@ public final class DXAPI {
      */
     public static <T> T notificationsMarkRead(Object inputObject, Class<T> outputClass) {
         JsonNode input = mapper.valueToTree(inputObject);
-        return DXJSON.safeTreeToValue(
+        return DXJSON.safeTreeToValueIgnoreUnknown(
                 new DXHTTPRequest().request("/notifications/markRead", input, RetryStrategy.SAFE_TO_RETRY),
                 outputClass);
     }
@@ -21721,7 +21721,7 @@ public final class DXAPI {
      * Invokes the notificationsMarkRead method with the specified input using the specified environment, deserializing to an object of the specified class.
      *
      * @param inputObject input object (to be JSON serialized to an input hash)
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      * @param env environment object specifying the auth token and remote server and protocol
      *
      * @return Server response parsed from JSON
@@ -21735,7 +21735,7 @@ public final class DXAPI {
      */
     public static <T> T notificationsMarkRead(Object inputObject, Class<T> outputClass, DXEnvironment env) {
         JsonNode input = mapper.valueToTree(inputObject);
-        return DXJSON.safeTreeToValue(
+        return DXJSON.safeTreeToValueIgnoreUnknown(
                 new DXHTTPRequest(env).request("/notifications/markRead", input, RetryStrategy.SAFE_TO_RETRY),
                 outputClass);
     }
@@ -21826,7 +21826,7 @@ public final class DXAPI {
      * <p>For more information about this method, see the <a href="https://documentation.dnanexus.com/developer/api/organizations#api-method-org-xxxx-describe">API specification</a>.
      *
      * @param objectId ID of the object to operate on
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      *
      * @return Response object
      *
@@ -21847,7 +21847,7 @@ public final class DXAPI {
      *
      * @param objectId ID of the object to operate on
      * @param inputObject input object (to be JSON serialized to an input hash)
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      *
      * @return Response object
      *
@@ -21860,7 +21860,7 @@ public final class DXAPI {
      */
     public static <T> T orgDescribe(String objectId, Object inputObject, Class<T> outputClass) {
         JsonNode input = mapper.valueToTree(inputObject);
-        return DXJSON.safeTreeToValue(
+        return DXJSON.safeTreeToValueIgnoreUnknown(
                 new DXHTTPRequest().request("/" + objectId + "/" + "describe",
                         input, RetryStrategy.SAFE_TO_RETRY), outputClass);
     }
@@ -21870,7 +21870,7 @@ public final class DXAPI {
      * <p>For more information about this method, see the <a href="https://documentation.dnanexus.com/developer/api/organizations#api-method-org-xxxx-describe">API specification</a>.
      *
      * @param objectId ID of the object to operate on
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      * @param env environment object specifying the auth token and remote server and protocol
      *
      * @return Response object
@@ -21892,7 +21892,7 @@ public final class DXAPI {
      *
      * @param objectId ID of the object to operate on
      * @param inputObject input object (to be JSON serialized to an input hash)
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      * @param env environment object specifying the auth token and remote server and protocol
      *
      * @return Response object
@@ -21906,7 +21906,7 @@ public final class DXAPI {
      */
     public static <T> T orgDescribe(String objectId, Object inputObject, Class<T> outputClass, DXEnvironment env) {
         JsonNode input = mapper.valueToTree(inputObject);
-        return DXJSON.safeTreeToValue(
+        return DXJSON.safeTreeToValueIgnoreUnknown(
             new DXHTTPRequest(env).request("/" + objectId + "/" + "describe",
                     input, RetryStrategy.SAFE_TO_RETRY), outputClass);
     }
@@ -22012,7 +22012,7 @@ public final class DXAPI {
      * <p>For more information about this method, see the <a href="https://documentation.dnanexus.com/developer/api/organizations#api-method-org-xxxx-findmembers">API specification</a>.
      *
      * @param objectId ID of the object to operate on
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      *
      * @return Response object
      *
@@ -22033,7 +22033,7 @@ public final class DXAPI {
      *
      * @param objectId ID of the object to operate on
      * @param inputObject input object (to be JSON serialized to an input hash)
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      *
      * @return Response object
      *
@@ -22046,7 +22046,7 @@ public final class DXAPI {
      */
     public static <T> T orgFindMembers(String objectId, Object inputObject, Class<T> outputClass) {
         JsonNode input = mapper.valueToTree(inputObject);
-        return DXJSON.safeTreeToValue(
+        return DXJSON.safeTreeToValueIgnoreUnknown(
                 new DXHTTPRequest().request("/" + objectId + "/" + "findMembers",
                         input, RetryStrategy.SAFE_TO_RETRY), outputClass);
     }
@@ -22056,7 +22056,7 @@ public final class DXAPI {
      * <p>For more information about this method, see the <a href="https://documentation.dnanexus.com/developer/api/organizations#api-method-org-xxxx-findmembers">API specification</a>.
      *
      * @param objectId ID of the object to operate on
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      * @param env environment object specifying the auth token and remote server and protocol
      *
      * @return Response object
@@ -22078,7 +22078,7 @@ public final class DXAPI {
      *
      * @param objectId ID of the object to operate on
      * @param inputObject input object (to be JSON serialized to an input hash)
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      * @param env environment object specifying the auth token and remote server and protocol
      *
      * @return Response object
@@ -22092,7 +22092,7 @@ public final class DXAPI {
      */
     public static <T> T orgFindMembers(String objectId, Object inputObject, Class<T> outputClass, DXEnvironment env) {
         JsonNode input = mapper.valueToTree(inputObject);
-        return DXJSON.safeTreeToValue(
+        return DXJSON.safeTreeToValueIgnoreUnknown(
             new DXHTTPRequest(env).request("/" + objectId + "/" + "findMembers",
                     input, RetryStrategy.SAFE_TO_RETRY), outputClass);
     }
@@ -22198,7 +22198,7 @@ public final class DXAPI {
      * <p>For more information about this method, see the <a href="https://documentation.dnanexus.com/developer/api/organizations#api-method-org-xxxx-findprojects">API specification</a>.
      *
      * @param objectId ID of the object to operate on
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      *
      * @return Response object
      *
@@ -22219,7 +22219,7 @@ public final class DXAPI {
      *
      * @param objectId ID of the object to operate on
      * @param inputObject input object (to be JSON serialized to an input hash)
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      *
      * @return Response object
      *
@@ -22232,7 +22232,7 @@ public final class DXAPI {
      */
     public static <T> T orgFindProjects(String objectId, Object inputObject, Class<T> outputClass) {
         JsonNode input = mapper.valueToTree(inputObject);
-        return DXJSON.safeTreeToValue(
+        return DXJSON.safeTreeToValueIgnoreUnknown(
                 new DXHTTPRequest().request("/" + objectId + "/" + "findProjects",
                         input, RetryStrategy.SAFE_TO_RETRY), outputClass);
     }
@@ -22242,7 +22242,7 @@ public final class DXAPI {
      * <p>For more information about this method, see the <a href="https://documentation.dnanexus.com/developer/api/organizations#api-method-org-xxxx-findprojects">API specification</a>.
      *
      * @param objectId ID of the object to operate on
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      * @param env environment object specifying the auth token and remote server and protocol
      *
      * @return Response object
@@ -22264,7 +22264,7 @@ public final class DXAPI {
      *
      * @param objectId ID of the object to operate on
      * @param inputObject input object (to be JSON serialized to an input hash)
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      * @param env environment object specifying the auth token and remote server and protocol
      *
      * @return Response object
@@ -22278,7 +22278,7 @@ public final class DXAPI {
      */
     public static <T> T orgFindProjects(String objectId, Object inputObject, Class<T> outputClass, DXEnvironment env) {
         JsonNode input = mapper.valueToTree(inputObject);
-        return DXJSON.safeTreeToValue(
+        return DXJSON.safeTreeToValueIgnoreUnknown(
             new DXHTTPRequest(env).request("/" + objectId + "/" + "findProjects",
                     input, RetryStrategy.SAFE_TO_RETRY), outputClass);
     }
@@ -22384,7 +22384,7 @@ public final class DXAPI {
      * <p>For more information about this method, see the <a href="https://documentation.dnanexus.com/developer/api/organizations#api-method-org-xxxx-findapps">API specification</a>.
      *
      * @param objectId ID of the object to operate on
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      *
      * @return Response object
      *
@@ -22405,7 +22405,7 @@ public final class DXAPI {
      *
      * @param objectId ID of the object to operate on
      * @param inputObject input object (to be JSON serialized to an input hash)
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      *
      * @return Response object
      *
@@ -22418,7 +22418,7 @@ public final class DXAPI {
      */
     public static <T> T orgFindApps(String objectId, Object inputObject, Class<T> outputClass) {
         JsonNode input = mapper.valueToTree(inputObject);
-        return DXJSON.safeTreeToValue(
+        return DXJSON.safeTreeToValueIgnoreUnknown(
                 new DXHTTPRequest().request("/" + objectId + "/" + "findApps",
                         input, RetryStrategy.SAFE_TO_RETRY), outputClass);
     }
@@ -22428,7 +22428,7 @@ public final class DXAPI {
      * <p>For more information about this method, see the <a href="https://documentation.dnanexus.com/developer/api/organizations#api-method-org-xxxx-findapps">API specification</a>.
      *
      * @param objectId ID of the object to operate on
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      * @param env environment object specifying the auth token and remote server and protocol
      *
      * @return Response object
@@ -22450,7 +22450,7 @@ public final class DXAPI {
      *
      * @param objectId ID of the object to operate on
      * @param inputObject input object (to be JSON serialized to an input hash)
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      * @param env environment object specifying the auth token and remote server and protocol
      *
      * @return Response object
@@ -22464,7 +22464,7 @@ public final class DXAPI {
      */
     public static <T> T orgFindApps(String objectId, Object inputObject, Class<T> outputClass, DXEnvironment env) {
         JsonNode input = mapper.valueToTree(inputObject);
-        return DXJSON.safeTreeToValue(
+        return DXJSON.safeTreeToValueIgnoreUnknown(
             new DXHTTPRequest(env).request("/" + objectId + "/" + "findApps",
                     input, RetryStrategy.SAFE_TO_RETRY), outputClass);
     }
@@ -22570,7 +22570,7 @@ public final class DXAPI {
      * <p>For more information about this method, see the <a href="https://documentation.dnanexus.com/developer/api/organizations#api-method-org-xxxx-invite">API specification</a>.
      *
      * @param objectId ID of the object to operate on
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      *
      * @return Response object
      *
@@ -22591,7 +22591,7 @@ public final class DXAPI {
      *
      * @param objectId ID of the object to operate on
      * @param inputObject input object (to be JSON serialized to an input hash)
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      *
      * @return Response object
      *
@@ -22604,7 +22604,7 @@ public final class DXAPI {
      */
     public static <T> T orgInvite(String objectId, Object inputObject, Class<T> outputClass) {
         JsonNode input = mapper.valueToTree(inputObject);
-        return DXJSON.safeTreeToValue(
+        return DXJSON.safeTreeToValueIgnoreUnknown(
                 new DXHTTPRequest().request("/" + objectId + "/" + "invite",
                         input, RetryStrategy.SAFE_TO_RETRY), outputClass);
     }
@@ -22614,7 +22614,7 @@ public final class DXAPI {
      * <p>For more information about this method, see the <a href="https://documentation.dnanexus.com/developer/api/organizations#api-method-org-xxxx-invite">API specification</a>.
      *
      * @param objectId ID of the object to operate on
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      * @param env environment object specifying the auth token and remote server and protocol
      *
      * @return Response object
@@ -22636,7 +22636,7 @@ public final class DXAPI {
      *
      * @param objectId ID of the object to operate on
      * @param inputObject input object (to be JSON serialized to an input hash)
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      * @param env environment object specifying the auth token and remote server and protocol
      *
      * @return Response object
@@ -22650,7 +22650,7 @@ public final class DXAPI {
      */
     public static <T> T orgInvite(String objectId, Object inputObject, Class<T> outputClass, DXEnvironment env) {
         JsonNode input = mapper.valueToTree(inputObject);
-        return DXJSON.safeTreeToValue(
+        return DXJSON.safeTreeToValueIgnoreUnknown(
             new DXHTTPRequest(env).request("/" + objectId + "/" + "invite",
                     input, RetryStrategy.SAFE_TO_RETRY), outputClass);
     }
@@ -22756,7 +22756,7 @@ public final class DXAPI {
      * <p>For more information about this method, see the <a href="https://documentation.dnanexus.com/developer/api/organizations#api-method-org-xxxx-removemember">API specification</a>.
      *
      * @param objectId ID of the object to operate on
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      *
      * @return Response object
      *
@@ -22777,7 +22777,7 @@ public final class DXAPI {
      *
      * @param objectId ID of the object to operate on
      * @param inputObject input object (to be JSON serialized to an input hash)
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      *
      * @return Response object
      *
@@ -22790,7 +22790,7 @@ public final class DXAPI {
      */
     public static <T> T orgRemoveMember(String objectId, Object inputObject, Class<T> outputClass) {
         JsonNode input = mapper.valueToTree(inputObject);
-        return DXJSON.safeTreeToValue(
+        return DXJSON.safeTreeToValueIgnoreUnknown(
                 new DXHTTPRequest().request("/" + objectId + "/" + "removeMember",
                         input, RetryStrategy.SAFE_TO_RETRY), outputClass);
     }
@@ -22800,7 +22800,7 @@ public final class DXAPI {
      * <p>For more information about this method, see the <a href="https://documentation.dnanexus.com/developer/api/organizations#api-method-org-xxxx-removemember">API specification</a>.
      *
      * @param objectId ID of the object to operate on
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      * @param env environment object specifying the auth token and remote server and protocol
      *
      * @return Response object
@@ -22822,7 +22822,7 @@ public final class DXAPI {
      *
      * @param objectId ID of the object to operate on
      * @param inputObject input object (to be JSON serialized to an input hash)
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      * @param env environment object specifying the auth token and remote server and protocol
      *
      * @return Response object
@@ -22836,7 +22836,7 @@ public final class DXAPI {
      */
     public static <T> T orgRemoveMember(String objectId, Object inputObject, Class<T> outputClass, DXEnvironment env) {
         JsonNode input = mapper.valueToTree(inputObject);
-        return DXJSON.safeTreeToValue(
+        return DXJSON.safeTreeToValueIgnoreUnknown(
             new DXHTTPRequest(env).request("/" + objectId + "/" + "removeMember",
                     input, RetryStrategy.SAFE_TO_RETRY), outputClass);
     }
@@ -22942,7 +22942,7 @@ public final class DXAPI {
      * <p>For more information about this method, see the <a href="https://documentation.dnanexus.com/developer/api/organizations#api-method-org-xxxx-setmemberaccess">API specification</a>.
      *
      * @param objectId ID of the object to operate on
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      *
      * @return Response object
      *
@@ -22963,7 +22963,7 @@ public final class DXAPI {
      *
      * @param objectId ID of the object to operate on
      * @param inputObject input object (to be JSON serialized to an input hash)
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      *
      * @return Response object
      *
@@ -22976,7 +22976,7 @@ public final class DXAPI {
      */
     public static <T> T orgSetMemberAccess(String objectId, Object inputObject, Class<T> outputClass) {
         JsonNode input = mapper.valueToTree(inputObject);
-        return DXJSON.safeTreeToValue(
+        return DXJSON.safeTreeToValueIgnoreUnknown(
                 new DXHTTPRequest().request("/" + objectId + "/" + "setMemberAccess",
                         input, RetryStrategy.SAFE_TO_RETRY), outputClass);
     }
@@ -22986,7 +22986,7 @@ public final class DXAPI {
      * <p>For more information about this method, see the <a href="https://documentation.dnanexus.com/developer/api/organizations#api-method-org-xxxx-setmemberaccess">API specification</a>.
      *
      * @param objectId ID of the object to operate on
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      * @param env environment object specifying the auth token and remote server and protocol
      *
      * @return Response object
@@ -23008,7 +23008,7 @@ public final class DXAPI {
      *
      * @param objectId ID of the object to operate on
      * @param inputObject input object (to be JSON serialized to an input hash)
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      * @param env environment object specifying the auth token and remote server and protocol
      *
      * @return Response object
@@ -23022,7 +23022,7 @@ public final class DXAPI {
      */
     public static <T> T orgSetMemberAccess(String objectId, Object inputObject, Class<T> outputClass, DXEnvironment env) {
         JsonNode input = mapper.valueToTree(inputObject);
-        return DXJSON.safeTreeToValue(
+        return DXJSON.safeTreeToValueIgnoreUnknown(
             new DXHTTPRequest(env).request("/" + objectId + "/" + "setMemberAccess",
                     input, RetryStrategy.SAFE_TO_RETRY), outputClass);
     }
@@ -23128,7 +23128,7 @@ public final class DXAPI {
      * <p>For more information about this method, see the <a href="https://documentation.dnanexus.com/developer/api/organizations#api-method-org-xxxx-update">API specification</a>.
      *
      * @param objectId ID of the object to operate on
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      *
      * @return Response object
      *
@@ -23149,7 +23149,7 @@ public final class DXAPI {
      *
      * @param objectId ID of the object to operate on
      * @param inputObject input object (to be JSON serialized to an input hash)
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      *
      * @return Response object
      *
@@ -23162,7 +23162,7 @@ public final class DXAPI {
      */
     public static <T> T orgUpdate(String objectId, Object inputObject, Class<T> outputClass) {
         JsonNode input = mapper.valueToTree(inputObject);
-        return DXJSON.safeTreeToValue(
+        return DXJSON.safeTreeToValueIgnoreUnknown(
                 new DXHTTPRequest().request("/" + objectId + "/" + "update",
                         input, RetryStrategy.SAFE_TO_RETRY), outputClass);
     }
@@ -23172,7 +23172,7 @@ public final class DXAPI {
      * <p>For more information about this method, see the <a href="https://documentation.dnanexus.com/developer/api/organizations#api-method-org-xxxx-update">API specification</a>.
      *
      * @param objectId ID of the object to operate on
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      * @param env environment object specifying the auth token and remote server and protocol
      *
      * @return Response object
@@ -23194,7 +23194,7 @@ public final class DXAPI {
      *
      * @param objectId ID of the object to operate on
      * @param inputObject input object (to be JSON serialized to an input hash)
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      * @param env environment object specifying the auth token and remote server and protocol
      *
      * @return Response object
@@ -23208,7 +23208,7 @@ public final class DXAPI {
      */
     public static <T> T orgUpdate(String objectId, Object inputObject, Class<T> outputClass, DXEnvironment env) {
         JsonNode input = mapper.valueToTree(inputObject);
-        return DXJSON.safeTreeToValue(
+        return DXJSON.safeTreeToValueIgnoreUnknown(
             new DXHTTPRequest(env).request("/" + objectId + "/" + "update",
                     input, RetryStrategy.SAFE_TO_RETRY), outputClass);
     }
@@ -23313,7 +23313,7 @@ public final class DXAPI {
      *
      * <p>For more information about this method, see the <a href="https://documentation.dnanexus.com/developer/api/organizations#api-method-org-new">API specification</a>.
      *
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      *
      * @return Server response parsed from JSON
      *
@@ -23332,7 +23332,7 @@ public final class DXAPI {
      *
      * <p>For more information about this method, see the <a href="https://documentation.dnanexus.com/developer/api/organizations#api-method-org-new">API specification</a>.
      *
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      * @param env environment object specifying the auth token and remote server and protocol
      *
      * @return Server response parsed from JSON
@@ -23353,7 +23353,7 @@ public final class DXAPI {
      * <p>For more information about this method, see the <a href="https://documentation.dnanexus.com/developer/api/organizations#api-method-org-new">API specification</a>.
      *
      * @param inputObject input object (to be JSON serialized to an input hash)
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      *
      * @return Server response parsed from JSON
      *
@@ -23366,7 +23366,7 @@ public final class DXAPI {
      */
     public static <T> T orgNew(Object inputObject, Class<T> outputClass) {
         JsonNode input = Nonce.updateNonce(mapper.valueToTree(inputObject));
-        return DXJSON.safeTreeToValue(
+        return DXJSON.safeTreeToValueIgnoreUnknown(
                 new DXHTTPRequest().request("/org/new", input, RetryStrategy.SAFE_TO_RETRY),
                 outputClass);
     }
@@ -23376,7 +23376,7 @@ public final class DXAPI {
      * <p>For more information about this method, see the <a href="https://documentation.dnanexus.com/developer/api/organizations#api-method-org-new">API specification</a>.
      *
      * @param inputObject input object (to be JSON serialized to an input hash)
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      * @param env environment object specifying the auth token and remote server and protocol
      *
      * @return Server response parsed from JSON
@@ -23390,7 +23390,7 @@ public final class DXAPI {
      */
     public static <T> T orgNew(Object inputObject, Class<T> outputClass, DXEnvironment env) {
         JsonNode input = Nonce.updateNonce(mapper.valueToTree(inputObject));
-        return DXJSON.safeTreeToValue(
+        return DXJSON.safeTreeToValueIgnoreUnknown(
                 new DXHTTPRequest(env).request("/org/new", input, RetryStrategy.SAFE_TO_RETRY),
                 outputClass);
     }
@@ -23489,7 +23489,7 @@ public final class DXAPI {
      * <p>For more information about this method, see the <a href="https://documentation.dnanexus.com/developer/api/data-containers/projects#api-method-project-xxxx-addtags">API specification</a>.
      *
      * @param objectId ID of the object to operate on
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      *
      * @return Response object
      *
@@ -23510,7 +23510,7 @@ public final class DXAPI {
      *
      * @param objectId ID of the object to operate on
      * @param inputObject input object (to be JSON serialized to an input hash)
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      *
      * @return Response object
      *
@@ -23523,7 +23523,7 @@ public final class DXAPI {
      */
     public static <T> T projectAddTags(String objectId, Object inputObject, Class<T> outputClass) {
         JsonNode input = mapper.valueToTree(inputObject);
-        return DXJSON.safeTreeToValue(
+        return DXJSON.safeTreeToValueIgnoreUnknown(
                 new DXHTTPRequest().request("/" + objectId + "/" + "addTags",
                         input, RetryStrategy.SAFE_TO_RETRY), outputClass);
     }
@@ -23533,7 +23533,7 @@ public final class DXAPI {
      * <p>For more information about this method, see the <a href="https://documentation.dnanexus.com/developer/api/data-containers/projects#api-method-project-xxxx-addtags">API specification</a>.
      *
      * @param objectId ID of the object to operate on
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      * @param env environment object specifying the auth token and remote server and protocol
      *
      * @return Response object
@@ -23555,7 +23555,7 @@ public final class DXAPI {
      *
      * @param objectId ID of the object to operate on
      * @param inputObject input object (to be JSON serialized to an input hash)
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      * @param env environment object specifying the auth token and remote server and protocol
      *
      * @return Response object
@@ -23569,7 +23569,7 @@ public final class DXAPI {
      */
     public static <T> T projectAddTags(String objectId, Object inputObject, Class<T> outputClass, DXEnvironment env) {
         JsonNode input = mapper.valueToTree(inputObject);
-        return DXJSON.safeTreeToValue(
+        return DXJSON.safeTreeToValueIgnoreUnknown(
             new DXHTTPRequest(env).request("/" + objectId + "/" + "addTags",
                     input, RetryStrategy.SAFE_TO_RETRY), outputClass);
     }
@@ -23675,7 +23675,7 @@ public final class DXAPI {
      * <p>For more information about this method, see the <a href="https://documentation.dnanexus.com/developer/api/data-containers/projects#api-method-project-xxxx-archive">API specification</a>.
      *
      * @param objectId ID of the object to operate on
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      *
      * @return Response object
      *
@@ -23696,7 +23696,7 @@ public final class DXAPI {
      *
      * @param objectId ID of the object to operate on
      * @param inputObject input object (to be JSON serialized to an input hash)
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      *
      * @return Response object
      *
@@ -23709,7 +23709,7 @@ public final class DXAPI {
      */
     public static <T> T projectArchive(String objectId, Object inputObject, Class<T> outputClass) {
         JsonNode input = mapper.valueToTree(inputObject);
-        return DXJSON.safeTreeToValue(
+        return DXJSON.safeTreeToValueIgnoreUnknown(
                 new DXHTTPRequest().request("/" + objectId + "/" + "archive",
                         input, RetryStrategy.SAFE_TO_RETRY), outputClass);
     }
@@ -23719,7 +23719,7 @@ public final class DXAPI {
      * <p>For more information about this method, see the <a href="https://documentation.dnanexus.com/developer/api/data-containers/projects#api-method-project-xxxx-archive">API specification</a>.
      *
      * @param objectId ID of the object to operate on
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      * @param env environment object specifying the auth token and remote server and protocol
      *
      * @return Response object
@@ -23741,7 +23741,7 @@ public final class DXAPI {
      *
      * @param objectId ID of the object to operate on
      * @param inputObject input object (to be JSON serialized to an input hash)
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      * @param env environment object specifying the auth token and remote server and protocol
      *
      * @return Response object
@@ -23755,7 +23755,7 @@ public final class DXAPI {
      */
     public static <T> T projectArchive(String objectId, Object inputObject, Class<T> outputClass, DXEnvironment env) {
         JsonNode input = mapper.valueToTree(inputObject);
-        return DXJSON.safeTreeToValue(
+        return DXJSON.safeTreeToValueIgnoreUnknown(
             new DXHTTPRequest(env).request("/" + objectId + "/" + "archive",
                     input, RetryStrategy.SAFE_TO_RETRY), outputClass);
     }
@@ -23861,7 +23861,7 @@ public final class DXAPI {
      * <p>For more information about this method, see the <a href="https://documentation.dnanexus.com/developer/api/data-containers/projects#api-method-project-xxxx-unarchive">API specification</a>.
      *
      * @param objectId ID of the object to operate on
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      *
      * @return Response object
      *
@@ -23882,7 +23882,7 @@ public final class DXAPI {
      *
      * @param objectId ID of the object to operate on
      * @param inputObject input object (to be JSON serialized to an input hash)
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      *
      * @return Response object
      *
@@ -23895,7 +23895,7 @@ public final class DXAPI {
      */
     public static <T> T projectUnarchive(String objectId, Object inputObject, Class<T> outputClass) {
         JsonNode input = mapper.valueToTree(inputObject);
-        return DXJSON.safeTreeToValue(
+        return DXJSON.safeTreeToValueIgnoreUnknown(
                 new DXHTTPRequest().request("/" + objectId + "/" + "unarchive",
                         input, RetryStrategy.SAFE_TO_RETRY), outputClass);
     }
@@ -23905,7 +23905,7 @@ public final class DXAPI {
      * <p>For more information about this method, see the <a href="https://documentation.dnanexus.com/developer/api/data-containers/projects#api-method-project-xxxx-unarchive">API specification</a>.
      *
      * @param objectId ID of the object to operate on
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      * @param env environment object specifying the auth token and remote server and protocol
      *
      * @return Response object
@@ -23927,7 +23927,7 @@ public final class DXAPI {
      *
      * @param objectId ID of the object to operate on
      * @param inputObject input object (to be JSON serialized to an input hash)
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      * @param env environment object specifying the auth token and remote server and protocol
      *
      * @return Response object
@@ -23941,7 +23941,7 @@ public final class DXAPI {
      */
     public static <T> T projectUnarchive(String objectId, Object inputObject, Class<T> outputClass, DXEnvironment env) {
         JsonNode input = mapper.valueToTree(inputObject);
-        return DXJSON.safeTreeToValue(
+        return DXJSON.safeTreeToValueIgnoreUnknown(
             new DXHTTPRequest(env).request("/" + objectId + "/" + "unarchive",
                     input, RetryStrategy.SAFE_TO_RETRY), outputClass);
     }
@@ -24047,7 +24047,7 @@ public final class DXAPI {
      * <p>For more information about this method, see the <a href="https://documentation.dnanexus.com/developer/api/data-containers/cloning#api-method-class-xxxx-clone">API specification</a>.
      *
      * @param objectId ID of the object to operate on
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      *
      * @return Response object
      *
@@ -24068,7 +24068,7 @@ public final class DXAPI {
      *
      * @param objectId ID of the object to operate on
      * @param inputObject input object (to be JSON serialized to an input hash)
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      *
      * @return Response object
      *
@@ -24081,7 +24081,7 @@ public final class DXAPI {
      */
     public static <T> T projectClone(String objectId, Object inputObject, Class<T> outputClass) {
         JsonNode input = mapper.valueToTree(inputObject);
-        return DXJSON.safeTreeToValue(
+        return DXJSON.safeTreeToValueIgnoreUnknown(
                 new DXHTTPRequest().request("/" + objectId + "/" + "clone",
                         input, RetryStrategy.UNSAFE_TO_RETRY), outputClass);
     }
@@ -24091,7 +24091,7 @@ public final class DXAPI {
      * <p>For more information about this method, see the <a href="https://documentation.dnanexus.com/developer/api/data-containers/cloning#api-method-class-xxxx-clone">API specification</a>.
      *
      * @param objectId ID of the object to operate on
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      * @param env environment object specifying the auth token and remote server and protocol
      *
      * @return Response object
@@ -24113,7 +24113,7 @@ public final class DXAPI {
      *
      * @param objectId ID of the object to operate on
      * @param inputObject input object (to be JSON serialized to an input hash)
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      * @param env environment object specifying the auth token and remote server and protocol
      *
      * @return Response object
@@ -24127,7 +24127,7 @@ public final class DXAPI {
      */
     public static <T> T projectClone(String objectId, Object inputObject, Class<T> outputClass, DXEnvironment env) {
         JsonNode input = mapper.valueToTree(inputObject);
-        return DXJSON.safeTreeToValue(
+        return DXJSON.safeTreeToValueIgnoreUnknown(
             new DXHTTPRequest(env).request("/" + objectId + "/" + "clone",
                     input, RetryStrategy.UNSAFE_TO_RETRY), outputClass);
     }
@@ -24233,7 +24233,7 @@ public final class DXAPI {
      * <p>For more information about this method, see the <a href="https://documentation.dnanexus.com/developer/api/data-containers/project-permissions-and-sharing#api-method-project-xxxx-decreasepermissions">API specification</a>.
      *
      * @param objectId ID of the object to operate on
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      *
      * @return Response object
      *
@@ -24254,7 +24254,7 @@ public final class DXAPI {
      *
      * @param objectId ID of the object to operate on
      * @param inputObject input object (to be JSON serialized to an input hash)
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      *
      * @return Response object
      *
@@ -24267,7 +24267,7 @@ public final class DXAPI {
      */
     public static <T> T projectDecreasePermissions(String objectId, Object inputObject, Class<T> outputClass) {
         JsonNode input = mapper.valueToTree(inputObject);
-        return DXJSON.safeTreeToValue(
+        return DXJSON.safeTreeToValueIgnoreUnknown(
                 new DXHTTPRequest().request("/" + objectId + "/" + "decreasePermissions",
                         input, RetryStrategy.SAFE_TO_RETRY), outputClass);
     }
@@ -24277,7 +24277,7 @@ public final class DXAPI {
      * <p>For more information about this method, see the <a href="https://documentation.dnanexus.com/developer/api/data-containers/project-permissions-and-sharing#api-method-project-xxxx-decreasepermissions">API specification</a>.
      *
      * @param objectId ID of the object to operate on
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      * @param env environment object specifying the auth token and remote server and protocol
      *
      * @return Response object
@@ -24299,7 +24299,7 @@ public final class DXAPI {
      *
      * @param objectId ID of the object to operate on
      * @param inputObject input object (to be JSON serialized to an input hash)
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      * @param env environment object specifying the auth token and remote server and protocol
      *
      * @return Response object
@@ -24313,7 +24313,7 @@ public final class DXAPI {
      */
     public static <T> T projectDecreasePermissions(String objectId, Object inputObject, Class<T> outputClass, DXEnvironment env) {
         JsonNode input = mapper.valueToTree(inputObject);
-        return DXJSON.safeTreeToValue(
+        return DXJSON.safeTreeToValueIgnoreUnknown(
             new DXHTTPRequest(env).request("/" + objectId + "/" + "decreasePermissions",
                     input, RetryStrategy.SAFE_TO_RETRY), outputClass);
     }
@@ -24419,7 +24419,7 @@ public final class DXAPI {
      * <p>For more information about this method, see the <a href="https://documentation.dnanexus.com/developer/api/data-containers/projects#api-method-project-xxxx-describe">API specification</a>.
      *
      * @param objectId ID of the object to operate on
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      *
      * @return Response object
      *
@@ -24440,7 +24440,7 @@ public final class DXAPI {
      *
      * @param objectId ID of the object to operate on
      * @param inputObject input object (to be JSON serialized to an input hash)
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      *
      * @return Response object
      *
@@ -24453,7 +24453,7 @@ public final class DXAPI {
      */
     public static <T> T projectDescribe(String objectId, Object inputObject, Class<T> outputClass) {
         JsonNode input = mapper.valueToTree(inputObject);
-        return DXJSON.safeTreeToValue(
+        return DXJSON.safeTreeToValueIgnoreUnknown(
                 new DXHTTPRequest().request("/" + objectId + "/" + "describe",
                         input, RetryStrategy.SAFE_TO_RETRY), outputClass);
     }
@@ -24463,7 +24463,7 @@ public final class DXAPI {
      * <p>For more information about this method, see the <a href="https://documentation.dnanexus.com/developer/api/data-containers/projects#api-method-project-xxxx-describe">API specification</a>.
      *
      * @param objectId ID of the object to operate on
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      * @param env environment object specifying the auth token and remote server and protocol
      *
      * @return Response object
@@ -24485,7 +24485,7 @@ public final class DXAPI {
      *
      * @param objectId ID of the object to operate on
      * @param inputObject input object (to be JSON serialized to an input hash)
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      * @param env environment object specifying the auth token and remote server and protocol
      *
      * @return Response object
@@ -24499,7 +24499,7 @@ public final class DXAPI {
      */
     public static <T> T projectDescribe(String objectId, Object inputObject, Class<T> outputClass, DXEnvironment env) {
         JsonNode input = mapper.valueToTree(inputObject);
-        return DXJSON.safeTreeToValue(
+        return DXJSON.safeTreeToValueIgnoreUnknown(
             new DXHTTPRequest(env).request("/" + objectId + "/" + "describe",
                     input, RetryStrategy.SAFE_TO_RETRY), outputClass);
     }
@@ -24605,7 +24605,7 @@ public final class DXAPI {
      * <p>For more information about this method, see the <a href="https://documentation.dnanexus.com/developer/api/data-containers/projects#api-method-project-xxxx-destroy">API specification</a>.
      *
      * @param objectId ID of the object to operate on
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      *
      * @return Response object
      *
@@ -24626,7 +24626,7 @@ public final class DXAPI {
      *
      * @param objectId ID of the object to operate on
      * @param inputObject input object (to be JSON serialized to an input hash)
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      *
      * @return Response object
      *
@@ -24639,7 +24639,7 @@ public final class DXAPI {
      */
     public static <T> T projectDestroy(String objectId, Object inputObject, Class<T> outputClass) {
         JsonNode input = mapper.valueToTree(inputObject);
-        return DXJSON.safeTreeToValue(
+        return DXJSON.safeTreeToValueIgnoreUnknown(
                 new DXHTTPRequest().request("/" + objectId + "/" + "destroy",
                         input, RetryStrategy.SAFE_TO_RETRY), outputClass);
     }
@@ -24649,7 +24649,7 @@ public final class DXAPI {
      * <p>For more information about this method, see the <a href="https://documentation.dnanexus.com/developer/api/data-containers/projects#api-method-project-xxxx-destroy">API specification</a>.
      *
      * @param objectId ID of the object to operate on
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      * @param env environment object specifying the auth token and remote server and protocol
      *
      * @return Response object
@@ -24671,7 +24671,7 @@ public final class DXAPI {
      *
      * @param objectId ID of the object to operate on
      * @param inputObject input object (to be JSON serialized to an input hash)
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      * @param env environment object specifying the auth token and remote server and protocol
      *
      * @return Response object
@@ -24685,7 +24685,7 @@ public final class DXAPI {
      */
     public static <T> T projectDestroy(String objectId, Object inputObject, Class<T> outputClass, DXEnvironment env) {
         JsonNode input = mapper.valueToTree(inputObject);
-        return DXJSON.safeTreeToValue(
+        return DXJSON.safeTreeToValueIgnoreUnknown(
             new DXHTTPRequest(env).request("/" + objectId + "/" + "destroy",
                     input, RetryStrategy.SAFE_TO_RETRY), outputClass);
     }
@@ -24791,7 +24791,7 @@ public final class DXAPI {
      * <p>For more information about this method, see the <a href="https://documentation.dnanexus.com/developer/api/data-containers/project-permissions-and-sharing#api-method-project-xxxx-invite">API specification</a>.
      *
      * @param objectId ID of the object to operate on
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      *
      * @return Response object
      *
@@ -24812,7 +24812,7 @@ public final class DXAPI {
      *
      * @param objectId ID of the object to operate on
      * @param inputObject input object (to be JSON serialized to an input hash)
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      *
      * @return Response object
      *
@@ -24825,7 +24825,7 @@ public final class DXAPI {
      */
     public static <T> T projectInvite(String objectId, Object inputObject, Class<T> outputClass) {
         JsonNode input = mapper.valueToTree(inputObject);
-        return DXJSON.safeTreeToValue(
+        return DXJSON.safeTreeToValueIgnoreUnknown(
                 new DXHTTPRequest().request("/" + objectId + "/" + "invite",
                         input, RetryStrategy.UNSAFE_TO_RETRY), outputClass);
     }
@@ -24835,7 +24835,7 @@ public final class DXAPI {
      * <p>For more information about this method, see the <a href="https://documentation.dnanexus.com/developer/api/data-containers/project-permissions-and-sharing#api-method-project-xxxx-invite">API specification</a>.
      *
      * @param objectId ID of the object to operate on
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      * @param env environment object specifying the auth token and remote server and protocol
      *
      * @return Response object
@@ -24857,7 +24857,7 @@ public final class DXAPI {
      *
      * @param objectId ID of the object to operate on
      * @param inputObject input object (to be JSON serialized to an input hash)
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      * @param env environment object specifying the auth token and remote server and protocol
      *
      * @return Response object
@@ -24871,7 +24871,7 @@ public final class DXAPI {
      */
     public static <T> T projectInvite(String objectId, Object inputObject, Class<T> outputClass, DXEnvironment env) {
         JsonNode input = mapper.valueToTree(inputObject);
-        return DXJSON.safeTreeToValue(
+        return DXJSON.safeTreeToValueIgnoreUnknown(
             new DXHTTPRequest(env).request("/" + objectId + "/" + "invite",
                     input, RetryStrategy.UNSAFE_TO_RETRY), outputClass);
     }
@@ -24977,7 +24977,7 @@ public final class DXAPI {
      * <p>For more information about this method, see the <a href="https://documentation.dnanexus.com/developer/api/data-containers/project-permissions-and-sharing#api-method-project-xxxx-leave">API specification</a>.
      *
      * @param objectId ID of the object to operate on
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      *
      * @return Response object
      *
@@ -24998,7 +24998,7 @@ public final class DXAPI {
      *
      * @param objectId ID of the object to operate on
      * @param inputObject input object (to be JSON serialized to an input hash)
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      *
      * @return Response object
      *
@@ -25011,7 +25011,7 @@ public final class DXAPI {
      */
     public static <T> T projectLeave(String objectId, Object inputObject, Class<T> outputClass) {
         JsonNode input = mapper.valueToTree(inputObject);
-        return DXJSON.safeTreeToValue(
+        return DXJSON.safeTreeToValueIgnoreUnknown(
                 new DXHTTPRequest().request("/" + objectId + "/" + "leave",
                         input, RetryStrategy.SAFE_TO_RETRY), outputClass);
     }
@@ -25021,7 +25021,7 @@ public final class DXAPI {
      * <p>For more information about this method, see the <a href="https://documentation.dnanexus.com/developer/api/data-containers/project-permissions-and-sharing#api-method-project-xxxx-leave">API specification</a>.
      *
      * @param objectId ID of the object to operate on
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      * @param env environment object specifying the auth token and remote server and protocol
      *
      * @return Response object
@@ -25043,7 +25043,7 @@ public final class DXAPI {
      *
      * @param objectId ID of the object to operate on
      * @param inputObject input object (to be JSON serialized to an input hash)
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      * @param env environment object specifying the auth token and remote server and protocol
      *
      * @return Response object
@@ -25057,7 +25057,7 @@ public final class DXAPI {
      */
     public static <T> T projectLeave(String objectId, Object inputObject, Class<T> outputClass, DXEnvironment env) {
         JsonNode input = mapper.valueToTree(inputObject);
-        return DXJSON.safeTreeToValue(
+        return DXJSON.safeTreeToValueIgnoreUnknown(
             new DXHTTPRequest(env).request("/" + objectId + "/" + "leave",
                     input, RetryStrategy.SAFE_TO_RETRY), outputClass);
     }
@@ -25163,7 +25163,7 @@ public final class DXAPI {
      * <p>For more information about this method, see the <a href="https://documentation.dnanexus.com/developer/api/data-containers/folders-and-deletion#api-method-class-xxxx-listfolder">API specification</a>.
      *
      * @param objectId ID of the object to operate on
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      *
      * @return Response object
      *
@@ -25184,7 +25184,7 @@ public final class DXAPI {
      *
      * @param objectId ID of the object to operate on
      * @param inputObject input object (to be JSON serialized to an input hash)
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      *
      * @return Response object
      *
@@ -25197,7 +25197,7 @@ public final class DXAPI {
      */
     public static <T> T projectListFolder(String objectId, Object inputObject, Class<T> outputClass) {
         JsonNode input = mapper.valueToTree(inputObject);
-        return DXJSON.safeTreeToValue(
+        return DXJSON.safeTreeToValueIgnoreUnknown(
                 new DXHTTPRequest().request("/" + objectId + "/" + "listFolder",
                         input, RetryStrategy.SAFE_TO_RETRY), outputClass);
     }
@@ -25207,7 +25207,7 @@ public final class DXAPI {
      * <p>For more information about this method, see the <a href="https://documentation.dnanexus.com/developer/api/data-containers/folders-and-deletion#api-method-class-xxxx-listfolder">API specification</a>.
      *
      * @param objectId ID of the object to operate on
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      * @param env environment object specifying the auth token and remote server and protocol
      *
      * @return Response object
@@ -25229,7 +25229,7 @@ public final class DXAPI {
      *
      * @param objectId ID of the object to operate on
      * @param inputObject input object (to be JSON serialized to an input hash)
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      * @param env environment object specifying the auth token and remote server and protocol
      *
      * @return Response object
@@ -25243,7 +25243,7 @@ public final class DXAPI {
      */
     public static <T> T projectListFolder(String objectId, Object inputObject, Class<T> outputClass, DXEnvironment env) {
         JsonNode input = mapper.valueToTree(inputObject);
-        return DXJSON.safeTreeToValue(
+        return DXJSON.safeTreeToValueIgnoreUnknown(
             new DXHTTPRequest(env).request("/" + objectId + "/" + "listFolder",
                     input, RetryStrategy.SAFE_TO_RETRY), outputClass);
     }
@@ -25349,7 +25349,7 @@ public final class DXAPI {
      * <p>For more information about this method, see the <a href="https://documentation.dnanexus.com/developer/api/data-containers/folders-and-deletion#api-method-class-xxxx-move">API specification</a>.
      *
      * @param objectId ID of the object to operate on
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      *
      * @return Response object
      *
@@ -25370,7 +25370,7 @@ public final class DXAPI {
      *
      * @param objectId ID of the object to operate on
      * @param inputObject input object (to be JSON serialized to an input hash)
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      *
      * @return Response object
      *
@@ -25383,7 +25383,7 @@ public final class DXAPI {
      */
     public static <T> T projectMove(String objectId, Object inputObject, Class<T> outputClass) {
         JsonNode input = mapper.valueToTree(inputObject);
-        return DXJSON.safeTreeToValue(
+        return DXJSON.safeTreeToValueIgnoreUnknown(
                 new DXHTTPRequest().request("/" + objectId + "/" + "move",
                         input, RetryStrategy.UNSAFE_TO_RETRY), outputClass);
     }
@@ -25393,7 +25393,7 @@ public final class DXAPI {
      * <p>For more information about this method, see the <a href="https://documentation.dnanexus.com/developer/api/data-containers/folders-and-deletion#api-method-class-xxxx-move">API specification</a>.
      *
      * @param objectId ID of the object to operate on
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      * @param env environment object specifying the auth token and remote server and protocol
      *
      * @return Response object
@@ -25415,7 +25415,7 @@ public final class DXAPI {
      *
      * @param objectId ID of the object to operate on
      * @param inputObject input object (to be JSON serialized to an input hash)
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      * @param env environment object specifying the auth token and remote server and protocol
      *
      * @return Response object
@@ -25429,7 +25429,7 @@ public final class DXAPI {
      */
     public static <T> T projectMove(String objectId, Object inputObject, Class<T> outputClass, DXEnvironment env) {
         JsonNode input = mapper.valueToTree(inputObject);
-        return DXJSON.safeTreeToValue(
+        return DXJSON.safeTreeToValueIgnoreUnknown(
             new DXHTTPRequest(env).request("/" + objectId + "/" + "move",
                     input, RetryStrategy.UNSAFE_TO_RETRY), outputClass);
     }
@@ -25535,7 +25535,7 @@ public final class DXAPI {
      * <p>For more information about this method, see the <a href="https://documentation.dnanexus.com/developer/api/data-containers/folders-and-deletion#api-method-class-xxxx-newfolder">API specification</a>.
      *
      * @param objectId ID of the object to operate on
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      *
      * @return Response object
      *
@@ -25556,7 +25556,7 @@ public final class DXAPI {
      *
      * @param objectId ID of the object to operate on
      * @param inputObject input object (to be JSON serialized to an input hash)
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      *
      * @return Response object
      *
@@ -25569,7 +25569,7 @@ public final class DXAPI {
      */
     public static <T> T projectNewFolder(String objectId, Object inputObject, Class<T> outputClass) {
         JsonNode input = mapper.valueToTree(inputObject);
-        return DXJSON.safeTreeToValue(
+        return DXJSON.safeTreeToValueIgnoreUnknown(
                 new DXHTTPRequest().request("/" + objectId + "/" + "newFolder",
                         input, RetryStrategy.SAFE_TO_RETRY), outputClass);
     }
@@ -25579,7 +25579,7 @@ public final class DXAPI {
      * <p>For more information about this method, see the <a href="https://documentation.dnanexus.com/developer/api/data-containers/folders-and-deletion#api-method-class-xxxx-newfolder">API specification</a>.
      *
      * @param objectId ID of the object to operate on
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      * @param env environment object specifying the auth token and remote server and protocol
      *
      * @return Response object
@@ -25601,7 +25601,7 @@ public final class DXAPI {
      *
      * @param objectId ID of the object to operate on
      * @param inputObject input object (to be JSON serialized to an input hash)
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      * @param env environment object specifying the auth token and remote server and protocol
      *
      * @return Response object
@@ -25615,7 +25615,7 @@ public final class DXAPI {
      */
     public static <T> T projectNewFolder(String objectId, Object inputObject, Class<T> outputClass, DXEnvironment env) {
         JsonNode input = mapper.valueToTree(inputObject);
-        return DXJSON.safeTreeToValue(
+        return DXJSON.safeTreeToValueIgnoreUnknown(
             new DXHTTPRequest(env).request("/" + objectId + "/" + "newFolder",
                     input, RetryStrategy.SAFE_TO_RETRY), outputClass);
     }
@@ -25721,7 +25721,7 @@ public final class DXAPI {
      * <p>For more information about this method, see the <a href="https://documentation.dnanexus.com/developer/api/data-containers/folders-and-deletion#api-method-class-xxxx-removefolder">API specification</a>.
      *
      * @param objectId ID of the object to operate on
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      *
      * @return Response object
      *
@@ -25742,7 +25742,7 @@ public final class DXAPI {
      *
      * @param objectId ID of the object to operate on
      * @param inputObject input object (to be JSON serialized to an input hash)
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      *
      * @return Response object
      *
@@ -25755,7 +25755,7 @@ public final class DXAPI {
      */
     public static <T> T projectRemoveFolder(String objectId, Object inputObject, Class<T> outputClass) {
         JsonNode input = mapper.valueToTree(inputObject);
-        return DXJSON.safeTreeToValue(
+        return DXJSON.safeTreeToValueIgnoreUnknown(
                 new DXHTTPRequest().request("/" + objectId + "/" + "removeFolder",
                         input, RetryStrategy.UNSAFE_TO_RETRY), outputClass);
     }
@@ -25765,7 +25765,7 @@ public final class DXAPI {
      * <p>For more information about this method, see the <a href="https://documentation.dnanexus.com/developer/api/data-containers/folders-and-deletion#api-method-class-xxxx-removefolder">API specification</a>.
      *
      * @param objectId ID of the object to operate on
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      * @param env environment object specifying the auth token and remote server and protocol
      *
      * @return Response object
@@ -25787,7 +25787,7 @@ public final class DXAPI {
      *
      * @param objectId ID of the object to operate on
      * @param inputObject input object (to be JSON serialized to an input hash)
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      * @param env environment object specifying the auth token and remote server and protocol
      *
      * @return Response object
@@ -25801,7 +25801,7 @@ public final class DXAPI {
      */
     public static <T> T projectRemoveFolder(String objectId, Object inputObject, Class<T> outputClass, DXEnvironment env) {
         JsonNode input = mapper.valueToTree(inputObject);
-        return DXJSON.safeTreeToValue(
+        return DXJSON.safeTreeToValueIgnoreUnknown(
             new DXHTTPRequest(env).request("/" + objectId + "/" + "removeFolder",
                     input, RetryStrategy.UNSAFE_TO_RETRY), outputClass);
     }
@@ -25907,7 +25907,7 @@ public final class DXAPI {
      * <p>For more information about this method, see the <a href="https://documentation.dnanexus.com/developer/api/data-containers/folders-and-deletion#api-method-class-xxxx-removeobjects">API specification</a>.
      *
      * @param objectId ID of the object to operate on
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      *
      * @return Response object
      *
@@ -25928,7 +25928,7 @@ public final class DXAPI {
      *
      * @param objectId ID of the object to operate on
      * @param inputObject input object (to be JSON serialized to an input hash)
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      *
      * @return Response object
      *
@@ -25941,7 +25941,7 @@ public final class DXAPI {
      */
     public static <T> T projectRemoveObjects(String objectId, Object inputObject, Class<T> outputClass) {
         JsonNode input = mapper.valueToTree(inputObject);
-        return DXJSON.safeTreeToValue(
+        return DXJSON.safeTreeToValueIgnoreUnknown(
                 new DXHTTPRequest().request("/" + objectId + "/" + "removeObjects",
                         input, RetryStrategy.UNSAFE_TO_RETRY), outputClass);
     }
@@ -25951,7 +25951,7 @@ public final class DXAPI {
      * <p>For more information about this method, see the <a href="https://documentation.dnanexus.com/developer/api/data-containers/folders-and-deletion#api-method-class-xxxx-removeobjects">API specification</a>.
      *
      * @param objectId ID of the object to operate on
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      * @param env environment object specifying the auth token and remote server and protocol
      *
      * @return Response object
@@ -25973,7 +25973,7 @@ public final class DXAPI {
      *
      * @param objectId ID of the object to operate on
      * @param inputObject input object (to be JSON serialized to an input hash)
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      * @param env environment object specifying the auth token and remote server and protocol
      *
      * @return Response object
@@ -25987,7 +25987,7 @@ public final class DXAPI {
      */
     public static <T> T projectRemoveObjects(String objectId, Object inputObject, Class<T> outputClass, DXEnvironment env) {
         JsonNode input = mapper.valueToTree(inputObject);
-        return DXJSON.safeTreeToValue(
+        return DXJSON.safeTreeToValueIgnoreUnknown(
             new DXHTTPRequest(env).request("/" + objectId + "/" + "removeObjects",
                     input, RetryStrategy.UNSAFE_TO_RETRY), outputClass);
     }
@@ -26093,7 +26093,7 @@ public final class DXAPI {
      * <p>For more information about this method, see the <a href="https://documentation.dnanexus.com/developer/api/data-containers/projects#api-method-project-xxxx-removetags">API specification</a>.
      *
      * @param objectId ID of the object to operate on
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      *
      * @return Response object
      *
@@ -26114,7 +26114,7 @@ public final class DXAPI {
      *
      * @param objectId ID of the object to operate on
      * @param inputObject input object (to be JSON serialized to an input hash)
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      *
      * @return Response object
      *
@@ -26127,7 +26127,7 @@ public final class DXAPI {
      */
     public static <T> T projectRemoveTags(String objectId, Object inputObject, Class<T> outputClass) {
         JsonNode input = mapper.valueToTree(inputObject);
-        return DXJSON.safeTreeToValue(
+        return DXJSON.safeTreeToValueIgnoreUnknown(
                 new DXHTTPRequest().request("/" + objectId + "/" + "removeTags",
                         input, RetryStrategy.SAFE_TO_RETRY), outputClass);
     }
@@ -26137,7 +26137,7 @@ public final class DXAPI {
      * <p>For more information about this method, see the <a href="https://documentation.dnanexus.com/developer/api/data-containers/projects#api-method-project-xxxx-removetags">API specification</a>.
      *
      * @param objectId ID of the object to operate on
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      * @param env environment object specifying the auth token and remote server and protocol
      *
      * @return Response object
@@ -26159,7 +26159,7 @@ public final class DXAPI {
      *
      * @param objectId ID of the object to operate on
      * @param inputObject input object (to be JSON serialized to an input hash)
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      * @param env environment object specifying the auth token and remote server and protocol
      *
      * @return Response object
@@ -26173,7 +26173,7 @@ public final class DXAPI {
      */
     public static <T> T projectRemoveTags(String objectId, Object inputObject, Class<T> outputClass, DXEnvironment env) {
         JsonNode input = mapper.valueToTree(inputObject);
-        return DXJSON.safeTreeToValue(
+        return DXJSON.safeTreeToValueIgnoreUnknown(
             new DXHTTPRequest(env).request("/" + objectId + "/" + "removeTags",
                     input, RetryStrategy.SAFE_TO_RETRY), outputClass);
     }
@@ -26279,7 +26279,7 @@ public final class DXAPI {
      * <p>For more information about this method, see the <a href="https://documentation.dnanexus.com/developer/api/data-containers/folders-and-deletion#api-method-class-xxxx-renamefolder">API specification</a>.
      *
      * @param objectId ID of the object to operate on
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      *
      * @return Response object
      *
@@ -26300,7 +26300,7 @@ public final class DXAPI {
      *
      * @param objectId ID of the object to operate on
      * @param inputObject input object (to be JSON serialized to an input hash)
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      *
      * @return Response object
      *
@@ -26313,7 +26313,7 @@ public final class DXAPI {
      */
     public static <T> T projectRenameFolder(String objectId, Object inputObject, Class<T> outputClass) {
         JsonNode input = mapper.valueToTree(inputObject);
-        return DXJSON.safeTreeToValue(
+        return DXJSON.safeTreeToValueIgnoreUnknown(
                 new DXHTTPRequest().request("/" + objectId + "/" + "renameFolder",
                         input, RetryStrategy.UNSAFE_TO_RETRY), outputClass);
     }
@@ -26323,7 +26323,7 @@ public final class DXAPI {
      * <p>For more information about this method, see the <a href="https://documentation.dnanexus.com/developer/api/data-containers/folders-and-deletion#api-method-class-xxxx-renamefolder">API specification</a>.
      *
      * @param objectId ID of the object to operate on
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      * @param env environment object specifying the auth token and remote server and protocol
      *
      * @return Response object
@@ -26345,7 +26345,7 @@ public final class DXAPI {
      *
      * @param objectId ID of the object to operate on
      * @param inputObject input object (to be JSON serialized to an input hash)
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      * @param env environment object specifying the auth token and remote server and protocol
      *
      * @return Response object
@@ -26359,7 +26359,7 @@ public final class DXAPI {
      */
     public static <T> T projectRenameFolder(String objectId, Object inputObject, Class<T> outputClass, DXEnvironment env) {
         JsonNode input = mapper.valueToTree(inputObject);
-        return DXJSON.safeTreeToValue(
+        return DXJSON.safeTreeToValueIgnoreUnknown(
             new DXHTTPRequest(env).request("/" + objectId + "/" + "renameFolder",
                     input, RetryStrategy.UNSAFE_TO_RETRY), outputClass);
     }
@@ -26465,7 +26465,7 @@ public final class DXAPI {
      * <p>For more information about this method, see the <a href="https://documentation.dnanexus.com/developer/api/data-containers/projects#api-method-project-xxxx-setproperties">API specification</a>.
      *
      * @param objectId ID of the object to operate on
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      *
      * @return Response object
      *
@@ -26486,7 +26486,7 @@ public final class DXAPI {
      *
      * @param objectId ID of the object to operate on
      * @param inputObject input object (to be JSON serialized to an input hash)
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      *
      * @return Response object
      *
@@ -26499,7 +26499,7 @@ public final class DXAPI {
      */
     public static <T> T projectSetProperties(String objectId, Object inputObject, Class<T> outputClass) {
         JsonNode input = mapper.valueToTree(inputObject);
-        return DXJSON.safeTreeToValue(
+        return DXJSON.safeTreeToValueIgnoreUnknown(
                 new DXHTTPRequest().request("/" + objectId + "/" + "setProperties",
                         input, RetryStrategy.SAFE_TO_RETRY), outputClass);
     }
@@ -26509,7 +26509,7 @@ public final class DXAPI {
      * <p>For more information about this method, see the <a href="https://documentation.dnanexus.com/developer/api/data-containers/projects#api-method-project-xxxx-setproperties">API specification</a>.
      *
      * @param objectId ID of the object to operate on
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      * @param env environment object specifying the auth token and remote server and protocol
      *
      * @return Response object
@@ -26531,7 +26531,7 @@ public final class DXAPI {
      *
      * @param objectId ID of the object to operate on
      * @param inputObject input object (to be JSON serialized to an input hash)
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      * @param env environment object specifying the auth token and remote server and protocol
      *
      * @return Response object
@@ -26545,7 +26545,7 @@ public final class DXAPI {
      */
     public static <T> T projectSetProperties(String objectId, Object inputObject, Class<T> outputClass, DXEnvironment env) {
         JsonNode input = mapper.valueToTree(inputObject);
-        return DXJSON.safeTreeToValue(
+        return DXJSON.safeTreeToValueIgnoreUnknown(
             new DXHTTPRequest(env).request("/" + objectId + "/" + "setProperties",
                     input, RetryStrategy.SAFE_TO_RETRY), outputClass);
     }
@@ -26651,7 +26651,7 @@ public final class DXAPI {
      * <p>For more information about this method, see the <a href="https://documentation.dnanexus.com/developer/api/data-containers/project-permissions-and-sharing#api-method-project-xxxx-transfer">API specification</a>.
      *
      * @param objectId ID of the object to operate on
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      *
      * @return Response object
      *
@@ -26672,7 +26672,7 @@ public final class DXAPI {
      *
      * @param objectId ID of the object to operate on
      * @param inputObject input object (to be JSON serialized to an input hash)
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      *
      * @return Response object
      *
@@ -26685,7 +26685,7 @@ public final class DXAPI {
      */
     public static <T> T projectTransfer(String objectId, Object inputObject, Class<T> outputClass) {
         JsonNode input = mapper.valueToTree(inputObject);
-        return DXJSON.safeTreeToValue(
+        return DXJSON.safeTreeToValueIgnoreUnknown(
                 new DXHTTPRequest().request("/" + objectId + "/" + "transfer",
                         input, RetryStrategy.SAFE_TO_RETRY), outputClass);
     }
@@ -26695,7 +26695,7 @@ public final class DXAPI {
      * <p>For more information about this method, see the <a href="https://documentation.dnanexus.com/developer/api/data-containers/project-permissions-and-sharing#api-method-project-xxxx-transfer">API specification</a>.
      *
      * @param objectId ID of the object to operate on
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      * @param env environment object specifying the auth token and remote server and protocol
      *
      * @return Response object
@@ -26717,7 +26717,7 @@ public final class DXAPI {
      *
      * @param objectId ID of the object to operate on
      * @param inputObject input object (to be JSON serialized to an input hash)
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      * @param env environment object specifying the auth token and remote server and protocol
      *
      * @return Response object
@@ -26731,7 +26731,7 @@ public final class DXAPI {
      */
     public static <T> T projectTransfer(String objectId, Object inputObject, Class<T> outputClass, DXEnvironment env) {
         JsonNode input = mapper.valueToTree(inputObject);
-        return DXJSON.safeTreeToValue(
+        return DXJSON.safeTreeToValueIgnoreUnknown(
             new DXHTTPRequest(env).request("/" + objectId + "/" + "transfer",
                     input, RetryStrategy.SAFE_TO_RETRY), outputClass);
     }
@@ -26837,7 +26837,7 @@ public final class DXAPI {
      * <p>For more information about this method, see the <a href="https://documentation.dnanexus.com/developer/api/data-containers/projects#api-method-project-xxxx-update">API specification</a>.
      *
      * @param objectId ID of the object to operate on
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      *
      * @return Response object
      *
@@ -26858,7 +26858,7 @@ public final class DXAPI {
      *
      * @param objectId ID of the object to operate on
      * @param inputObject input object (to be JSON serialized to an input hash)
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      *
      * @return Response object
      *
@@ -26871,7 +26871,7 @@ public final class DXAPI {
      */
     public static <T> T projectUpdate(String objectId, Object inputObject, Class<T> outputClass) {
         JsonNode input = mapper.valueToTree(inputObject);
-        return DXJSON.safeTreeToValue(
+        return DXJSON.safeTreeToValueIgnoreUnknown(
                 new DXHTTPRequest().request("/" + objectId + "/" + "update",
                         input, RetryStrategy.SAFE_TO_RETRY), outputClass);
     }
@@ -26881,7 +26881,7 @@ public final class DXAPI {
      * <p>For more information about this method, see the <a href="https://documentation.dnanexus.com/developer/api/data-containers/projects#api-method-project-xxxx-update">API specification</a>.
      *
      * @param objectId ID of the object to operate on
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      * @param env environment object specifying the auth token and remote server and protocol
      *
      * @return Response object
@@ -26903,7 +26903,7 @@ public final class DXAPI {
      *
      * @param objectId ID of the object to operate on
      * @param inputObject input object (to be JSON serialized to an input hash)
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      * @param env environment object specifying the auth token and remote server and protocol
      *
      * @return Response object
@@ -26917,7 +26917,7 @@ public final class DXAPI {
      */
     public static <T> T projectUpdate(String objectId, Object inputObject, Class<T> outputClass, DXEnvironment env) {
         JsonNode input = mapper.valueToTree(inputObject);
-        return DXJSON.safeTreeToValue(
+        return DXJSON.safeTreeToValueIgnoreUnknown(
             new DXHTTPRequest(env).request("/" + objectId + "/" + "update",
                     input, RetryStrategy.SAFE_TO_RETRY), outputClass);
     }
@@ -27023,7 +27023,7 @@ public final class DXAPI {
      * <p>For more information about this method, see the <a href="https://documentation.dnanexus.com/developer/api/data-containers/projects#api-method-project-xxxx-updatesponsorship">API specification</a>.
      *
      * @param objectId ID of the object to operate on
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      *
      * @return Response object
      *
@@ -27044,7 +27044,7 @@ public final class DXAPI {
      *
      * @param objectId ID of the object to operate on
      * @param inputObject input object (to be JSON serialized to an input hash)
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      *
      * @return Response object
      *
@@ -27057,7 +27057,7 @@ public final class DXAPI {
      */
     public static <T> T projectUpdateSponsorship(String objectId, Object inputObject, Class<T> outputClass) {
         JsonNode input = mapper.valueToTree(inputObject);
-        return DXJSON.safeTreeToValue(
+        return DXJSON.safeTreeToValueIgnoreUnknown(
                 new DXHTTPRequest().request("/" + objectId + "/" + "updateSponsorship",
                         input, RetryStrategy.SAFE_TO_RETRY), outputClass);
     }
@@ -27067,7 +27067,7 @@ public final class DXAPI {
      * <p>For more information about this method, see the <a href="https://documentation.dnanexus.com/developer/api/data-containers/projects#api-method-project-xxxx-updatesponsorship">API specification</a>.
      *
      * @param objectId ID of the object to operate on
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      * @param env environment object specifying the auth token and remote server and protocol
      *
      * @return Response object
@@ -27089,7 +27089,7 @@ public final class DXAPI {
      *
      * @param objectId ID of the object to operate on
      * @param inputObject input object (to be JSON serialized to an input hash)
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      * @param env environment object specifying the auth token and remote server and protocol
      *
      * @return Response object
@@ -27103,7 +27103,7 @@ public final class DXAPI {
      */
     public static <T> T projectUpdateSponsorship(String objectId, Object inputObject, Class<T> outputClass, DXEnvironment env) {
         JsonNode input = mapper.valueToTree(inputObject);
-        return DXJSON.safeTreeToValue(
+        return DXJSON.safeTreeToValueIgnoreUnknown(
             new DXHTTPRequest(env).request("/" + objectId + "/" + "updateSponsorship",
                     input, RetryStrategy.SAFE_TO_RETRY), outputClass);
     }
@@ -27208,7 +27208,7 @@ public final class DXAPI {
      *
      * <p>For more information about this method, see the <a href="https://documentation.dnanexus.com/developer/api/data-containers/projects#api-method-project-new">API specification</a>.
      *
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      *
      * @return Server response parsed from JSON
      *
@@ -27227,7 +27227,7 @@ public final class DXAPI {
      *
      * <p>For more information about this method, see the <a href="https://documentation.dnanexus.com/developer/api/data-containers/projects#api-method-project-new">API specification</a>.
      *
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      * @param env environment object specifying the auth token and remote server and protocol
      *
      * @return Server response parsed from JSON
@@ -27248,7 +27248,7 @@ public final class DXAPI {
      * <p>For more information about this method, see the <a href="https://documentation.dnanexus.com/developer/api/data-containers/projects#api-method-project-new">API specification</a>.
      *
      * @param inputObject input object (to be JSON serialized to an input hash)
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      *
      * @return Server response parsed from JSON
      *
@@ -27261,7 +27261,7 @@ public final class DXAPI {
      */
     public static <T> T projectNew(Object inputObject, Class<T> outputClass) {
         JsonNode input = mapper.valueToTree(inputObject);
-        return DXJSON.safeTreeToValue(
+        return DXJSON.safeTreeToValueIgnoreUnknown(
                 new DXHTTPRequest().request("/project/new", input, RetryStrategy.UNSAFE_TO_RETRY),
                 outputClass);
     }
@@ -27271,7 +27271,7 @@ public final class DXAPI {
      * <p>For more information about this method, see the <a href="https://documentation.dnanexus.com/developer/api/data-containers/projects#api-method-project-new">API specification</a>.
      *
      * @param inputObject input object (to be JSON serialized to an input hash)
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      * @param env environment object specifying the auth token and remote server and protocol
      *
      * @return Server response parsed from JSON
@@ -27285,7 +27285,7 @@ public final class DXAPI {
      */
     public static <T> T projectNew(Object inputObject, Class<T> outputClass, DXEnvironment env) {
         JsonNode input = mapper.valueToTree(inputObject);
-        return DXJSON.safeTreeToValue(
+        return DXJSON.safeTreeToValueIgnoreUnknown(
                 new DXHTTPRequest(env).request("/project/new", input, RetryStrategy.UNSAFE_TO_RETRY),
                 outputClass);
     }
@@ -27384,7 +27384,7 @@ public final class DXAPI {
      * <p>For more information about this method, see the <a href="https://documentation.dnanexus.com/developer/api/introduction-to-data-object-metadata/tags#api-method-class-xxxx-addtags">API specification</a>.
      *
      * @param objectId ID of the object to operate on
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      *
      * @return Response object
      *
@@ -27405,7 +27405,7 @@ public final class DXAPI {
      *
      * @param objectId ID of the object to operate on
      * @param inputObject input object (to be JSON serialized to an input hash)
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      *
      * @return Response object
      *
@@ -27418,7 +27418,7 @@ public final class DXAPI {
      */
     public static <T> T recordAddTags(String objectId, Object inputObject, Class<T> outputClass) {
         JsonNode input = mapper.valueToTree(inputObject);
-        return DXJSON.safeTreeToValue(
+        return DXJSON.safeTreeToValueIgnoreUnknown(
                 new DXHTTPRequest().request("/" + objectId + "/" + "addTags",
                         input, RetryStrategy.SAFE_TO_RETRY), outputClass);
     }
@@ -27428,7 +27428,7 @@ public final class DXAPI {
      * <p>For more information about this method, see the <a href="https://documentation.dnanexus.com/developer/api/introduction-to-data-object-metadata/tags#api-method-class-xxxx-addtags">API specification</a>.
      *
      * @param objectId ID of the object to operate on
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      * @param env environment object specifying the auth token and remote server and protocol
      *
      * @return Response object
@@ -27450,7 +27450,7 @@ public final class DXAPI {
      *
      * @param objectId ID of the object to operate on
      * @param inputObject input object (to be JSON serialized to an input hash)
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      * @param env environment object specifying the auth token and remote server and protocol
      *
      * @return Response object
@@ -27464,7 +27464,7 @@ public final class DXAPI {
      */
     public static <T> T recordAddTags(String objectId, Object inputObject, Class<T> outputClass, DXEnvironment env) {
         JsonNode input = mapper.valueToTree(inputObject);
-        return DXJSON.safeTreeToValue(
+        return DXJSON.safeTreeToValueIgnoreUnknown(
             new DXHTTPRequest(env).request("/" + objectId + "/" + "addTags",
                     input, RetryStrategy.SAFE_TO_RETRY), outputClass);
     }
@@ -27570,7 +27570,7 @@ public final class DXAPI {
      * <p>For more information about this method, see the <a href="https://documentation.dnanexus.com/developer/api/data-object-lifecycle/types#api-method-class-xxxx-addtypes">API specification</a>.
      *
      * @param objectId ID of the object to operate on
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      *
      * @return Response object
      *
@@ -27591,7 +27591,7 @@ public final class DXAPI {
      *
      * @param objectId ID of the object to operate on
      * @param inputObject input object (to be JSON serialized to an input hash)
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      *
      * @return Response object
      *
@@ -27604,7 +27604,7 @@ public final class DXAPI {
      */
     public static <T> T recordAddTypes(String objectId, Object inputObject, Class<T> outputClass) {
         JsonNode input = mapper.valueToTree(inputObject);
-        return DXJSON.safeTreeToValue(
+        return DXJSON.safeTreeToValueIgnoreUnknown(
                 new DXHTTPRequest().request("/" + objectId + "/" + "addTypes",
                         input, RetryStrategy.SAFE_TO_RETRY), outputClass);
     }
@@ -27614,7 +27614,7 @@ public final class DXAPI {
      * <p>For more information about this method, see the <a href="https://documentation.dnanexus.com/developer/api/data-object-lifecycle/types#api-method-class-xxxx-addtypes">API specification</a>.
      *
      * @param objectId ID of the object to operate on
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      * @param env environment object specifying the auth token and remote server and protocol
      *
      * @return Response object
@@ -27636,7 +27636,7 @@ public final class DXAPI {
      *
      * @param objectId ID of the object to operate on
      * @param inputObject input object (to be JSON serialized to an input hash)
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      * @param env environment object specifying the auth token and remote server and protocol
      *
      * @return Response object
@@ -27650,7 +27650,7 @@ public final class DXAPI {
      */
     public static <T> T recordAddTypes(String objectId, Object inputObject, Class<T> outputClass, DXEnvironment env) {
         JsonNode input = mapper.valueToTree(inputObject);
-        return DXJSON.safeTreeToValue(
+        return DXJSON.safeTreeToValueIgnoreUnknown(
             new DXHTTPRequest(env).request("/" + objectId + "/" + "addTypes",
                     input, RetryStrategy.SAFE_TO_RETRY), outputClass);
     }
@@ -27756,7 +27756,7 @@ public final class DXAPI {
      * <p>For more information about this method, see the <a href="https://documentation.dnanexus.com/developer/api/data-object-lifecycle#api-method-class-xxxx-close">API specification</a>.
      *
      * @param objectId ID of the object to operate on
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      *
      * @return Response object
      *
@@ -27777,7 +27777,7 @@ public final class DXAPI {
      *
      * @param objectId ID of the object to operate on
      * @param inputObject input object (to be JSON serialized to an input hash)
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      *
      * @return Response object
      *
@@ -27790,7 +27790,7 @@ public final class DXAPI {
      */
     public static <T> T recordClose(String objectId, Object inputObject, Class<T> outputClass) {
         JsonNode input = mapper.valueToTree(inputObject);
-        return DXJSON.safeTreeToValue(
+        return DXJSON.safeTreeToValueIgnoreUnknown(
                 new DXHTTPRequest().request("/" + objectId + "/" + "close",
                         input, RetryStrategy.SAFE_TO_RETRY), outputClass);
     }
@@ -27800,7 +27800,7 @@ public final class DXAPI {
      * <p>For more information about this method, see the <a href="https://documentation.dnanexus.com/developer/api/data-object-lifecycle#api-method-class-xxxx-close">API specification</a>.
      *
      * @param objectId ID of the object to operate on
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      * @param env environment object specifying the auth token and remote server and protocol
      *
      * @return Response object
@@ -27822,7 +27822,7 @@ public final class DXAPI {
      *
      * @param objectId ID of the object to operate on
      * @param inputObject input object (to be JSON serialized to an input hash)
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      * @param env environment object specifying the auth token and remote server and protocol
      *
      * @return Response object
@@ -27836,7 +27836,7 @@ public final class DXAPI {
      */
     public static <T> T recordClose(String objectId, Object inputObject, Class<T> outputClass, DXEnvironment env) {
         JsonNode input = mapper.valueToTree(inputObject);
-        return DXJSON.safeTreeToValue(
+        return DXJSON.safeTreeToValueIgnoreUnknown(
             new DXHTTPRequest(env).request("/" + objectId + "/" + "close",
                     input, RetryStrategy.SAFE_TO_RETRY), outputClass);
     }
@@ -27942,7 +27942,7 @@ public final class DXAPI {
      * <p>For more information about this method, see the <a href="https://documentation.dnanexus.com/developer/api/introduction-to-data-object-classes/records#api-method-record-xxxx-describe">API specification</a>.
      *
      * @param objectId ID of the object to operate on
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      *
      * @return Response object
      *
@@ -27963,7 +27963,7 @@ public final class DXAPI {
      *
      * @param objectId ID of the object to operate on
      * @param inputObject input object (to be JSON serialized to an input hash)
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      *
      * @return Response object
      *
@@ -27976,7 +27976,7 @@ public final class DXAPI {
      */
     public static <T> T recordDescribe(String objectId, Object inputObject, Class<T> outputClass) {
         JsonNode input = mapper.valueToTree(inputObject);
-        return DXJSON.safeTreeToValue(
+        return DXJSON.safeTreeToValueIgnoreUnknown(
                 new DXHTTPRequest().request("/" + objectId + "/" + "describe",
                         input, RetryStrategy.SAFE_TO_RETRY), outputClass);
     }
@@ -27986,7 +27986,7 @@ public final class DXAPI {
      * <p>For more information about this method, see the <a href="https://documentation.dnanexus.com/developer/api/introduction-to-data-object-classes/records#api-method-record-xxxx-describe">API specification</a>.
      *
      * @param objectId ID of the object to operate on
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      * @param env environment object specifying the auth token and remote server and protocol
      *
      * @return Response object
@@ -28008,7 +28008,7 @@ public final class DXAPI {
      *
      * @param objectId ID of the object to operate on
      * @param inputObject input object (to be JSON serialized to an input hash)
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      * @param env environment object specifying the auth token and remote server and protocol
      *
      * @return Response object
@@ -28022,7 +28022,7 @@ public final class DXAPI {
      */
     public static <T> T recordDescribe(String objectId, Object inputObject, Class<T> outputClass, DXEnvironment env) {
         JsonNode input = mapper.valueToTree(inputObject);
-        return DXJSON.safeTreeToValue(
+        return DXJSON.safeTreeToValueIgnoreUnknown(
             new DXHTTPRequest(env).request("/" + objectId + "/" + "describe",
                     input, RetryStrategy.SAFE_TO_RETRY), outputClass);
     }
@@ -28128,7 +28128,7 @@ public final class DXAPI {
      * <p>For more information about this method, see the <a href="https://documentation.dnanexus.com/developer/api/data-object-lifecycle/details-and-links#api-method-class-xxxx-getdetails">API specification</a>.
      *
      * @param objectId ID of the object to operate on
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      *
      * @return Response object
      *
@@ -28149,7 +28149,7 @@ public final class DXAPI {
      *
      * @param objectId ID of the object to operate on
      * @param inputObject input object (to be JSON serialized to an input hash)
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      *
      * @return Response object
      *
@@ -28162,7 +28162,7 @@ public final class DXAPI {
      */
     public static <T> T recordGetDetails(String objectId, Object inputObject, Class<T> outputClass) {
         JsonNode input = mapper.valueToTree(inputObject);
-        return DXJSON.safeTreeToValue(
+        return DXJSON.safeTreeToValueIgnoreUnknown(
                 new DXHTTPRequest().request("/" + objectId + "/" + "getDetails",
                         input, RetryStrategy.SAFE_TO_RETRY), outputClass);
     }
@@ -28172,7 +28172,7 @@ public final class DXAPI {
      * <p>For more information about this method, see the <a href="https://documentation.dnanexus.com/developer/api/data-object-lifecycle/details-and-links#api-method-class-xxxx-getdetails">API specification</a>.
      *
      * @param objectId ID of the object to operate on
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      * @param env environment object specifying the auth token and remote server and protocol
      *
      * @return Response object
@@ -28194,7 +28194,7 @@ public final class DXAPI {
      *
      * @param objectId ID of the object to operate on
      * @param inputObject input object (to be JSON serialized to an input hash)
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      * @param env environment object specifying the auth token and remote server and protocol
      *
      * @return Response object
@@ -28208,7 +28208,7 @@ public final class DXAPI {
      */
     public static <T> T recordGetDetails(String objectId, Object inputObject, Class<T> outputClass, DXEnvironment env) {
         JsonNode input = mapper.valueToTree(inputObject);
-        return DXJSON.safeTreeToValue(
+        return DXJSON.safeTreeToValueIgnoreUnknown(
             new DXHTTPRequest(env).request("/" + objectId + "/" + "getDetails",
                     input, RetryStrategy.SAFE_TO_RETRY), outputClass);
     }
@@ -28314,7 +28314,7 @@ public final class DXAPI {
      * <p>For more information about this method, see the <a href="https://documentation.dnanexus.com/developer/api/data-containers/cloning#api-method-class-xxxx-listprojects">API specification</a>.
      *
      * @param objectId ID of the object to operate on
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      *
      * @return Response object
      *
@@ -28335,7 +28335,7 @@ public final class DXAPI {
      *
      * @param objectId ID of the object to operate on
      * @param inputObject input object (to be JSON serialized to an input hash)
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      *
      * @return Response object
      *
@@ -28348,7 +28348,7 @@ public final class DXAPI {
      */
     public static <T> T recordListProjects(String objectId, Object inputObject, Class<T> outputClass) {
         JsonNode input = mapper.valueToTree(inputObject);
-        return DXJSON.safeTreeToValue(
+        return DXJSON.safeTreeToValueIgnoreUnknown(
                 new DXHTTPRequest().request("/" + objectId + "/" + "listProjects",
                         input, RetryStrategy.SAFE_TO_RETRY), outputClass);
     }
@@ -28358,7 +28358,7 @@ public final class DXAPI {
      * <p>For more information about this method, see the <a href="https://documentation.dnanexus.com/developer/api/data-containers/cloning#api-method-class-xxxx-listprojects">API specification</a>.
      *
      * @param objectId ID of the object to operate on
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      * @param env environment object specifying the auth token and remote server and protocol
      *
      * @return Response object
@@ -28380,7 +28380,7 @@ public final class DXAPI {
      *
      * @param objectId ID of the object to operate on
      * @param inputObject input object (to be JSON serialized to an input hash)
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      * @param env environment object specifying the auth token and remote server and protocol
      *
      * @return Response object
@@ -28394,7 +28394,7 @@ public final class DXAPI {
      */
     public static <T> T recordListProjects(String objectId, Object inputObject, Class<T> outputClass, DXEnvironment env) {
         JsonNode input = mapper.valueToTree(inputObject);
-        return DXJSON.safeTreeToValue(
+        return DXJSON.safeTreeToValueIgnoreUnknown(
             new DXHTTPRequest(env).request("/" + objectId + "/" + "listProjects",
                     input, RetryStrategy.SAFE_TO_RETRY), outputClass);
     }
@@ -28500,7 +28500,7 @@ public final class DXAPI {
      * <p>For more information about this method, see the <a href="https://documentation.dnanexus.com/developer/api/introduction-to-data-object-metadata/tags#api-method-class-xxxx-removetags">API specification</a>.
      *
      * @param objectId ID of the object to operate on
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      *
      * @return Response object
      *
@@ -28521,7 +28521,7 @@ public final class DXAPI {
      *
      * @param objectId ID of the object to operate on
      * @param inputObject input object (to be JSON serialized to an input hash)
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      *
      * @return Response object
      *
@@ -28534,7 +28534,7 @@ public final class DXAPI {
      */
     public static <T> T recordRemoveTags(String objectId, Object inputObject, Class<T> outputClass) {
         JsonNode input = mapper.valueToTree(inputObject);
-        return DXJSON.safeTreeToValue(
+        return DXJSON.safeTreeToValueIgnoreUnknown(
                 new DXHTTPRequest().request("/" + objectId + "/" + "removeTags",
                         input, RetryStrategy.SAFE_TO_RETRY), outputClass);
     }
@@ -28544,7 +28544,7 @@ public final class DXAPI {
      * <p>For more information about this method, see the <a href="https://documentation.dnanexus.com/developer/api/introduction-to-data-object-metadata/tags#api-method-class-xxxx-removetags">API specification</a>.
      *
      * @param objectId ID of the object to operate on
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      * @param env environment object specifying the auth token and remote server and protocol
      *
      * @return Response object
@@ -28566,7 +28566,7 @@ public final class DXAPI {
      *
      * @param objectId ID of the object to operate on
      * @param inputObject input object (to be JSON serialized to an input hash)
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      * @param env environment object specifying the auth token and remote server and protocol
      *
      * @return Response object
@@ -28580,7 +28580,7 @@ public final class DXAPI {
      */
     public static <T> T recordRemoveTags(String objectId, Object inputObject, Class<T> outputClass, DXEnvironment env) {
         JsonNode input = mapper.valueToTree(inputObject);
-        return DXJSON.safeTreeToValue(
+        return DXJSON.safeTreeToValueIgnoreUnknown(
             new DXHTTPRequest(env).request("/" + objectId + "/" + "removeTags",
                     input, RetryStrategy.SAFE_TO_RETRY), outputClass);
     }
@@ -28686,7 +28686,7 @@ public final class DXAPI {
      * <p>For more information about this method, see the <a href="https://documentation.dnanexus.com/developer/api/data-object-lifecycle/types#api-method-class-xxxx-removetypes">API specification</a>.
      *
      * @param objectId ID of the object to operate on
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      *
      * @return Response object
      *
@@ -28707,7 +28707,7 @@ public final class DXAPI {
      *
      * @param objectId ID of the object to operate on
      * @param inputObject input object (to be JSON serialized to an input hash)
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      *
      * @return Response object
      *
@@ -28720,7 +28720,7 @@ public final class DXAPI {
      */
     public static <T> T recordRemoveTypes(String objectId, Object inputObject, Class<T> outputClass) {
         JsonNode input = mapper.valueToTree(inputObject);
-        return DXJSON.safeTreeToValue(
+        return DXJSON.safeTreeToValueIgnoreUnknown(
                 new DXHTTPRequest().request("/" + objectId + "/" + "removeTypes",
                         input, RetryStrategy.SAFE_TO_RETRY), outputClass);
     }
@@ -28730,7 +28730,7 @@ public final class DXAPI {
      * <p>For more information about this method, see the <a href="https://documentation.dnanexus.com/developer/api/data-object-lifecycle/types#api-method-class-xxxx-removetypes">API specification</a>.
      *
      * @param objectId ID of the object to operate on
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      * @param env environment object specifying the auth token and remote server and protocol
      *
      * @return Response object
@@ -28752,7 +28752,7 @@ public final class DXAPI {
      *
      * @param objectId ID of the object to operate on
      * @param inputObject input object (to be JSON serialized to an input hash)
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      * @param env environment object specifying the auth token and remote server and protocol
      *
      * @return Response object
@@ -28766,7 +28766,7 @@ public final class DXAPI {
      */
     public static <T> T recordRemoveTypes(String objectId, Object inputObject, Class<T> outputClass, DXEnvironment env) {
         JsonNode input = mapper.valueToTree(inputObject);
-        return DXJSON.safeTreeToValue(
+        return DXJSON.safeTreeToValueIgnoreUnknown(
             new DXHTTPRequest(env).request("/" + objectId + "/" + "removeTypes",
                     input, RetryStrategy.SAFE_TO_RETRY), outputClass);
     }
@@ -28872,7 +28872,7 @@ public final class DXAPI {
      * <p>For more information about this method, see the <a href="https://documentation.dnanexus.com/developer/api/introduction-to-data-object-metadata/name#api-method-class-xxxx-rename">API specification</a>.
      *
      * @param objectId ID of the object to operate on
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      *
      * @return Response object
      *
@@ -28893,7 +28893,7 @@ public final class DXAPI {
      *
      * @param objectId ID of the object to operate on
      * @param inputObject input object (to be JSON serialized to an input hash)
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      *
      * @return Response object
      *
@@ -28906,7 +28906,7 @@ public final class DXAPI {
      */
     public static <T> T recordRename(String objectId, Object inputObject, Class<T> outputClass) {
         JsonNode input = mapper.valueToTree(inputObject);
-        return DXJSON.safeTreeToValue(
+        return DXJSON.safeTreeToValueIgnoreUnknown(
                 new DXHTTPRequest().request("/" + objectId + "/" + "rename",
                         input, RetryStrategy.SAFE_TO_RETRY), outputClass);
     }
@@ -28916,7 +28916,7 @@ public final class DXAPI {
      * <p>For more information about this method, see the <a href="https://documentation.dnanexus.com/developer/api/introduction-to-data-object-metadata/name#api-method-class-xxxx-rename">API specification</a>.
      *
      * @param objectId ID of the object to operate on
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      * @param env environment object specifying the auth token and remote server and protocol
      *
      * @return Response object
@@ -28938,7 +28938,7 @@ public final class DXAPI {
      *
      * @param objectId ID of the object to operate on
      * @param inputObject input object (to be JSON serialized to an input hash)
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      * @param env environment object specifying the auth token and remote server and protocol
      *
      * @return Response object
@@ -28952,7 +28952,7 @@ public final class DXAPI {
      */
     public static <T> T recordRename(String objectId, Object inputObject, Class<T> outputClass, DXEnvironment env) {
         JsonNode input = mapper.valueToTree(inputObject);
-        return DXJSON.safeTreeToValue(
+        return DXJSON.safeTreeToValueIgnoreUnknown(
             new DXHTTPRequest(env).request("/" + objectId + "/" + "rename",
                     input, RetryStrategy.SAFE_TO_RETRY), outputClass);
     }
@@ -29058,7 +29058,7 @@ public final class DXAPI {
      * <p>For more information about this method, see the <a href="https://documentation.dnanexus.com/developer/api/data-object-lifecycle/details-and-links#api-method-class-xxxx-setdetails">API specification</a>.
      *
      * @param objectId ID of the object to operate on
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      *
      * @return Response object
      *
@@ -29079,7 +29079,7 @@ public final class DXAPI {
      *
      * @param objectId ID of the object to operate on
      * @param inputObject input object (to be JSON serialized to an input hash)
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      *
      * @return Response object
      *
@@ -29092,7 +29092,7 @@ public final class DXAPI {
      */
     public static <T> T recordSetDetails(String objectId, Object inputObject, Class<T> outputClass) {
         JsonNode input = mapper.valueToTree(inputObject);
-        return DXJSON.safeTreeToValue(
+        return DXJSON.safeTreeToValueIgnoreUnknown(
                 new DXHTTPRequest().request("/" + objectId + "/" + "setDetails",
                         input, RetryStrategy.SAFE_TO_RETRY), outputClass);
     }
@@ -29102,7 +29102,7 @@ public final class DXAPI {
      * <p>For more information about this method, see the <a href="https://documentation.dnanexus.com/developer/api/data-object-lifecycle/details-and-links#api-method-class-xxxx-setdetails">API specification</a>.
      *
      * @param objectId ID of the object to operate on
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      * @param env environment object specifying the auth token and remote server and protocol
      *
      * @return Response object
@@ -29124,7 +29124,7 @@ public final class DXAPI {
      *
      * @param objectId ID of the object to operate on
      * @param inputObject input object (to be JSON serialized to an input hash)
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      * @param env environment object specifying the auth token and remote server and protocol
      *
      * @return Response object
@@ -29138,7 +29138,7 @@ public final class DXAPI {
      */
     public static <T> T recordSetDetails(String objectId, Object inputObject, Class<T> outputClass, DXEnvironment env) {
         JsonNode input = mapper.valueToTree(inputObject);
-        return DXJSON.safeTreeToValue(
+        return DXJSON.safeTreeToValueIgnoreUnknown(
             new DXHTTPRequest(env).request("/" + objectId + "/" + "setDetails",
                     input, RetryStrategy.SAFE_TO_RETRY), outputClass);
     }
@@ -29244,7 +29244,7 @@ public final class DXAPI {
      * <p>For more information about this method, see the <a href="https://documentation.dnanexus.com/developer/api/introduction-to-data-object-metadata/properties#api-method-class-xxxx-setproperties">API specification</a>.
      *
      * @param objectId ID of the object to operate on
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      *
      * @return Response object
      *
@@ -29265,7 +29265,7 @@ public final class DXAPI {
      *
      * @param objectId ID of the object to operate on
      * @param inputObject input object (to be JSON serialized to an input hash)
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      *
      * @return Response object
      *
@@ -29278,7 +29278,7 @@ public final class DXAPI {
      */
     public static <T> T recordSetProperties(String objectId, Object inputObject, Class<T> outputClass) {
         JsonNode input = mapper.valueToTree(inputObject);
-        return DXJSON.safeTreeToValue(
+        return DXJSON.safeTreeToValueIgnoreUnknown(
                 new DXHTTPRequest().request("/" + objectId + "/" + "setProperties",
                         input, RetryStrategy.SAFE_TO_RETRY), outputClass);
     }
@@ -29288,7 +29288,7 @@ public final class DXAPI {
      * <p>For more information about this method, see the <a href="https://documentation.dnanexus.com/developer/api/introduction-to-data-object-metadata/properties#api-method-class-xxxx-setproperties">API specification</a>.
      *
      * @param objectId ID of the object to operate on
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      * @param env environment object specifying the auth token and remote server and protocol
      *
      * @return Response object
@@ -29310,7 +29310,7 @@ public final class DXAPI {
      *
      * @param objectId ID of the object to operate on
      * @param inputObject input object (to be JSON serialized to an input hash)
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      * @param env environment object specifying the auth token and remote server and protocol
      *
      * @return Response object
@@ -29324,7 +29324,7 @@ public final class DXAPI {
      */
     public static <T> T recordSetProperties(String objectId, Object inputObject, Class<T> outputClass, DXEnvironment env) {
         JsonNode input = mapper.valueToTree(inputObject);
-        return DXJSON.safeTreeToValue(
+        return DXJSON.safeTreeToValueIgnoreUnknown(
             new DXHTTPRequest(env).request("/" + objectId + "/" + "setProperties",
                     input, RetryStrategy.SAFE_TO_RETRY), outputClass);
     }
@@ -29430,7 +29430,7 @@ public final class DXAPI {
      * <p>For more information about this method, see the <a href="https://documentation.dnanexus.com/developer/api/data-object-lifecycle/visibility#api-method-class-xxxx-setvisibility">API specification</a>.
      *
      * @param objectId ID of the object to operate on
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      *
      * @return Response object
      *
@@ -29451,7 +29451,7 @@ public final class DXAPI {
      *
      * @param objectId ID of the object to operate on
      * @param inputObject input object (to be JSON serialized to an input hash)
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      *
      * @return Response object
      *
@@ -29464,7 +29464,7 @@ public final class DXAPI {
      */
     public static <T> T recordSetVisibility(String objectId, Object inputObject, Class<T> outputClass) {
         JsonNode input = mapper.valueToTree(inputObject);
-        return DXJSON.safeTreeToValue(
+        return DXJSON.safeTreeToValueIgnoreUnknown(
                 new DXHTTPRequest().request("/" + objectId + "/" + "setVisibility",
                         input, RetryStrategy.SAFE_TO_RETRY), outputClass);
     }
@@ -29474,7 +29474,7 @@ public final class DXAPI {
      * <p>For more information about this method, see the <a href="https://documentation.dnanexus.com/developer/api/data-object-lifecycle/visibility#api-method-class-xxxx-setvisibility">API specification</a>.
      *
      * @param objectId ID of the object to operate on
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      * @param env environment object specifying the auth token and remote server and protocol
      *
      * @return Response object
@@ -29496,7 +29496,7 @@ public final class DXAPI {
      *
      * @param objectId ID of the object to operate on
      * @param inputObject input object (to be JSON serialized to an input hash)
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      * @param env environment object specifying the auth token and remote server and protocol
      *
      * @return Response object
@@ -29510,7 +29510,7 @@ public final class DXAPI {
      */
     public static <T> T recordSetVisibility(String objectId, Object inputObject, Class<T> outputClass, DXEnvironment env) {
         JsonNode input = mapper.valueToTree(inputObject);
-        return DXJSON.safeTreeToValue(
+        return DXJSON.safeTreeToValueIgnoreUnknown(
             new DXHTTPRequest(env).request("/" + objectId + "/" + "setVisibility",
                     input, RetryStrategy.SAFE_TO_RETRY), outputClass);
     }
@@ -29615,7 +29615,7 @@ public final class DXAPI {
      *
      * <p>For more information about this method, see the <a href="https://documentation.dnanexus.com/developer/api/introduction-to-data-object-classes/records#api-method-record-new">API specification</a>.
      *
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      *
      * @return Server response parsed from JSON
      *
@@ -29634,7 +29634,7 @@ public final class DXAPI {
      *
      * <p>For more information about this method, see the <a href="https://documentation.dnanexus.com/developer/api/introduction-to-data-object-classes/records#api-method-record-new">API specification</a>.
      *
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      * @param env environment object specifying the auth token and remote server and protocol
      *
      * @return Server response parsed from JSON
@@ -29655,7 +29655,7 @@ public final class DXAPI {
      * <p>For more information about this method, see the <a href="https://documentation.dnanexus.com/developer/api/introduction-to-data-object-classes/records#api-method-record-new">API specification</a>.
      *
      * @param inputObject input object (to be JSON serialized to an input hash)
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      *
      * @return Server response parsed from JSON
      *
@@ -29668,7 +29668,7 @@ public final class DXAPI {
      */
     public static <T> T recordNew(Object inputObject, Class<T> outputClass) {
         JsonNode input = Nonce.updateNonce(mapper.valueToTree(inputObject));
-        return DXJSON.safeTreeToValue(
+        return DXJSON.safeTreeToValueIgnoreUnknown(
                 new DXHTTPRequest().request("/record/new", input, RetryStrategy.SAFE_TO_RETRY),
                 outputClass);
     }
@@ -29678,7 +29678,7 @@ public final class DXAPI {
      * <p>For more information about this method, see the <a href="https://documentation.dnanexus.com/developer/api/introduction-to-data-object-classes/records#api-method-record-new">API specification</a>.
      *
      * @param inputObject input object (to be JSON serialized to an input hash)
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      * @param env environment object specifying the auth token and remote server and protocol
      *
      * @return Server response parsed from JSON
@@ -29692,7 +29692,7 @@ public final class DXAPI {
      */
     public static <T> T recordNew(Object inputObject, Class<T> outputClass, DXEnvironment env) {
         JsonNode input = Nonce.updateNonce(mapper.valueToTree(inputObject));
-        return DXJSON.safeTreeToValue(
+        return DXJSON.safeTreeToValueIgnoreUnknown(
                 new DXHTTPRequest(env).request("/record/new", input, RetryStrategy.SAFE_TO_RETRY),
                 outputClass);
     }
@@ -29790,7 +29790,7 @@ public final class DXAPI {
      *
      * <p>For more information about this method, see the <a href="https://documentation.dnanexus.com/developer/api/system-methods#api-method-system-describedataobjects">API specification</a>.
      *
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      *
      * @return Server response parsed from JSON
      *
@@ -29809,7 +29809,7 @@ public final class DXAPI {
      *
      * <p>For more information about this method, see the <a href="https://documentation.dnanexus.com/developer/api/system-methods#api-method-system-describedataobjects">API specification</a>.
      *
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      * @param env environment object specifying the auth token and remote server and protocol
      *
      * @return Server response parsed from JSON
@@ -29830,7 +29830,7 @@ public final class DXAPI {
      * <p>For more information about this method, see the <a href="https://documentation.dnanexus.com/developer/api/system-methods#api-method-system-describedataobjects">API specification</a>.
      *
      * @param inputObject input object (to be JSON serialized to an input hash)
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      *
      * @return Server response parsed from JSON
      *
@@ -29843,7 +29843,7 @@ public final class DXAPI {
      */
     public static <T> T systemDescribeDataObjects(Object inputObject, Class<T> outputClass) {
         JsonNode input = mapper.valueToTree(inputObject);
-        return DXJSON.safeTreeToValue(
+        return DXJSON.safeTreeToValueIgnoreUnknown(
                 new DXHTTPRequest().request("/system/describeDataObjects", input, RetryStrategy.SAFE_TO_RETRY),
                 outputClass);
     }
@@ -29853,7 +29853,7 @@ public final class DXAPI {
      * <p>For more information about this method, see the <a href="https://documentation.dnanexus.com/developer/api/system-methods#api-method-system-describedataobjects">API specification</a>.
      *
      * @param inputObject input object (to be JSON serialized to an input hash)
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      * @param env environment object specifying the auth token and remote server and protocol
      *
      * @return Server response parsed from JSON
@@ -29867,7 +29867,7 @@ public final class DXAPI {
      */
     public static <T> T systemDescribeDataObjects(Object inputObject, Class<T> outputClass, DXEnvironment env) {
         JsonNode input = mapper.valueToTree(inputObject);
-        return DXJSON.safeTreeToValue(
+        return DXJSON.safeTreeToValueIgnoreUnknown(
                 new DXHTTPRequest(env).request("/system/describeDataObjects", input, RetryStrategy.SAFE_TO_RETRY),
                 outputClass);
     }
@@ -29965,7 +29965,7 @@ public final class DXAPI {
      *
      * <p>For more information about this method, see the <a href="https://documentation.dnanexus.com/developer/api/system-methods#api-method-system-describeexecutions">API specification</a>.
      *
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      *
      * @return Server response parsed from JSON
      *
@@ -29984,7 +29984,7 @@ public final class DXAPI {
      *
      * <p>For more information about this method, see the <a href="https://documentation.dnanexus.com/developer/api/system-methods#api-method-system-describeexecutions">API specification</a>.
      *
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      * @param env environment object specifying the auth token and remote server and protocol
      *
      * @return Server response parsed from JSON
@@ -30005,7 +30005,7 @@ public final class DXAPI {
      * <p>For more information about this method, see the <a href="https://documentation.dnanexus.com/developer/api/system-methods#api-method-system-describeexecutions">API specification</a>.
      *
      * @param inputObject input object (to be JSON serialized to an input hash)
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      *
      * @return Server response parsed from JSON
      *
@@ -30018,7 +30018,7 @@ public final class DXAPI {
      */
     public static <T> T systemDescribeExecutions(Object inputObject, Class<T> outputClass) {
         JsonNode input = mapper.valueToTree(inputObject);
-        return DXJSON.safeTreeToValue(
+        return DXJSON.safeTreeToValueIgnoreUnknown(
                 new DXHTTPRequest().request("/system/describeExecutions", input, RetryStrategy.SAFE_TO_RETRY),
                 outputClass);
     }
@@ -30028,7 +30028,7 @@ public final class DXAPI {
      * <p>For more information about this method, see the <a href="https://documentation.dnanexus.com/developer/api/system-methods#api-method-system-describeexecutions">API specification</a>.
      *
      * @param inputObject input object (to be JSON serialized to an input hash)
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      * @param env environment object specifying the auth token and remote server and protocol
      *
      * @return Server response parsed from JSON
@@ -30042,7 +30042,7 @@ public final class DXAPI {
      */
     public static <T> T systemDescribeExecutions(Object inputObject, Class<T> outputClass, DXEnvironment env) {
         JsonNode input = mapper.valueToTree(inputObject);
-        return DXJSON.safeTreeToValue(
+        return DXJSON.safeTreeToValueIgnoreUnknown(
                 new DXHTTPRequest(env).request("/system/describeExecutions", input, RetryStrategy.SAFE_TO_RETRY),
                 outputClass);
     }
@@ -30140,7 +30140,7 @@ public final class DXAPI {
      *
      * <p>For more information about this method, see the <a href="https://documentation.dnanexus.com/developer/api/system-methods#api-method-system-describeprojects">API specification</a>.
      *
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      *
      * @return Server response parsed from JSON
      *
@@ -30159,7 +30159,7 @@ public final class DXAPI {
      *
      * <p>For more information about this method, see the <a href="https://documentation.dnanexus.com/developer/api/system-methods#api-method-system-describeprojects">API specification</a>.
      *
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      * @param env environment object specifying the auth token and remote server and protocol
      *
      * @return Server response parsed from JSON
@@ -30180,7 +30180,7 @@ public final class DXAPI {
      * <p>For more information about this method, see the <a href="https://documentation.dnanexus.com/developer/api/system-methods#api-method-system-describeprojects">API specification</a>.
      *
      * @param inputObject input object (to be JSON serialized to an input hash)
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      *
      * @return Server response parsed from JSON
      *
@@ -30193,7 +30193,7 @@ public final class DXAPI {
      */
     public static <T> T systemDescribeProjects(Object inputObject, Class<T> outputClass) {
         JsonNode input = mapper.valueToTree(inputObject);
-        return DXJSON.safeTreeToValue(
+        return DXJSON.safeTreeToValueIgnoreUnknown(
                 new DXHTTPRequest().request("/system/describeProjects", input, RetryStrategy.SAFE_TO_RETRY),
                 outputClass);
     }
@@ -30203,7 +30203,7 @@ public final class DXAPI {
      * <p>For more information about this method, see the <a href="https://documentation.dnanexus.com/developer/api/system-methods#api-method-system-describeprojects">API specification</a>.
      *
      * @param inputObject input object (to be JSON serialized to an input hash)
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      * @param env environment object specifying the auth token and remote server and protocol
      *
      * @return Server response parsed from JSON
@@ -30217,7 +30217,7 @@ public final class DXAPI {
      */
     public static <T> T systemDescribeProjects(Object inputObject, Class<T> outputClass, DXEnvironment env) {
         JsonNode input = mapper.valueToTree(inputObject);
-        return DXJSON.safeTreeToValue(
+        return DXJSON.safeTreeToValueIgnoreUnknown(
                 new DXHTTPRequest(env).request("/system/describeProjects", input, RetryStrategy.SAFE_TO_RETRY),
                 outputClass);
     }
@@ -30313,7 +30313,7 @@ public final class DXAPI {
     /**
      * Invokes the systemFindAffiliates method with an empty input, deserializing to an object of the specified class.
      *
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      *
      * @return Server response parsed from JSON
      *
@@ -30330,7 +30330,7 @@ public final class DXAPI {
     /**
      * Invokes the systemFindAffiliates method with an empty input using the specified environment, deserializing to an object of the specified class.
      *
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      * @param env environment object specifying the auth token and remote server and protocol
      *
      * @return Server response parsed from JSON
@@ -30349,7 +30349,7 @@ public final class DXAPI {
      * Invokes the systemFindAffiliates method with the specified input, deserializing to an object of the specified class.
      *
      * @param inputObject input object (to be JSON serialized to an input hash)
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      *
      * @return Server response parsed from JSON
      *
@@ -30362,7 +30362,7 @@ public final class DXAPI {
      */
     public static <T> T systemFindAffiliates(Object inputObject, Class<T> outputClass) {
         JsonNode input = mapper.valueToTree(inputObject);
-        return DXJSON.safeTreeToValue(
+        return DXJSON.safeTreeToValueIgnoreUnknown(
                 new DXHTTPRequest().request("/system/findAffiliates", input, RetryStrategy.SAFE_TO_RETRY),
                 outputClass);
     }
@@ -30370,7 +30370,7 @@ public final class DXAPI {
      * Invokes the systemFindAffiliates method with the specified input using the specified environment, deserializing to an object of the specified class.
      *
      * @param inputObject input object (to be JSON serialized to an input hash)
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      * @param env environment object specifying the auth token and remote server and protocol
      *
      * @return Server response parsed from JSON
@@ -30384,7 +30384,7 @@ public final class DXAPI {
      */
     public static <T> T systemFindAffiliates(Object inputObject, Class<T> outputClass, DXEnvironment env) {
         JsonNode input = mapper.valueToTree(inputObject);
-        return DXJSON.safeTreeToValue(
+        return DXJSON.safeTreeToValueIgnoreUnknown(
                 new DXHTTPRequest(env).request("/system/findAffiliates", input, RetryStrategy.SAFE_TO_RETRY),
                 outputClass);
     }
@@ -30474,7 +30474,7 @@ public final class DXAPI {
      *
      * <p>For more information about this method, see the <a href="https://documentation.dnanexus.com/developer/api/search#api-method-system-findapps">API specification</a>.
      *
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      *
      * @return Server response parsed from JSON
      *
@@ -30493,7 +30493,7 @@ public final class DXAPI {
      *
      * <p>For more information about this method, see the <a href="https://documentation.dnanexus.com/developer/api/search#api-method-system-findapps">API specification</a>.
      *
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      * @param env environment object specifying the auth token and remote server and protocol
      *
      * @return Server response parsed from JSON
@@ -30514,7 +30514,7 @@ public final class DXAPI {
      * <p>For more information about this method, see the <a href="https://documentation.dnanexus.com/developer/api/search#api-method-system-findapps">API specification</a>.
      *
      * @param inputObject input object (to be JSON serialized to an input hash)
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      *
      * @return Server response parsed from JSON
      *
@@ -30527,7 +30527,7 @@ public final class DXAPI {
      */
     public static <T> T systemFindApps(Object inputObject, Class<T> outputClass) {
         JsonNode input = mapper.valueToTree(inputObject);
-        return DXJSON.safeTreeToValue(
+        return DXJSON.safeTreeToValueIgnoreUnknown(
                 new DXHTTPRequest().request("/system/findApps", input, RetryStrategy.SAFE_TO_RETRY),
                 outputClass);
     }
@@ -30537,7 +30537,7 @@ public final class DXAPI {
      * <p>For more information about this method, see the <a href="https://documentation.dnanexus.com/developer/api/search#api-method-system-findapps">API specification</a>.
      *
      * @param inputObject input object (to be JSON serialized to an input hash)
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      * @param env environment object specifying the auth token and remote server and protocol
      *
      * @return Server response parsed from JSON
@@ -30551,7 +30551,7 @@ public final class DXAPI {
      */
     public static <T> T systemFindApps(Object inputObject, Class<T> outputClass, DXEnvironment env) {
         JsonNode input = mapper.valueToTree(inputObject);
-        return DXJSON.safeTreeToValue(
+        return DXJSON.safeTreeToValueIgnoreUnknown(
                 new DXHTTPRequest(env).request("/system/findApps", input, RetryStrategy.SAFE_TO_RETRY),
                 outputClass);
     }
@@ -30649,7 +30649,7 @@ public final class DXAPI {
      *
      * <p>For more information about this method, see the <a href="https://documentation.dnanexus.com/developer/api/search#api-method-system-finddataobjects">API specification</a>.
      *
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      *
      * @return Server response parsed from JSON
      *
@@ -30668,7 +30668,7 @@ public final class DXAPI {
      *
      * <p>For more information about this method, see the <a href="https://documentation.dnanexus.com/developer/api/search#api-method-system-finddataobjects">API specification</a>.
      *
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      * @param env environment object specifying the auth token and remote server and protocol
      *
      * @return Server response parsed from JSON
@@ -30689,7 +30689,7 @@ public final class DXAPI {
      * <p>For more information about this method, see the <a href="https://documentation.dnanexus.com/developer/api/search#api-method-system-finddataobjects">API specification</a>.
      *
      * @param inputObject input object (to be JSON serialized to an input hash)
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      *
      * @return Server response parsed from JSON
      *
@@ -30702,7 +30702,7 @@ public final class DXAPI {
      */
     public static <T> T systemFindDataObjects(Object inputObject, Class<T> outputClass) {
         JsonNode input = mapper.valueToTree(inputObject);
-        return DXJSON.safeTreeToValue(
+        return DXJSON.safeTreeToValueIgnoreUnknown(
                 new DXHTTPRequest().request("/system/findDataObjects", input, RetryStrategy.SAFE_TO_RETRY),
                 outputClass);
     }
@@ -30712,7 +30712,7 @@ public final class DXAPI {
      * <p>For more information about this method, see the <a href="https://documentation.dnanexus.com/developer/api/search#api-method-system-finddataobjects">API specification</a>.
      *
      * @param inputObject input object (to be JSON serialized to an input hash)
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      * @param env environment object specifying the auth token and remote server and protocol
      *
      * @return Server response parsed from JSON
@@ -30726,7 +30726,7 @@ public final class DXAPI {
      */
     public static <T> T systemFindDataObjects(Object inputObject, Class<T> outputClass, DXEnvironment env) {
         JsonNode input = mapper.valueToTree(inputObject);
-        return DXJSON.safeTreeToValue(
+        return DXJSON.safeTreeToValueIgnoreUnknown(
                 new DXHTTPRequest(env).request("/system/findDataObjects", input, RetryStrategy.SAFE_TO_RETRY),
                 outputClass);
     }
@@ -30822,7 +30822,7 @@ public final class DXAPI {
     /**
      * Invokes the systemFindGlobalWorkflows method with an empty input, deserializing to an object of the specified class.
      *
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      *
      * @return Server response parsed from JSON
      *
@@ -30839,7 +30839,7 @@ public final class DXAPI {
     /**
      * Invokes the systemFindGlobalWorkflows method with an empty input using the specified environment, deserializing to an object of the specified class.
      *
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      * @param env environment object specifying the auth token and remote server and protocol
      *
      * @return Server response parsed from JSON
@@ -30858,7 +30858,7 @@ public final class DXAPI {
      * Invokes the systemFindGlobalWorkflows method with the specified input, deserializing to an object of the specified class.
      *
      * @param inputObject input object (to be JSON serialized to an input hash)
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      *
      * @return Server response parsed from JSON
      *
@@ -30871,7 +30871,7 @@ public final class DXAPI {
      */
     public static <T> T systemFindGlobalWorkflows(Object inputObject, Class<T> outputClass) {
         JsonNode input = mapper.valueToTree(inputObject);
-        return DXJSON.safeTreeToValue(
+        return DXJSON.safeTreeToValueIgnoreUnknown(
                 new DXHTTPRequest().request("/system/findGlobalWorkflows", input, RetryStrategy.SAFE_TO_RETRY),
                 outputClass);
     }
@@ -30879,7 +30879,7 @@ public final class DXAPI {
      * Invokes the systemFindGlobalWorkflows method with the specified input using the specified environment, deserializing to an object of the specified class.
      *
      * @param inputObject input object (to be JSON serialized to an input hash)
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      * @param env environment object specifying the auth token and remote server and protocol
      *
      * @return Server response parsed from JSON
@@ -30893,7 +30893,7 @@ public final class DXAPI {
      */
     public static <T> T systemFindGlobalWorkflows(Object inputObject, Class<T> outputClass, DXEnvironment env) {
         JsonNode input = mapper.valueToTree(inputObject);
-        return DXJSON.safeTreeToValue(
+        return DXJSON.safeTreeToValueIgnoreUnknown(
                 new DXHTTPRequest(env).request("/system/findGlobalWorkflows", input, RetryStrategy.SAFE_TO_RETRY),
                 outputClass);
     }
@@ -30983,7 +30983,7 @@ public final class DXAPI {
      *
      * <p>For more information about this method, see the <a href="https://documentation.dnanexus.com/developer/api/system-methods#api-method-system-resolvedataobjects">API specification</a>.
      *
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      *
      * @return Server response parsed from JSON
      *
@@ -31002,7 +31002,7 @@ public final class DXAPI {
      *
      * <p>For more information about this method, see the <a href="https://documentation.dnanexus.com/developer/api/system-methods#api-method-system-resolvedataobjects">API specification</a>.
      *
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      * @param env environment object specifying the auth token and remote server and protocol
      *
      * @return Server response parsed from JSON
@@ -31023,7 +31023,7 @@ public final class DXAPI {
      * <p>For more information about this method, see the <a href="https://documentation.dnanexus.com/developer/api/system-methods#api-method-system-resolvedataobjects">API specification</a>.
      *
      * @param inputObject input object (to be JSON serialized to an input hash)
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      *
      * @return Server response parsed from JSON
      *
@@ -31036,7 +31036,7 @@ public final class DXAPI {
      */
     public static <T> T systemResolveDataObjects(Object inputObject, Class<T> outputClass) {
         JsonNode input = mapper.valueToTree(inputObject);
-        return DXJSON.safeTreeToValue(
+        return DXJSON.safeTreeToValueIgnoreUnknown(
                 new DXHTTPRequest().request("/system/resolveDataObjects", input, RetryStrategy.SAFE_TO_RETRY),
                 outputClass);
     }
@@ -31046,7 +31046,7 @@ public final class DXAPI {
      * <p>For more information about this method, see the <a href="https://documentation.dnanexus.com/developer/api/system-methods#api-method-system-resolvedataobjects">API specification</a>.
      *
      * @param inputObject input object (to be JSON serialized to an input hash)
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      * @param env environment object specifying the auth token and remote server and protocol
      *
      * @return Server response parsed from JSON
@@ -31060,7 +31060,7 @@ public final class DXAPI {
      */
     public static <T> T systemResolveDataObjects(Object inputObject, Class<T> outputClass, DXEnvironment env) {
         JsonNode input = mapper.valueToTree(inputObject);
-        return DXJSON.safeTreeToValue(
+        return DXJSON.safeTreeToValueIgnoreUnknown(
                 new DXHTTPRequest(env).request("/system/resolveDataObjects", input, RetryStrategy.SAFE_TO_RETRY),
                 outputClass);
     }
@@ -31158,7 +31158,7 @@ public final class DXAPI {
      *
      * <p>For more information about this method, see the <a href="https://documentation.dnanexus.com/developer/api/search#api-method-system-findexecutions">API specification</a>.
      *
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      *
      * @return Server response parsed from JSON
      *
@@ -31177,7 +31177,7 @@ public final class DXAPI {
      *
      * <p>For more information about this method, see the <a href="https://documentation.dnanexus.com/developer/api/search#api-method-system-findexecutions">API specification</a>.
      *
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      * @param env environment object specifying the auth token and remote server and protocol
      *
      * @return Server response parsed from JSON
@@ -31198,7 +31198,7 @@ public final class DXAPI {
      * <p>For more information about this method, see the <a href="https://documentation.dnanexus.com/developer/api/search#api-method-system-findexecutions">API specification</a>.
      *
      * @param inputObject input object (to be JSON serialized to an input hash)
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      *
      * @return Server response parsed from JSON
      *
@@ -31211,7 +31211,7 @@ public final class DXAPI {
      */
     public static <T> T systemFindExecutions(Object inputObject, Class<T> outputClass) {
         JsonNode input = mapper.valueToTree(inputObject);
-        return DXJSON.safeTreeToValue(
+        return DXJSON.safeTreeToValueIgnoreUnknown(
                 new DXHTTPRequest().request("/system/findExecutions", input, RetryStrategy.SAFE_TO_RETRY),
                 outputClass);
     }
@@ -31221,7 +31221,7 @@ public final class DXAPI {
      * <p>For more information about this method, see the <a href="https://documentation.dnanexus.com/developer/api/search#api-method-system-findexecutions">API specification</a>.
      *
      * @param inputObject input object (to be JSON serialized to an input hash)
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      * @param env environment object specifying the auth token and remote server and protocol
      *
      * @return Server response parsed from JSON
@@ -31235,7 +31235,7 @@ public final class DXAPI {
      */
     public static <T> T systemFindExecutions(Object inputObject, Class<T> outputClass, DXEnvironment env) {
         JsonNode input = mapper.valueToTree(inputObject);
-        return DXJSON.safeTreeToValue(
+        return DXJSON.safeTreeToValueIgnoreUnknown(
                 new DXHTTPRequest(env).request("/system/findExecutions", input, RetryStrategy.SAFE_TO_RETRY),
                 outputClass);
     }
@@ -31333,7 +31333,7 @@ public final class DXAPI {
      *
      * <p>For more information about this method, see the <a href="https://documentation.dnanexus.com/developer/api/search#api-method-system-findanalyses">API specification</a>.
      *
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      *
      * @return Server response parsed from JSON
      *
@@ -31352,7 +31352,7 @@ public final class DXAPI {
      *
      * <p>For more information about this method, see the <a href="https://documentation.dnanexus.com/developer/api/search#api-method-system-findanalyses">API specification</a>.
      *
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      * @param env environment object specifying the auth token and remote server and protocol
      *
      * @return Server response parsed from JSON
@@ -31373,7 +31373,7 @@ public final class DXAPI {
      * <p>For more information about this method, see the <a href="https://documentation.dnanexus.com/developer/api/search#api-method-system-findanalyses">API specification</a>.
      *
      * @param inputObject input object (to be JSON serialized to an input hash)
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      *
      * @return Server response parsed from JSON
      *
@@ -31386,7 +31386,7 @@ public final class DXAPI {
      */
     public static <T> T systemFindAnalyses(Object inputObject, Class<T> outputClass) {
         JsonNode input = mapper.valueToTree(inputObject);
-        return DXJSON.safeTreeToValue(
+        return DXJSON.safeTreeToValueIgnoreUnknown(
                 new DXHTTPRequest().request("/system/findAnalyses", input, RetryStrategy.SAFE_TO_RETRY),
                 outputClass);
     }
@@ -31396,7 +31396,7 @@ public final class DXAPI {
      * <p>For more information about this method, see the <a href="https://documentation.dnanexus.com/developer/api/search#api-method-system-findanalyses">API specification</a>.
      *
      * @param inputObject input object (to be JSON serialized to an input hash)
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      * @param env environment object specifying the auth token and remote server and protocol
      *
      * @return Server response parsed from JSON
@@ -31410,7 +31410,7 @@ public final class DXAPI {
      */
     public static <T> T systemFindAnalyses(Object inputObject, Class<T> outputClass, DXEnvironment env) {
         JsonNode input = mapper.valueToTree(inputObject);
-        return DXJSON.safeTreeToValue(
+        return DXJSON.safeTreeToValueIgnoreUnknown(
                 new DXHTTPRequest(env).request("/system/findAnalyses", input, RetryStrategy.SAFE_TO_RETRY),
                 outputClass);
     }
@@ -31508,7 +31508,7 @@ public final class DXAPI {
      *
      * <p>For more information about this method, see the <a href="https://documentation.dnanexus.com/developer/api/search#api-method-system-finddatabases">API specification</a>.
      *
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      *
      * @return Server response parsed from JSON
      *
@@ -31527,7 +31527,7 @@ public final class DXAPI {
      *
      * <p>For more information about this method, see the <a href="https://documentation.dnanexus.com/developer/api/search#api-method-system-finddatabases">API specification</a>.
      *
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      * @param env environment object specifying the auth token and remote server and protocol
      *
      * @return Server response parsed from JSON
@@ -31548,7 +31548,7 @@ public final class DXAPI {
      * <p>For more information about this method, see the <a href="https://documentation.dnanexus.com/developer/api/search#api-method-system-finddatabases">API specification</a>.
      *
      * @param inputObject input object (to be JSON serialized to an input hash)
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      *
      * @return Server response parsed from JSON
      *
@@ -31561,7 +31561,7 @@ public final class DXAPI {
      */
     public static <T> T systemFindDatabases(Object inputObject, Class<T> outputClass) {
         JsonNode input = mapper.valueToTree(inputObject);
-        return DXJSON.safeTreeToValue(
+        return DXJSON.safeTreeToValueIgnoreUnknown(
                 new DXHTTPRequest().request("/system/findDatabases", input, RetryStrategy.SAFE_TO_RETRY),
                 outputClass);
     }
@@ -31571,7 +31571,7 @@ public final class DXAPI {
      * <p>For more information about this method, see the <a href="https://documentation.dnanexus.com/developer/api/search#api-method-system-finddatabases">API specification</a>.
      *
      * @param inputObject input object (to be JSON serialized to an input hash)
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      * @param env environment object specifying the auth token and remote server and protocol
      *
      * @return Server response parsed from JSON
@@ -31585,7 +31585,7 @@ public final class DXAPI {
      */
     public static <T> T systemFindDatabases(Object inputObject, Class<T> outputClass, DXEnvironment env) {
         JsonNode input = mapper.valueToTree(inputObject);
-        return DXJSON.safeTreeToValue(
+        return DXJSON.safeTreeToValueIgnoreUnknown(
                 new DXHTTPRequest(env).request("/system/findDatabases", input, RetryStrategy.SAFE_TO_RETRY),
                 outputClass);
     }
@@ -31683,7 +31683,7 @@ public final class DXAPI {
      *
      * <p>For more information about this method, see the <a href="https://documentation.dnanexus.com/developer/api/search#api-method-system-findjobs">API specification</a>.
      *
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      *
      * @return Server response parsed from JSON
      *
@@ -31702,7 +31702,7 @@ public final class DXAPI {
      *
      * <p>For more information about this method, see the <a href="https://documentation.dnanexus.com/developer/api/search#api-method-system-findjobs">API specification</a>.
      *
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      * @param env environment object specifying the auth token and remote server and protocol
      *
      * @return Server response parsed from JSON
@@ -31723,7 +31723,7 @@ public final class DXAPI {
      * <p>For more information about this method, see the <a href="https://documentation.dnanexus.com/developer/api/search#api-method-system-findjobs">API specification</a>.
      *
      * @param inputObject input object (to be JSON serialized to an input hash)
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      *
      * @return Server response parsed from JSON
      *
@@ -31736,7 +31736,7 @@ public final class DXAPI {
      */
     public static <T> T systemFindJobs(Object inputObject, Class<T> outputClass) {
         JsonNode input = mapper.valueToTree(inputObject);
-        return DXJSON.safeTreeToValue(
+        return DXJSON.safeTreeToValueIgnoreUnknown(
                 new DXHTTPRequest().request("/system/findJobs", input, RetryStrategy.SAFE_TO_RETRY),
                 outputClass);
     }
@@ -31746,7 +31746,7 @@ public final class DXAPI {
      * <p>For more information about this method, see the <a href="https://documentation.dnanexus.com/developer/api/search#api-method-system-findjobs">API specification</a>.
      *
      * @param inputObject input object (to be JSON serialized to an input hash)
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      * @param env environment object specifying the auth token and remote server and protocol
      *
      * @return Server response parsed from JSON
@@ -31760,7 +31760,7 @@ public final class DXAPI {
      */
     public static <T> T systemFindJobs(Object inputObject, Class<T> outputClass, DXEnvironment env) {
         JsonNode input = mapper.valueToTree(inputObject);
-        return DXJSON.safeTreeToValue(
+        return DXJSON.safeTreeToValueIgnoreUnknown(
                 new DXHTTPRequest(env).request("/system/findJobs", input, RetryStrategy.SAFE_TO_RETRY),
                 outputClass);
     }
@@ -31858,7 +31858,7 @@ public final class DXAPI {
      *
      * <p>For more information about this method, see the <a href="https://documentation.dnanexus.com/developer/api/search#api-method-system-findprojects">API specification</a>.
      *
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      *
      * @return Server response parsed from JSON
      *
@@ -31877,7 +31877,7 @@ public final class DXAPI {
      *
      * <p>For more information about this method, see the <a href="https://documentation.dnanexus.com/developer/api/search#api-method-system-findprojects">API specification</a>.
      *
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      * @param env environment object specifying the auth token and remote server and protocol
      *
      * @return Server response parsed from JSON
@@ -31898,7 +31898,7 @@ public final class DXAPI {
      * <p>For more information about this method, see the <a href="https://documentation.dnanexus.com/developer/api/search#api-method-system-findprojects">API specification</a>.
      *
      * @param inputObject input object (to be JSON serialized to an input hash)
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      *
      * @return Server response parsed from JSON
      *
@@ -31911,7 +31911,7 @@ public final class DXAPI {
      */
     public static <T> T systemFindProjects(Object inputObject, Class<T> outputClass) {
         JsonNode input = mapper.valueToTree(inputObject);
-        return DXJSON.safeTreeToValue(
+        return DXJSON.safeTreeToValueIgnoreUnknown(
                 new DXHTTPRequest().request("/system/findProjects", input, RetryStrategy.SAFE_TO_RETRY),
                 outputClass);
     }
@@ -31921,7 +31921,7 @@ public final class DXAPI {
      * <p>For more information about this method, see the <a href="https://documentation.dnanexus.com/developer/api/search#api-method-system-findprojects">API specification</a>.
      *
      * @param inputObject input object (to be JSON serialized to an input hash)
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      * @param env environment object specifying the auth token and remote server and protocol
      *
      * @return Server response parsed from JSON
@@ -31935,7 +31935,7 @@ public final class DXAPI {
      */
     public static <T> T systemFindProjects(Object inputObject, Class<T> outputClass, DXEnvironment env) {
         JsonNode input = mapper.valueToTree(inputObject);
-        return DXJSON.safeTreeToValue(
+        return DXJSON.safeTreeToValueIgnoreUnknown(
                 new DXHTTPRequest(env).request("/system/findProjects", input, RetryStrategy.SAFE_TO_RETRY),
                 outputClass);
     }
@@ -32031,7 +32031,7 @@ public final class DXAPI {
     /**
      * Invokes the systemFindUsers method with an empty input, deserializing to an object of the specified class.
      *
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      *
      * @return Server response parsed from JSON
      *
@@ -32048,7 +32048,7 @@ public final class DXAPI {
     /**
      * Invokes the systemFindUsers method with an empty input using the specified environment, deserializing to an object of the specified class.
      *
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      * @param env environment object specifying the auth token and remote server and protocol
      *
      * @return Server response parsed from JSON
@@ -32067,7 +32067,7 @@ public final class DXAPI {
      * Invokes the systemFindUsers method with the specified input, deserializing to an object of the specified class.
      *
      * @param inputObject input object (to be JSON serialized to an input hash)
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      *
      * @return Server response parsed from JSON
      *
@@ -32080,7 +32080,7 @@ public final class DXAPI {
      */
     public static <T> T systemFindUsers(Object inputObject, Class<T> outputClass) {
         JsonNode input = mapper.valueToTree(inputObject);
-        return DXJSON.safeTreeToValue(
+        return DXJSON.safeTreeToValueIgnoreUnknown(
                 new DXHTTPRequest().request("/system/findUsers", input, RetryStrategy.SAFE_TO_RETRY),
                 outputClass);
     }
@@ -32088,7 +32088,7 @@ public final class DXAPI {
      * Invokes the systemFindUsers method with the specified input using the specified environment, deserializing to an object of the specified class.
      *
      * @param inputObject input object (to be JSON serialized to an input hash)
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      * @param env environment object specifying the auth token and remote server and protocol
      *
      * @return Server response parsed from JSON
@@ -32102,7 +32102,7 @@ public final class DXAPI {
      */
     public static <T> T systemFindUsers(Object inputObject, Class<T> outputClass, DXEnvironment env) {
         JsonNode input = mapper.valueToTree(inputObject);
-        return DXJSON.safeTreeToValue(
+        return DXJSON.safeTreeToValueIgnoreUnknown(
                 new DXHTTPRequest(env).request("/system/findUsers", input, RetryStrategy.SAFE_TO_RETRY),
                 outputClass);
     }
@@ -32192,7 +32192,7 @@ public final class DXAPI {
      *
      * <p>For more information about this method, see the <a href="https://documentation.dnanexus.com/developer/api/search#api-method-system-findprojectmembers">API specification</a>.
      *
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      *
      * @return Server response parsed from JSON
      *
@@ -32211,7 +32211,7 @@ public final class DXAPI {
      *
      * <p>For more information about this method, see the <a href="https://documentation.dnanexus.com/developer/api/search#api-method-system-findprojectmembers">API specification</a>.
      *
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      * @param env environment object specifying the auth token and remote server and protocol
      *
      * @return Server response parsed from JSON
@@ -32232,7 +32232,7 @@ public final class DXAPI {
      * <p>For more information about this method, see the <a href="https://documentation.dnanexus.com/developer/api/search#api-method-system-findprojectmembers">API specification</a>.
      *
      * @param inputObject input object (to be JSON serialized to an input hash)
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      *
      * @return Server response parsed from JSON
      *
@@ -32245,7 +32245,7 @@ public final class DXAPI {
      */
     public static <T> T systemFindProjectMembers(Object inputObject, Class<T> outputClass) {
         JsonNode input = mapper.valueToTree(inputObject);
-        return DXJSON.safeTreeToValue(
+        return DXJSON.safeTreeToValueIgnoreUnknown(
                 new DXHTTPRequest().request("/system/findProjectMembers", input, RetryStrategy.SAFE_TO_RETRY),
                 outputClass);
     }
@@ -32255,7 +32255,7 @@ public final class DXAPI {
      * <p>For more information about this method, see the <a href="https://documentation.dnanexus.com/developer/api/search#api-method-system-findprojectmembers">API specification</a>.
      *
      * @param inputObject input object (to be JSON serialized to an input hash)
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      * @param env environment object specifying the auth token and remote server and protocol
      *
      * @return Server response parsed from JSON
@@ -32269,7 +32269,7 @@ public final class DXAPI {
      */
     public static <T> T systemFindProjectMembers(Object inputObject, Class<T> outputClass, DXEnvironment env) {
         JsonNode input = mapper.valueToTree(inputObject);
-        return DXJSON.safeTreeToValue(
+        return DXJSON.safeTreeToValueIgnoreUnknown(
                 new DXHTTPRequest(env).request("/system/findProjectMembers", input, RetryStrategy.SAFE_TO_RETRY),
                 outputClass);
     }
@@ -32367,7 +32367,7 @@ public final class DXAPI {
      *
      * <p>For more information about this method, see the <a href="https://documentation.dnanexus.com/developer/api/search#api-method-system-findorgs">API specification</a>.
      *
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      *
      * @return Server response parsed from JSON
      *
@@ -32386,7 +32386,7 @@ public final class DXAPI {
      *
      * <p>For more information about this method, see the <a href="https://documentation.dnanexus.com/developer/api/search#api-method-system-findorgs">API specification</a>.
      *
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      * @param env environment object specifying the auth token and remote server and protocol
      *
      * @return Server response parsed from JSON
@@ -32407,7 +32407,7 @@ public final class DXAPI {
      * <p>For more information about this method, see the <a href="https://documentation.dnanexus.com/developer/api/search#api-method-system-findorgs">API specification</a>.
      *
      * @param inputObject input object (to be JSON serialized to an input hash)
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      *
      * @return Server response parsed from JSON
      *
@@ -32420,7 +32420,7 @@ public final class DXAPI {
      */
     public static <T> T systemFindOrgs(Object inputObject, Class<T> outputClass) {
         JsonNode input = mapper.valueToTree(inputObject);
-        return DXJSON.safeTreeToValue(
+        return DXJSON.safeTreeToValueIgnoreUnknown(
                 new DXHTTPRequest().request("/system/findOrgs", input, RetryStrategy.SAFE_TO_RETRY),
                 outputClass);
     }
@@ -32430,7 +32430,7 @@ public final class DXAPI {
      * <p>For more information about this method, see the <a href="https://documentation.dnanexus.com/developer/api/search#api-method-system-findorgs">API specification</a>.
      *
      * @param inputObject input object (to be JSON serialized to an input hash)
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      * @param env environment object specifying the auth token and remote server and protocol
      *
      * @return Server response parsed from JSON
@@ -32444,7 +32444,7 @@ public final class DXAPI {
      */
     public static <T> T systemFindOrgs(Object inputObject, Class<T> outputClass, DXEnvironment env) {
         JsonNode input = mapper.valueToTree(inputObject);
-        return DXJSON.safeTreeToValue(
+        return DXJSON.safeTreeToValueIgnoreUnknown(
                 new DXHTTPRequest(env).request("/system/findOrgs", input, RetryStrategy.SAFE_TO_RETRY),
                 outputClass);
     }
@@ -32542,7 +32542,7 @@ public final class DXAPI {
      *
      * <p>For more information about this method, see the <a href="https://documentation.dnanexus.com/developer/api/system-methods#api-method-system-generatebatchinputs">API specification</a>.
      *
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      *
      * @return Server response parsed from JSON
      *
@@ -32561,7 +32561,7 @@ public final class DXAPI {
      *
      * <p>For more information about this method, see the <a href="https://documentation.dnanexus.com/developer/api/system-methods#api-method-system-generatebatchinputs">API specification</a>.
      *
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      * @param env environment object specifying the auth token and remote server and protocol
      *
      * @return Server response parsed from JSON
@@ -32582,7 +32582,7 @@ public final class DXAPI {
      * <p>For more information about this method, see the <a href="https://documentation.dnanexus.com/developer/api/system-methods#api-method-system-generatebatchinputs">API specification</a>.
      *
      * @param inputObject input object (to be JSON serialized to an input hash)
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      *
      * @return Server response parsed from JSON
      *
@@ -32595,7 +32595,7 @@ public final class DXAPI {
      */
     public static <T> T systemGenerateBatchInputs(Object inputObject, Class<T> outputClass) {
         JsonNode input = mapper.valueToTree(inputObject);
-        return DXJSON.safeTreeToValue(
+        return DXJSON.safeTreeToValueIgnoreUnknown(
                 new DXHTTPRequest().request("/system/generateBatchInputs", input, RetryStrategy.SAFE_TO_RETRY),
                 outputClass);
     }
@@ -32605,7 +32605,7 @@ public final class DXAPI {
      * <p>For more information about this method, see the <a href="https://documentation.dnanexus.com/developer/api/system-methods#api-method-system-generatebatchinputs">API specification</a>.
      *
      * @param inputObject input object (to be JSON serialized to an input hash)
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      * @param env environment object specifying the auth token and remote server and protocol
      *
      * @return Server response parsed from JSON
@@ -32619,7 +32619,7 @@ public final class DXAPI {
      */
     public static <T> T systemGenerateBatchInputs(Object inputObject, Class<T> outputClass, DXEnvironment env) {
         JsonNode input = mapper.valueToTree(inputObject);
-        return DXJSON.safeTreeToValue(
+        return DXJSON.safeTreeToValueIgnoreUnknown(
                 new DXHTTPRequest(env).request("/system/generateBatchInputs", input, RetryStrategy.SAFE_TO_RETRY),
                 outputClass);
     }
@@ -32715,7 +32715,7 @@ public final class DXAPI {
     /**
      * Invokes the systemGlobalSearch method with an empty input, deserializing to an object of the specified class.
      *
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      *
      * @return Server response parsed from JSON
      *
@@ -32732,7 +32732,7 @@ public final class DXAPI {
     /**
      * Invokes the systemGlobalSearch method with an empty input using the specified environment, deserializing to an object of the specified class.
      *
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      * @param env environment object specifying the auth token and remote server and protocol
      *
      * @return Server response parsed from JSON
@@ -32751,7 +32751,7 @@ public final class DXAPI {
      * Invokes the systemGlobalSearch method with the specified input, deserializing to an object of the specified class.
      *
      * @param inputObject input object (to be JSON serialized to an input hash)
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      *
      * @return Server response parsed from JSON
      *
@@ -32764,7 +32764,7 @@ public final class DXAPI {
      */
     public static <T> T systemGlobalSearch(Object inputObject, Class<T> outputClass) {
         JsonNode input = mapper.valueToTree(inputObject);
-        return DXJSON.safeTreeToValue(
+        return DXJSON.safeTreeToValueIgnoreUnknown(
                 new DXHTTPRequest().request("/system/globalSearch", input, RetryStrategy.SAFE_TO_RETRY),
                 outputClass);
     }
@@ -32772,7 +32772,7 @@ public final class DXAPI {
      * Invokes the systemGlobalSearch method with the specified input using the specified environment, deserializing to an object of the specified class.
      *
      * @param inputObject input object (to be JSON serialized to an input hash)
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      * @param env environment object specifying the auth token and remote server and protocol
      *
      * @return Server response parsed from JSON
@@ -32786,7 +32786,7 @@ public final class DXAPI {
      */
     public static <T> T systemGlobalSearch(Object inputObject, Class<T> outputClass, DXEnvironment env) {
         JsonNode input = mapper.valueToTree(inputObject);
-        return DXJSON.safeTreeToValue(
+        return DXJSON.safeTreeToValueIgnoreUnknown(
                 new DXHTTPRequest(env).request("/system/globalSearch", input, RetryStrategy.SAFE_TO_RETRY),
                 outputClass);
     }
@@ -32874,7 +32874,7 @@ public final class DXAPI {
     /**
      * Invokes the systemGreet method with an empty input, deserializing to an object of the specified class.
      *
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      *
      * @return Server response parsed from JSON
      *
@@ -32891,7 +32891,7 @@ public final class DXAPI {
     /**
      * Invokes the systemGreet method with an empty input using the specified environment, deserializing to an object of the specified class.
      *
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      * @param env environment object specifying the auth token and remote server and protocol
      *
      * @return Server response parsed from JSON
@@ -32910,7 +32910,7 @@ public final class DXAPI {
      * Invokes the systemGreet method with the specified input, deserializing to an object of the specified class.
      *
      * @param inputObject input object (to be JSON serialized to an input hash)
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      *
      * @return Server response parsed from JSON
      *
@@ -32923,7 +32923,7 @@ public final class DXAPI {
      */
     public static <T> T systemGreet(Object inputObject, Class<T> outputClass) {
         JsonNode input = mapper.valueToTree(inputObject);
-        return DXJSON.safeTreeToValue(
+        return DXJSON.safeTreeToValueIgnoreUnknown(
                 new DXHTTPRequest().request("/system/greet", input, RetryStrategy.SAFE_TO_RETRY),
                 outputClass);
     }
@@ -32931,7 +32931,7 @@ public final class DXAPI {
      * Invokes the systemGreet method with the specified input using the specified environment, deserializing to an object of the specified class.
      *
      * @param inputObject input object (to be JSON serialized to an input hash)
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      * @param env environment object specifying the auth token and remote server and protocol
      *
      * @return Server response parsed from JSON
@@ -32945,7 +32945,7 @@ public final class DXAPI {
      */
     public static <T> T systemGreet(Object inputObject, Class<T> outputClass, DXEnvironment env) {
         JsonNode input = mapper.valueToTree(inputObject);
-        return DXJSON.safeTreeToValue(
+        return DXJSON.safeTreeToValueIgnoreUnknown(
                 new DXHTTPRequest(env).request("/system/greet", input, RetryStrategy.SAFE_TO_RETRY),
                 outputClass);
     }
@@ -33033,7 +33033,7 @@ public final class DXAPI {
     /**
      * Invokes the systemHeaders method with an empty input, deserializing to an object of the specified class.
      *
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      *
      * @return Server response parsed from JSON
      *
@@ -33050,7 +33050,7 @@ public final class DXAPI {
     /**
      * Invokes the systemHeaders method with an empty input using the specified environment, deserializing to an object of the specified class.
      *
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      * @param env environment object specifying the auth token and remote server and protocol
      *
      * @return Server response parsed from JSON
@@ -33069,7 +33069,7 @@ public final class DXAPI {
      * Invokes the systemHeaders method with the specified input, deserializing to an object of the specified class.
      *
      * @param inputObject input object (to be JSON serialized to an input hash)
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      *
      * @return Server response parsed from JSON
      *
@@ -33082,7 +33082,7 @@ public final class DXAPI {
      */
     public static <T> T systemHeaders(Object inputObject, Class<T> outputClass) {
         JsonNode input = mapper.valueToTree(inputObject);
-        return DXJSON.safeTreeToValue(
+        return DXJSON.safeTreeToValueIgnoreUnknown(
                 new DXHTTPRequest().request("/system/headers", input, RetryStrategy.SAFE_TO_RETRY),
                 outputClass);
     }
@@ -33090,7 +33090,7 @@ public final class DXAPI {
      * Invokes the systemHeaders method with the specified input using the specified environment, deserializing to an object of the specified class.
      *
      * @param inputObject input object (to be JSON serialized to an input hash)
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      * @param env environment object specifying the auth token and remote server and protocol
      *
      * @return Server response parsed from JSON
@@ -33104,7 +33104,7 @@ public final class DXAPI {
      */
     public static <T> T systemHeaders(Object inputObject, Class<T> outputClass, DXEnvironment env) {
         JsonNode input = mapper.valueToTree(inputObject);
-        return DXJSON.safeTreeToValue(
+        return DXJSON.safeTreeToValueIgnoreUnknown(
                 new DXHTTPRequest(env).request("/system/headers", input, RetryStrategy.SAFE_TO_RETRY),
                 outputClass);
     }
@@ -33192,7 +33192,7 @@ public final class DXAPI {
     /**
      * Invokes the systemShortenURL method with an empty input, deserializing to an object of the specified class.
      *
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      *
      * @return Server response parsed from JSON
      *
@@ -33209,7 +33209,7 @@ public final class DXAPI {
     /**
      * Invokes the systemShortenURL method with an empty input using the specified environment, deserializing to an object of the specified class.
      *
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      * @param env environment object specifying the auth token and remote server and protocol
      *
      * @return Server response parsed from JSON
@@ -33228,7 +33228,7 @@ public final class DXAPI {
      * Invokes the systemShortenURL method with the specified input, deserializing to an object of the specified class.
      *
      * @param inputObject input object (to be JSON serialized to an input hash)
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      *
      * @return Server response parsed from JSON
      *
@@ -33241,7 +33241,7 @@ public final class DXAPI {
      */
     public static <T> T systemShortenURL(Object inputObject, Class<T> outputClass) {
         JsonNode input = mapper.valueToTree(inputObject);
-        return DXJSON.safeTreeToValue(
+        return DXJSON.safeTreeToValueIgnoreUnknown(
                 new DXHTTPRequest().request("/system/shortenURL", input, RetryStrategy.SAFE_TO_RETRY),
                 outputClass);
     }
@@ -33249,7 +33249,7 @@ public final class DXAPI {
      * Invokes the systemShortenURL method with the specified input using the specified environment, deserializing to an object of the specified class.
      *
      * @param inputObject input object (to be JSON serialized to an input hash)
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      * @param env environment object specifying the auth token and remote server and protocol
      *
      * @return Server response parsed from JSON
@@ -33263,7 +33263,7 @@ public final class DXAPI {
      */
     public static <T> T systemShortenURL(Object inputObject, Class<T> outputClass, DXEnvironment env) {
         JsonNode input = mapper.valueToTree(inputObject);
-        return DXJSON.safeTreeToValue(
+        return DXJSON.safeTreeToValueIgnoreUnknown(
                 new DXHTTPRequest(env).request("/system/shortenURL", input, RetryStrategy.SAFE_TO_RETRY),
                 outputClass);
     }
@@ -33353,7 +33353,7 @@ public final class DXAPI {
      *
      * <p>For more information about this method, see the <a href="https://documentation.dnanexus.com/developer/api/system-methods#api-method-system-whoamiwiki.">API specification</a>.
      *
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      *
      * @return Server response parsed from JSON
      *
@@ -33372,7 +33372,7 @@ public final class DXAPI {
      *
      * <p>For more information about this method, see the <a href="https://documentation.dnanexus.com/developer/api/system-methods#api-method-system-whoamiwiki.">API specification</a>.
      *
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      * @param env environment object specifying the auth token and remote server and protocol
      *
      * @return Server response parsed from JSON
@@ -33393,7 +33393,7 @@ public final class DXAPI {
      * <p>For more information about this method, see the <a href="https://documentation.dnanexus.com/developer/api/system-methods#api-method-system-whoamiwiki.">API specification</a>.
      *
      * @param inputObject input object (to be JSON serialized to an input hash)
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      *
      * @return Server response parsed from JSON
      *
@@ -33406,7 +33406,7 @@ public final class DXAPI {
      */
     public static <T> T systemWhoami(Object inputObject, Class<T> outputClass) {
         JsonNode input = mapper.valueToTree(inputObject);
-        return DXJSON.safeTreeToValue(
+        return DXJSON.safeTreeToValueIgnoreUnknown(
                 new DXHTTPRequest().request("/system/whoami", input, RetryStrategy.SAFE_TO_RETRY),
                 outputClass);
     }
@@ -33416,7 +33416,7 @@ public final class DXAPI {
      * <p>For more information about this method, see the <a href="https://documentation.dnanexus.com/developer/api/system-methods#api-method-system-whoamiwiki.">API specification</a>.
      *
      * @param inputObject input object (to be JSON serialized to an input hash)
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      * @param env environment object specifying the auth token and remote server and protocol
      *
      * @return Server response parsed from JSON
@@ -33430,7 +33430,7 @@ public final class DXAPI {
      */
     public static <T> T systemWhoami(Object inputObject, Class<T> outputClass, DXEnvironment env) {
         JsonNode input = mapper.valueToTree(inputObject);
-        return DXJSON.safeTreeToValue(
+        return DXJSON.safeTreeToValueIgnoreUnknown(
                 new DXHTTPRequest(env).request("/system/whoami", input, RetryStrategy.SAFE_TO_RETRY),
                 outputClass);
     }
@@ -33529,7 +33529,7 @@ public final class DXAPI {
      * <p>For more information about this method, see the <a href="https://documentation.dnanexus.com/developer/api/users#api-method-user-xxxx-describe">API specification</a>.
      *
      * @param objectId ID of the object to operate on
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      *
      * @return Response object
      *
@@ -33550,7 +33550,7 @@ public final class DXAPI {
      *
      * @param objectId ID of the object to operate on
      * @param inputObject input object (to be JSON serialized to an input hash)
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      *
      * @return Response object
      *
@@ -33563,7 +33563,7 @@ public final class DXAPI {
      */
     public static <T> T userDescribe(String objectId, Object inputObject, Class<T> outputClass) {
         JsonNode input = mapper.valueToTree(inputObject);
-        return DXJSON.safeTreeToValue(
+        return DXJSON.safeTreeToValueIgnoreUnknown(
                 new DXHTTPRequest().request("/" + objectId + "/" + "describe",
                         input, RetryStrategy.SAFE_TO_RETRY), outputClass);
     }
@@ -33573,7 +33573,7 @@ public final class DXAPI {
      * <p>For more information about this method, see the <a href="https://documentation.dnanexus.com/developer/api/users#api-method-user-xxxx-describe">API specification</a>.
      *
      * @param objectId ID of the object to operate on
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      * @param env environment object specifying the auth token and remote server and protocol
      *
      * @return Response object
@@ -33595,7 +33595,7 @@ public final class DXAPI {
      *
      * @param objectId ID of the object to operate on
      * @param inputObject input object (to be JSON serialized to an input hash)
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      * @param env environment object specifying the auth token and remote server and protocol
      *
      * @return Response object
@@ -33609,7 +33609,7 @@ public final class DXAPI {
      */
     public static <T> T userDescribe(String objectId, Object inputObject, Class<T> outputClass, DXEnvironment env) {
         JsonNode input = mapper.valueToTree(inputObject);
-        return DXJSON.safeTreeToValue(
+        return DXJSON.safeTreeToValueIgnoreUnknown(
             new DXHTTPRequest(env).request("/" + objectId + "/" + "describe",
                     input, RetryStrategy.SAFE_TO_RETRY), outputClass);
     }
@@ -33715,7 +33715,7 @@ public final class DXAPI {
      * <p>For more information about this method, see the <a href="https://documentation.dnanexus.com/developer/api/users#api-method-user-xxxx-update">API specification</a>.
      *
      * @param objectId ID of the object to operate on
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      *
      * @return Response object
      *
@@ -33736,7 +33736,7 @@ public final class DXAPI {
      *
      * @param objectId ID of the object to operate on
      * @param inputObject input object (to be JSON serialized to an input hash)
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      *
      * @return Response object
      *
@@ -33749,7 +33749,7 @@ public final class DXAPI {
      */
     public static <T> T userUpdate(String objectId, Object inputObject, Class<T> outputClass) {
         JsonNode input = mapper.valueToTree(inputObject);
-        return DXJSON.safeTreeToValue(
+        return DXJSON.safeTreeToValueIgnoreUnknown(
                 new DXHTTPRequest().request("/" + objectId + "/" + "update",
                         input, RetryStrategy.UNSAFE_TO_RETRY), outputClass);
     }
@@ -33759,7 +33759,7 @@ public final class DXAPI {
      * <p>For more information about this method, see the <a href="https://documentation.dnanexus.com/developer/api/users#api-method-user-xxxx-update">API specification</a>.
      *
      * @param objectId ID of the object to operate on
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      * @param env environment object specifying the auth token and remote server and protocol
      *
      * @return Response object
@@ -33781,7 +33781,7 @@ public final class DXAPI {
      *
      * @param objectId ID of the object to operate on
      * @param inputObject input object (to be JSON serialized to an input hash)
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      * @param env environment object specifying the auth token and remote server and protocol
      *
      * @return Response object
@@ -33795,7 +33795,7 @@ public final class DXAPI {
      */
     public static <T> T userUpdate(String objectId, Object inputObject, Class<T> outputClass, DXEnvironment env) {
         JsonNode input = mapper.valueToTree(inputObject);
-        return DXJSON.safeTreeToValue(
+        return DXJSON.safeTreeToValueIgnoreUnknown(
             new DXHTTPRequest(env).request("/" + objectId + "/" + "update",
                     input, RetryStrategy.UNSAFE_TO_RETRY), outputClass);
     }
@@ -33901,7 +33901,7 @@ public final class DXAPI {
      * <p>For more information about this method, see the <a href="https://documentation.dnanexus.com/developer/api/running-analyses/workflows-and-analyses#api-method-workflow-xxxx-addstage">API specification</a>.
      *
      * @param objectId ID of the object to operate on
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      *
      * @return Response object
      *
@@ -33922,7 +33922,7 @@ public final class DXAPI {
      *
      * @param objectId ID of the object to operate on
      * @param inputObject input object (to be JSON serialized to an input hash)
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      *
      * @return Response object
      *
@@ -33935,7 +33935,7 @@ public final class DXAPI {
      */
     public static <T> T workflowAddStage(String objectId, Object inputObject, Class<T> outputClass) {
         JsonNode input = mapper.valueToTree(inputObject);
-        return DXJSON.safeTreeToValue(
+        return DXJSON.safeTreeToValueIgnoreUnknown(
                 new DXHTTPRequest().request("/" + objectId + "/" + "addStage",
                         input, RetryStrategy.SAFE_TO_RETRY), outputClass);
     }
@@ -33945,7 +33945,7 @@ public final class DXAPI {
      * <p>For more information about this method, see the <a href="https://documentation.dnanexus.com/developer/api/running-analyses/workflows-and-analyses#api-method-workflow-xxxx-addstage">API specification</a>.
      *
      * @param objectId ID of the object to operate on
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      * @param env environment object specifying the auth token and remote server and protocol
      *
      * @return Response object
@@ -33967,7 +33967,7 @@ public final class DXAPI {
      *
      * @param objectId ID of the object to operate on
      * @param inputObject input object (to be JSON serialized to an input hash)
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      * @param env environment object specifying the auth token and remote server and protocol
      *
      * @return Response object
@@ -33981,7 +33981,7 @@ public final class DXAPI {
      */
     public static <T> T workflowAddStage(String objectId, Object inputObject, Class<T> outputClass, DXEnvironment env) {
         JsonNode input = mapper.valueToTree(inputObject);
-        return DXJSON.safeTreeToValue(
+        return DXJSON.safeTreeToValueIgnoreUnknown(
             new DXHTTPRequest(env).request("/" + objectId + "/" + "addStage",
                     input, RetryStrategy.SAFE_TO_RETRY), outputClass);
     }
@@ -34087,7 +34087,7 @@ public final class DXAPI {
      * <p>For more information about this method, see the <a href="https://documentation.dnanexus.com/developer/api/introduction-to-data-object-metadata/tags#api-method-class-xxxx-addtags">API specification</a>.
      *
      * @param objectId ID of the object to operate on
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      *
      * @return Response object
      *
@@ -34108,7 +34108,7 @@ public final class DXAPI {
      *
      * @param objectId ID of the object to operate on
      * @param inputObject input object (to be JSON serialized to an input hash)
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      *
      * @return Response object
      *
@@ -34121,7 +34121,7 @@ public final class DXAPI {
      */
     public static <T> T workflowAddTags(String objectId, Object inputObject, Class<T> outputClass) {
         JsonNode input = mapper.valueToTree(inputObject);
-        return DXJSON.safeTreeToValue(
+        return DXJSON.safeTreeToValueIgnoreUnknown(
                 new DXHTTPRequest().request("/" + objectId + "/" + "addTags",
                         input, RetryStrategy.SAFE_TO_RETRY), outputClass);
     }
@@ -34131,7 +34131,7 @@ public final class DXAPI {
      * <p>For more information about this method, see the <a href="https://documentation.dnanexus.com/developer/api/introduction-to-data-object-metadata/tags#api-method-class-xxxx-addtags">API specification</a>.
      *
      * @param objectId ID of the object to operate on
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      * @param env environment object specifying the auth token and remote server and protocol
      *
      * @return Response object
@@ -34153,7 +34153,7 @@ public final class DXAPI {
      *
      * @param objectId ID of the object to operate on
      * @param inputObject input object (to be JSON serialized to an input hash)
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      * @param env environment object specifying the auth token and remote server and protocol
      *
      * @return Response object
@@ -34167,7 +34167,7 @@ public final class DXAPI {
      */
     public static <T> T workflowAddTags(String objectId, Object inputObject, Class<T> outputClass, DXEnvironment env) {
         JsonNode input = mapper.valueToTree(inputObject);
-        return DXJSON.safeTreeToValue(
+        return DXJSON.safeTreeToValueIgnoreUnknown(
             new DXHTTPRequest(env).request("/" + objectId + "/" + "addTags",
                     input, RetryStrategy.SAFE_TO_RETRY), outputClass);
     }
@@ -34273,7 +34273,7 @@ public final class DXAPI {
      * <p>For more information about this method, see the <a href="https://documentation.dnanexus.com/developer/api/data-object-lifecycle/types#api-method-class-xxxx-addtypes">API specification</a>.
      *
      * @param objectId ID of the object to operate on
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      *
      * @return Response object
      *
@@ -34294,7 +34294,7 @@ public final class DXAPI {
      *
      * @param objectId ID of the object to operate on
      * @param inputObject input object (to be JSON serialized to an input hash)
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      *
      * @return Response object
      *
@@ -34307,7 +34307,7 @@ public final class DXAPI {
      */
     public static <T> T workflowAddTypes(String objectId, Object inputObject, Class<T> outputClass) {
         JsonNode input = mapper.valueToTree(inputObject);
-        return DXJSON.safeTreeToValue(
+        return DXJSON.safeTreeToValueIgnoreUnknown(
                 new DXHTTPRequest().request("/" + objectId + "/" + "addTypes",
                         input, RetryStrategy.SAFE_TO_RETRY), outputClass);
     }
@@ -34317,7 +34317,7 @@ public final class DXAPI {
      * <p>For more information about this method, see the <a href="https://documentation.dnanexus.com/developer/api/data-object-lifecycle/types#api-method-class-xxxx-addtypes">API specification</a>.
      *
      * @param objectId ID of the object to operate on
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      * @param env environment object specifying the auth token and remote server and protocol
      *
      * @return Response object
@@ -34339,7 +34339,7 @@ public final class DXAPI {
      *
      * @param objectId ID of the object to operate on
      * @param inputObject input object (to be JSON serialized to an input hash)
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      * @param env environment object specifying the auth token and remote server and protocol
      *
      * @return Response object
@@ -34353,7 +34353,7 @@ public final class DXAPI {
      */
     public static <T> T workflowAddTypes(String objectId, Object inputObject, Class<T> outputClass, DXEnvironment env) {
         JsonNode input = mapper.valueToTree(inputObject);
-        return DXJSON.safeTreeToValue(
+        return DXJSON.safeTreeToValueIgnoreUnknown(
             new DXHTTPRequest(env).request("/" + objectId + "/" + "addTypes",
                     input, RetryStrategy.SAFE_TO_RETRY), outputClass);
     }
@@ -34459,7 +34459,7 @@ public final class DXAPI {
      * <p>For more information about this method, see the <a href="https://documentation.dnanexus.com/developer/api/data-object-lifecycle#api-method-class-xxxx-close">API specification</a>.
      *
      * @param objectId ID of the object to operate on
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      *
      * @return Response object
      *
@@ -34480,7 +34480,7 @@ public final class DXAPI {
      *
      * @param objectId ID of the object to operate on
      * @param inputObject input object (to be JSON serialized to an input hash)
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      *
      * @return Response object
      *
@@ -34493,7 +34493,7 @@ public final class DXAPI {
      */
     public static <T> T workflowClose(String objectId, Object inputObject, Class<T> outputClass) {
         JsonNode input = mapper.valueToTree(inputObject);
-        return DXJSON.safeTreeToValue(
+        return DXJSON.safeTreeToValueIgnoreUnknown(
                 new DXHTTPRequest().request("/" + objectId + "/" + "close",
                         input, RetryStrategy.SAFE_TO_RETRY), outputClass);
     }
@@ -34503,7 +34503,7 @@ public final class DXAPI {
      * <p>For more information about this method, see the <a href="https://documentation.dnanexus.com/developer/api/data-object-lifecycle#api-method-class-xxxx-close">API specification</a>.
      *
      * @param objectId ID of the object to operate on
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      * @param env environment object specifying the auth token and remote server and protocol
      *
      * @return Response object
@@ -34525,7 +34525,7 @@ public final class DXAPI {
      *
      * @param objectId ID of the object to operate on
      * @param inputObject input object (to be JSON serialized to an input hash)
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      * @param env environment object specifying the auth token and remote server and protocol
      *
      * @return Response object
@@ -34539,7 +34539,7 @@ public final class DXAPI {
      */
     public static <T> T workflowClose(String objectId, Object inputObject, Class<T> outputClass, DXEnvironment env) {
         JsonNode input = mapper.valueToTree(inputObject);
-        return DXJSON.safeTreeToValue(
+        return DXJSON.safeTreeToValueIgnoreUnknown(
             new DXHTTPRequest(env).request("/" + objectId + "/" + "close",
                     input, RetryStrategy.SAFE_TO_RETRY), outputClass);
     }
@@ -34645,7 +34645,7 @@ public final class DXAPI {
      * <p>For more information about this method, see the <a href="https://documentation.dnanexus.com/developer/api/running-analyses/workflows-and-analyses#api-method-workflow-xxxx-describe">API specification</a>.
      *
      * @param objectId ID of the object to operate on
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      *
      * @return Response object
      *
@@ -34666,7 +34666,7 @@ public final class DXAPI {
      *
      * @param objectId ID of the object to operate on
      * @param inputObject input object (to be JSON serialized to an input hash)
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      *
      * @return Response object
      *
@@ -34679,7 +34679,7 @@ public final class DXAPI {
      */
     public static <T> T workflowDescribe(String objectId, Object inputObject, Class<T> outputClass) {
         JsonNode input = mapper.valueToTree(inputObject);
-        return DXJSON.safeTreeToValue(
+        return DXJSON.safeTreeToValueIgnoreUnknown(
                 new DXHTTPRequest().request("/" + objectId + "/" + "describe",
                         input, RetryStrategy.SAFE_TO_RETRY), outputClass);
     }
@@ -34689,7 +34689,7 @@ public final class DXAPI {
      * <p>For more information about this method, see the <a href="https://documentation.dnanexus.com/developer/api/running-analyses/workflows-and-analyses#api-method-workflow-xxxx-describe">API specification</a>.
      *
      * @param objectId ID of the object to operate on
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      * @param env environment object specifying the auth token and remote server and protocol
      *
      * @return Response object
@@ -34711,7 +34711,7 @@ public final class DXAPI {
      *
      * @param objectId ID of the object to operate on
      * @param inputObject input object (to be JSON serialized to an input hash)
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      * @param env environment object specifying the auth token and remote server and protocol
      *
      * @return Response object
@@ -34725,7 +34725,7 @@ public final class DXAPI {
      */
     public static <T> T workflowDescribe(String objectId, Object inputObject, Class<T> outputClass, DXEnvironment env) {
         JsonNode input = mapper.valueToTree(inputObject);
-        return DXJSON.safeTreeToValue(
+        return DXJSON.safeTreeToValueIgnoreUnknown(
             new DXHTTPRequest(env).request("/" + objectId + "/" + "describe",
                     input, RetryStrategy.SAFE_TO_RETRY), outputClass);
     }
@@ -34831,7 +34831,7 @@ public final class DXAPI {
      * <p>For more information about this method, see the <a href="https://documentation.dnanexus.com/developer/api/running-analyses/workflows-and-analyses#api-method-workflow-xxxx-dryrun">API specification</a>.
      *
      * @param objectId ID of the object to operate on
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      *
      * @return Response object
      *
@@ -34852,7 +34852,7 @@ public final class DXAPI {
      *
      * @param objectId ID of the object to operate on
      * @param inputObject input object (to be JSON serialized to an input hash)
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      *
      * @return Response object
      *
@@ -34865,7 +34865,7 @@ public final class DXAPI {
      */
     public static <T> T workflowDryRun(String objectId, Object inputObject, Class<T> outputClass) {
         JsonNode input = mapper.valueToTree(inputObject);
-        return DXJSON.safeTreeToValue(
+        return DXJSON.safeTreeToValueIgnoreUnknown(
                 new DXHTTPRequest().request("/" + objectId + "/" + "dryRun",
                         input, RetryStrategy.SAFE_TO_RETRY), outputClass);
     }
@@ -34875,7 +34875,7 @@ public final class DXAPI {
      * <p>For more information about this method, see the <a href="https://documentation.dnanexus.com/developer/api/running-analyses/workflows-and-analyses#api-method-workflow-xxxx-dryrun">API specification</a>.
      *
      * @param objectId ID of the object to operate on
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      * @param env environment object specifying the auth token and remote server and protocol
      *
      * @return Response object
@@ -34897,7 +34897,7 @@ public final class DXAPI {
      *
      * @param objectId ID of the object to operate on
      * @param inputObject input object (to be JSON serialized to an input hash)
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      * @param env environment object specifying the auth token and remote server and protocol
      *
      * @return Response object
@@ -34911,7 +34911,7 @@ public final class DXAPI {
      */
     public static <T> T workflowDryRun(String objectId, Object inputObject, Class<T> outputClass, DXEnvironment env) {
         JsonNode input = mapper.valueToTree(inputObject);
-        return DXJSON.safeTreeToValue(
+        return DXJSON.safeTreeToValueIgnoreUnknown(
             new DXHTTPRequest(env).request("/" + objectId + "/" + "dryRun",
                     input, RetryStrategy.SAFE_TO_RETRY), outputClass);
     }
@@ -35017,7 +35017,7 @@ public final class DXAPI {
      * <p>For more information about this method, see the <a href="https://documentation.dnanexus.com/developer/api/data-object-lifecycle/details-and-links#api-method-class-xxxx-getdetails">API specification</a>.
      *
      * @param objectId ID of the object to operate on
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      *
      * @return Response object
      *
@@ -35038,7 +35038,7 @@ public final class DXAPI {
      *
      * @param objectId ID of the object to operate on
      * @param inputObject input object (to be JSON serialized to an input hash)
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      *
      * @return Response object
      *
@@ -35051,7 +35051,7 @@ public final class DXAPI {
      */
     public static <T> T workflowGetDetails(String objectId, Object inputObject, Class<T> outputClass) {
         JsonNode input = mapper.valueToTree(inputObject);
-        return DXJSON.safeTreeToValue(
+        return DXJSON.safeTreeToValueIgnoreUnknown(
                 new DXHTTPRequest().request("/" + objectId + "/" + "getDetails",
                         input, RetryStrategy.SAFE_TO_RETRY), outputClass);
     }
@@ -35061,7 +35061,7 @@ public final class DXAPI {
      * <p>For more information about this method, see the <a href="https://documentation.dnanexus.com/developer/api/data-object-lifecycle/details-and-links#api-method-class-xxxx-getdetails">API specification</a>.
      *
      * @param objectId ID of the object to operate on
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      * @param env environment object specifying the auth token and remote server and protocol
      *
      * @return Response object
@@ -35083,7 +35083,7 @@ public final class DXAPI {
      *
      * @param objectId ID of the object to operate on
      * @param inputObject input object (to be JSON serialized to an input hash)
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      * @param env environment object specifying the auth token and remote server and protocol
      *
      * @return Response object
@@ -35097,7 +35097,7 @@ public final class DXAPI {
      */
     public static <T> T workflowGetDetails(String objectId, Object inputObject, Class<T> outputClass, DXEnvironment env) {
         JsonNode input = mapper.valueToTree(inputObject);
-        return DXJSON.safeTreeToValue(
+        return DXJSON.safeTreeToValueIgnoreUnknown(
             new DXHTTPRequest(env).request("/" + objectId + "/" + "getDetails",
                     input, RetryStrategy.SAFE_TO_RETRY), outputClass);
     }
@@ -35203,7 +35203,7 @@ public final class DXAPI {
      * <p>For more information about this method, see the <a href="https://documentation.dnanexus.com/developer/api/running-analyses/workflows-and-analyses#api-method-workflow-xxxx-isstagecompatible">API specification</a>.
      *
      * @param objectId ID of the object to operate on
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      *
      * @return Response object
      *
@@ -35224,7 +35224,7 @@ public final class DXAPI {
      *
      * @param objectId ID of the object to operate on
      * @param inputObject input object (to be JSON serialized to an input hash)
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      *
      * @return Response object
      *
@@ -35237,7 +35237,7 @@ public final class DXAPI {
      */
     public static <T> T workflowIsStageCompatible(String objectId, Object inputObject, Class<T> outputClass) {
         JsonNode input = mapper.valueToTree(inputObject);
-        return DXJSON.safeTreeToValue(
+        return DXJSON.safeTreeToValueIgnoreUnknown(
                 new DXHTTPRequest().request("/" + objectId + "/" + "isStageCompatible",
                         input, RetryStrategy.SAFE_TO_RETRY), outputClass);
     }
@@ -35247,7 +35247,7 @@ public final class DXAPI {
      * <p>For more information about this method, see the <a href="https://documentation.dnanexus.com/developer/api/running-analyses/workflows-and-analyses#api-method-workflow-xxxx-isstagecompatible">API specification</a>.
      *
      * @param objectId ID of the object to operate on
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      * @param env environment object specifying the auth token and remote server and protocol
      *
      * @return Response object
@@ -35269,7 +35269,7 @@ public final class DXAPI {
      *
      * @param objectId ID of the object to operate on
      * @param inputObject input object (to be JSON serialized to an input hash)
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      * @param env environment object specifying the auth token and remote server and protocol
      *
      * @return Response object
@@ -35283,7 +35283,7 @@ public final class DXAPI {
      */
     public static <T> T workflowIsStageCompatible(String objectId, Object inputObject, Class<T> outputClass, DXEnvironment env) {
         JsonNode input = mapper.valueToTree(inputObject);
-        return DXJSON.safeTreeToValue(
+        return DXJSON.safeTreeToValueIgnoreUnknown(
             new DXHTTPRequest(env).request("/" + objectId + "/" + "isStageCompatible",
                     input, RetryStrategy.SAFE_TO_RETRY), outputClass);
     }
@@ -35389,7 +35389,7 @@ public final class DXAPI {
      * <p>For more information about this method, see the <a href="https://documentation.dnanexus.com/developer/api/data-containers/cloning#api-method-class-xxxx-listprojects">API specification</a>.
      *
      * @param objectId ID of the object to operate on
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      *
      * @return Response object
      *
@@ -35410,7 +35410,7 @@ public final class DXAPI {
      *
      * @param objectId ID of the object to operate on
      * @param inputObject input object (to be JSON serialized to an input hash)
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      *
      * @return Response object
      *
@@ -35423,7 +35423,7 @@ public final class DXAPI {
      */
     public static <T> T workflowListProjects(String objectId, Object inputObject, Class<T> outputClass) {
         JsonNode input = mapper.valueToTree(inputObject);
-        return DXJSON.safeTreeToValue(
+        return DXJSON.safeTreeToValueIgnoreUnknown(
                 new DXHTTPRequest().request("/" + objectId + "/" + "listProjects",
                         input, RetryStrategy.SAFE_TO_RETRY), outputClass);
     }
@@ -35433,7 +35433,7 @@ public final class DXAPI {
      * <p>For more information about this method, see the <a href="https://documentation.dnanexus.com/developer/api/data-containers/cloning#api-method-class-xxxx-listprojects">API specification</a>.
      *
      * @param objectId ID of the object to operate on
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      * @param env environment object specifying the auth token and remote server and protocol
      *
      * @return Response object
@@ -35455,7 +35455,7 @@ public final class DXAPI {
      *
      * @param objectId ID of the object to operate on
      * @param inputObject input object (to be JSON serialized to an input hash)
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      * @param env environment object specifying the auth token and remote server and protocol
      *
      * @return Response object
@@ -35469,7 +35469,7 @@ public final class DXAPI {
      */
     public static <T> T workflowListProjects(String objectId, Object inputObject, Class<T> outputClass, DXEnvironment env) {
         JsonNode input = mapper.valueToTree(inputObject);
-        return DXJSON.safeTreeToValue(
+        return DXJSON.safeTreeToValueIgnoreUnknown(
             new DXHTTPRequest(env).request("/" + objectId + "/" + "listProjects",
                     input, RetryStrategy.SAFE_TO_RETRY), outputClass);
     }
@@ -35575,7 +35575,7 @@ public final class DXAPI {
      * <p>For more information about this method, see the <a href="https://documentation.dnanexus.com/developer/api/running-analyses/workflows-and-analyses#api-method-workflow-xxxx-movestage">API specification</a>.
      *
      * @param objectId ID of the object to operate on
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      *
      * @return Response object
      *
@@ -35596,7 +35596,7 @@ public final class DXAPI {
      *
      * @param objectId ID of the object to operate on
      * @param inputObject input object (to be JSON serialized to an input hash)
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      *
      * @return Response object
      *
@@ -35609,7 +35609,7 @@ public final class DXAPI {
      */
     public static <T> T workflowMoveStage(String objectId, Object inputObject, Class<T> outputClass) {
         JsonNode input = mapper.valueToTree(inputObject);
-        return DXJSON.safeTreeToValue(
+        return DXJSON.safeTreeToValueIgnoreUnknown(
                 new DXHTTPRequest().request("/" + objectId + "/" + "moveStage",
                         input, RetryStrategy.SAFE_TO_RETRY), outputClass);
     }
@@ -35619,7 +35619,7 @@ public final class DXAPI {
      * <p>For more information about this method, see the <a href="https://documentation.dnanexus.com/developer/api/running-analyses/workflows-and-analyses#api-method-workflow-xxxx-movestage">API specification</a>.
      *
      * @param objectId ID of the object to operate on
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      * @param env environment object specifying the auth token and remote server and protocol
      *
      * @return Response object
@@ -35641,7 +35641,7 @@ public final class DXAPI {
      *
      * @param objectId ID of the object to operate on
      * @param inputObject input object (to be JSON serialized to an input hash)
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      * @param env environment object specifying the auth token and remote server and protocol
      *
      * @return Response object
@@ -35655,7 +35655,7 @@ public final class DXAPI {
      */
     public static <T> T workflowMoveStage(String objectId, Object inputObject, Class<T> outputClass, DXEnvironment env) {
         JsonNode input = mapper.valueToTree(inputObject);
-        return DXJSON.safeTreeToValue(
+        return DXJSON.safeTreeToValueIgnoreUnknown(
             new DXHTTPRequest(env).request("/" + objectId + "/" + "moveStage",
                     input, RetryStrategy.SAFE_TO_RETRY), outputClass);
     }
@@ -35761,7 +35761,7 @@ public final class DXAPI {
      * <p>For more information about this method, see the <a href="https://documentation.dnanexus.com/developer/api/running-analyses/workflows-and-analyses#api-method-workflow-xxxx-overwrite">API specification</a>.
      *
      * @param objectId ID of the object to operate on
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      *
      * @return Response object
      *
@@ -35782,7 +35782,7 @@ public final class DXAPI {
      *
      * @param objectId ID of the object to operate on
      * @param inputObject input object (to be JSON serialized to an input hash)
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      *
      * @return Response object
      *
@@ -35795,7 +35795,7 @@ public final class DXAPI {
      */
     public static <T> T workflowOverwrite(String objectId, Object inputObject, Class<T> outputClass) {
         JsonNode input = mapper.valueToTree(inputObject);
-        return DXJSON.safeTreeToValue(
+        return DXJSON.safeTreeToValueIgnoreUnknown(
                 new DXHTTPRequest().request("/" + objectId + "/" + "overwrite",
                         input, RetryStrategy.SAFE_TO_RETRY), outputClass);
     }
@@ -35805,7 +35805,7 @@ public final class DXAPI {
      * <p>For more information about this method, see the <a href="https://documentation.dnanexus.com/developer/api/running-analyses/workflows-and-analyses#api-method-workflow-xxxx-overwrite">API specification</a>.
      *
      * @param objectId ID of the object to operate on
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      * @param env environment object specifying the auth token and remote server and protocol
      *
      * @return Response object
@@ -35827,7 +35827,7 @@ public final class DXAPI {
      *
      * @param objectId ID of the object to operate on
      * @param inputObject input object (to be JSON serialized to an input hash)
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      * @param env environment object specifying the auth token and remote server and protocol
      *
      * @return Response object
@@ -35841,7 +35841,7 @@ public final class DXAPI {
      */
     public static <T> T workflowOverwrite(String objectId, Object inputObject, Class<T> outputClass, DXEnvironment env) {
         JsonNode input = mapper.valueToTree(inputObject);
-        return DXJSON.safeTreeToValue(
+        return DXJSON.safeTreeToValueIgnoreUnknown(
             new DXHTTPRequest(env).request("/" + objectId + "/" + "overwrite",
                     input, RetryStrategy.SAFE_TO_RETRY), outputClass);
     }
@@ -35947,7 +35947,7 @@ public final class DXAPI {
      * <p>For more information about this method, see the <a href="https://documentation.dnanexus.com/developer/api/running-analyses/workflows-and-analyses#api-method-workflow-xxxx-removestage">API specification</a>.
      *
      * @param objectId ID of the object to operate on
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      *
      * @return Response object
      *
@@ -35968,7 +35968,7 @@ public final class DXAPI {
      *
      * @param objectId ID of the object to operate on
      * @param inputObject input object (to be JSON serialized to an input hash)
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      *
      * @return Response object
      *
@@ -35981,7 +35981,7 @@ public final class DXAPI {
      */
     public static <T> T workflowRemoveStage(String objectId, Object inputObject, Class<T> outputClass) {
         JsonNode input = mapper.valueToTree(inputObject);
-        return DXJSON.safeTreeToValue(
+        return DXJSON.safeTreeToValueIgnoreUnknown(
                 new DXHTTPRequest().request("/" + objectId + "/" + "removeStage",
                         input, RetryStrategy.SAFE_TO_RETRY), outputClass);
     }
@@ -35991,7 +35991,7 @@ public final class DXAPI {
      * <p>For more information about this method, see the <a href="https://documentation.dnanexus.com/developer/api/running-analyses/workflows-and-analyses#api-method-workflow-xxxx-removestage">API specification</a>.
      *
      * @param objectId ID of the object to operate on
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      * @param env environment object specifying the auth token and remote server and protocol
      *
      * @return Response object
@@ -36013,7 +36013,7 @@ public final class DXAPI {
      *
      * @param objectId ID of the object to operate on
      * @param inputObject input object (to be JSON serialized to an input hash)
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      * @param env environment object specifying the auth token and remote server and protocol
      *
      * @return Response object
@@ -36027,7 +36027,7 @@ public final class DXAPI {
      */
     public static <T> T workflowRemoveStage(String objectId, Object inputObject, Class<T> outputClass, DXEnvironment env) {
         JsonNode input = mapper.valueToTree(inputObject);
-        return DXJSON.safeTreeToValue(
+        return DXJSON.safeTreeToValueIgnoreUnknown(
             new DXHTTPRequest(env).request("/" + objectId + "/" + "removeStage",
                     input, RetryStrategy.SAFE_TO_RETRY), outputClass);
     }
@@ -36133,7 +36133,7 @@ public final class DXAPI {
      * <p>For more information about this method, see the <a href="https://documentation.dnanexus.com/developer/api/introduction-to-data-object-metadata/tags#api-method-class-xxxx-removetags">API specification</a>.
      *
      * @param objectId ID of the object to operate on
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      *
      * @return Response object
      *
@@ -36154,7 +36154,7 @@ public final class DXAPI {
      *
      * @param objectId ID of the object to operate on
      * @param inputObject input object (to be JSON serialized to an input hash)
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      *
      * @return Response object
      *
@@ -36167,7 +36167,7 @@ public final class DXAPI {
      */
     public static <T> T workflowRemoveTags(String objectId, Object inputObject, Class<T> outputClass) {
         JsonNode input = mapper.valueToTree(inputObject);
-        return DXJSON.safeTreeToValue(
+        return DXJSON.safeTreeToValueIgnoreUnknown(
                 new DXHTTPRequest().request("/" + objectId + "/" + "removeTags",
                         input, RetryStrategy.SAFE_TO_RETRY), outputClass);
     }
@@ -36177,7 +36177,7 @@ public final class DXAPI {
      * <p>For more information about this method, see the <a href="https://documentation.dnanexus.com/developer/api/introduction-to-data-object-metadata/tags#api-method-class-xxxx-removetags">API specification</a>.
      *
      * @param objectId ID of the object to operate on
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      * @param env environment object specifying the auth token and remote server and protocol
      *
      * @return Response object
@@ -36199,7 +36199,7 @@ public final class DXAPI {
      *
      * @param objectId ID of the object to operate on
      * @param inputObject input object (to be JSON serialized to an input hash)
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      * @param env environment object specifying the auth token and remote server and protocol
      *
      * @return Response object
@@ -36213,7 +36213,7 @@ public final class DXAPI {
      */
     public static <T> T workflowRemoveTags(String objectId, Object inputObject, Class<T> outputClass, DXEnvironment env) {
         JsonNode input = mapper.valueToTree(inputObject);
-        return DXJSON.safeTreeToValue(
+        return DXJSON.safeTreeToValueIgnoreUnknown(
             new DXHTTPRequest(env).request("/" + objectId + "/" + "removeTags",
                     input, RetryStrategy.SAFE_TO_RETRY), outputClass);
     }
@@ -36319,7 +36319,7 @@ public final class DXAPI {
      * <p>For more information about this method, see the <a href="https://documentation.dnanexus.com/developer/api/data-object-lifecycle/types#api-method-class-xxxx-removetypes">API specification</a>.
      *
      * @param objectId ID of the object to operate on
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      *
      * @return Response object
      *
@@ -36340,7 +36340,7 @@ public final class DXAPI {
      *
      * @param objectId ID of the object to operate on
      * @param inputObject input object (to be JSON serialized to an input hash)
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      *
      * @return Response object
      *
@@ -36353,7 +36353,7 @@ public final class DXAPI {
      */
     public static <T> T workflowRemoveTypes(String objectId, Object inputObject, Class<T> outputClass) {
         JsonNode input = mapper.valueToTree(inputObject);
-        return DXJSON.safeTreeToValue(
+        return DXJSON.safeTreeToValueIgnoreUnknown(
                 new DXHTTPRequest().request("/" + objectId + "/" + "removeTypes",
                         input, RetryStrategy.SAFE_TO_RETRY), outputClass);
     }
@@ -36363,7 +36363,7 @@ public final class DXAPI {
      * <p>For more information about this method, see the <a href="https://documentation.dnanexus.com/developer/api/data-object-lifecycle/types#api-method-class-xxxx-removetypes">API specification</a>.
      *
      * @param objectId ID of the object to operate on
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      * @param env environment object specifying the auth token and remote server and protocol
      *
      * @return Response object
@@ -36385,7 +36385,7 @@ public final class DXAPI {
      *
      * @param objectId ID of the object to operate on
      * @param inputObject input object (to be JSON serialized to an input hash)
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      * @param env environment object specifying the auth token and remote server and protocol
      *
      * @return Response object
@@ -36399,7 +36399,7 @@ public final class DXAPI {
      */
     public static <T> T workflowRemoveTypes(String objectId, Object inputObject, Class<T> outputClass, DXEnvironment env) {
         JsonNode input = mapper.valueToTree(inputObject);
-        return DXJSON.safeTreeToValue(
+        return DXJSON.safeTreeToValueIgnoreUnknown(
             new DXHTTPRequest(env).request("/" + objectId + "/" + "removeTypes",
                     input, RetryStrategy.SAFE_TO_RETRY), outputClass);
     }
@@ -36505,7 +36505,7 @@ public final class DXAPI {
      * <p>For more information about this method, see the <a href="https://documentation.dnanexus.com/developer/api/introduction-to-data-object-metadata/name#api-method-class-xxxx-rename">API specification</a>.
      *
      * @param objectId ID of the object to operate on
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      *
      * @return Response object
      *
@@ -36526,7 +36526,7 @@ public final class DXAPI {
      *
      * @param objectId ID of the object to operate on
      * @param inputObject input object (to be JSON serialized to an input hash)
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      *
      * @return Response object
      *
@@ -36539,7 +36539,7 @@ public final class DXAPI {
      */
     public static <T> T workflowRename(String objectId, Object inputObject, Class<T> outputClass) {
         JsonNode input = mapper.valueToTree(inputObject);
-        return DXJSON.safeTreeToValue(
+        return DXJSON.safeTreeToValueIgnoreUnknown(
                 new DXHTTPRequest().request("/" + objectId + "/" + "rename",
                         input, RetryStrategy.SAFE_TO_RETRY), outputClass);
     }
@@ -36549,7 +36549,7 @@ public final class DXAPI {
      * <p>For more information about this method, see the <a href="https://documentation.dnanexus.com/developer/api/introduction-to-data-object-metadata/name#api-method-class-xxxx-rename">API specification</a>.
      *
      * @param objectId ID of the object to operate on
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      * @param env environment object specifying the auth token and remote server and protocol
      *
      * @return Response object
@@ -36571,7 +36571,7 @@ public final class DXAPI {
      *
      * @param objectId ID of the object to operate on
      * @param inputObject input object (to be JSON serialized to an input hash)
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      * @param env environment object specifying the auth token and remote server and protocol
      *
      * @return Response object
@@ -36585,7 +36585,7 @@ public final class DXAPI {
      */
     public static <T> T workflowRename(String objectId, Object inputObject, Class<T> outputClass, DXEnvironment env) {
         JsonNode input = mapper.valueToTree(inputObject);
-        return DXJSON.safeTreeToValue(
+        return DXJSON.safeTreeToValueIgnoreUnknown(
             new DXHTTPRequest(env).request("/" + objectId + "/" + "rename",
                     input, RetryStrategy.SAFE_TO_RETRY), outputClass);
     }
@@ -36691,7 +36691,7 @@ public final class DXAPI {
      * <p>For more information about this method, see the <a href="https://documentation.dnanexus.com/developer/api/running-analyses/workflows-and-analyses#api-method-workflow-xxxx-run">API specification</a>.
      *
      * @param objectId ID of the object to operate on
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      *
      * @return Response object
      *
@@ -36712,7 +36712,7 @@ public final class DXAPI {
      *
      * @param objectId ID of the object to operate on
      * @param inputObject input object (to be JSON serialized to an input hash)
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      *
      * @return Response object
      *
@@ -36725,7 +36725,7 @@ public final class DXAPI {
      */
     public static <T> T workflowRun(String objectId, Object inputObject, Class<T> outputClass) {
         JsonNode input = Nonce.updateNonce(mapper.valueToTree(inputObject));
-        return DXJSON.safeTreeToValue(
+        return DXJSON.safeTreeToValueIgnoreUnknown(
                 new DXHTTPRequest().request("/" + objectId + "/" + "run",
                         input, RetryStrategy.SAFE_TO_RETRY), outputClass);
     }
@@ -36735,7 +36735,7 @@ public final class DXAPI {
      * <p>For more information about this method, see the <a href="https://documentation.dnanexus.com/developer/api/running-analyses/workflows-and-analyses#api-method-workflow-xxxx-run">API specification</a>.
      *
      * @param objectId ID of the object to operate on
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      * @param env environment object specifying the auth token and remote server and protocol
      *
      * @return Response object
@@ -36757,7 +36757,7 @@ public final class DXAPI {
      *
      * @param objectId ID of the object to operate on
      * @param inputObject input object (to be JSON serialized to an input hash)
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      * @param env environment object specifying the auth token and remote server and protocol
      *
      * @return Response object
@@ -36771,7 +36771,7 @@ public final class DXAPI {
      */
     public static <T> T workflowRun(String objectId, Object inputObject, Class<T> outputClass, DXEnvironment env) {
         JsonNode input = Nonce.updateNonce(mapper.valueToTree(inputObject));
-        return DXJSON.safeTreeToValue(
+        return DXJSON.safeTreeToValueIgnoreUnknown(
             new DXHTTPRequest(env).request("/" + objectId + "/" + "run",
                     input, RetryStrategy.SAFE_TO_RETRY), outputClass);
     }
@@ -36877,7 +36877,7 @@ public final class DXAPI {
      * <p>For more information about this method, see the <a href="https://documentation.dnanexus.com/developer/api/running-analyses/workflows-and-analyses#api-method-workflow-xxxx-validatebatch">API specification</a>.
      *
      * @param objectId ID of the object to operate on
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      *
      * @return Response object
      *
@@ -36898,7 +36898,7 @@ public final class DXAPI {
      *
      * @param objectId ID of the object to operate on
      * @param inputObject input object (to be JSON serialized to an input hash)
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      *
      * @return Response object
      *
@@ -36911,7 +36911,7 @@ public final class DXAPI {
      */
     public static <T> T workflowValidateBatch(String objectId, Object inputObject, Class<T> outputClass) {
         JsonNode input = mapper.valueToTree(inputObject);
-        return DXJSON.safeTreeToValue(
+        return DXJSON.safeTreeToValueIgnoreUnknown(
                 new DXHTTPRequest().request("/" + objectId + "/" + "validateBatch",
                         input, RetryStrategy.SAFE_TO_RETRY), outputClass);
     }
@@ -36921,7 +36921,7 @@ public final class DXAPI {
      * <p>For more information about this method, see the <a href="https://documentation.dnanexus.com/developer/api/running-analyses/workflows-and-analyses#api-method-workflow-xxxx-validatebatch">API specification</a>.
      *
      * @param objectId ID of the object to operate on
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      * @param env environment object specifying the auth token and remote server and protocol
      *
      * @return Response object
@@ -36943,7 +36943,7 @@ public final class DXAPI {
      *
      * @param objectId ID of the object to operate on
      * @param inputObject input object (to be JSON serialized to an input hash)
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      * @param env environment object specifying the auth token and remote server and protocol
      *
      * @return Response object
@@ -36957,7 +36957,7 @@ public final class DXAPI {
      */
     public static <T> T workflowValidateBatch(String objectId, Object inputObject, Class<T> outputClass, DXEnvironment env) {
         JsonNode input = mapper.valueToTree(inputObject);
-        return DXJSON.safeTreeToValue(
+        return DXJSON.safeTreeToValueIgnoreUnknown(
             new DXHTTPRequest(env).request("/" + objectId + "/" + "validateBatch",
                     input, RetryStrategy.SAFE_TO_RETRY), outputClass);
     }
@@ -37063,7 +37063,7 @@ public final class DXAPI {
      * <p>For more information about this method, see the <a href="https://documentation.dnanexus.com/developer/api/data-object-lifecycle/details-and-links#api-method-class-xxxx-setdetails">API specification</a>.
      *
      * @param objectId ID of the object to operate on
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      *
      * @return Response object
      *
@@ -37084,7 +37084,7 @@ public final class DXAPI {
      *
      * @param objectId ID of the object to operate on
      * @param inputObject input object (to be JSON serialized to an input hash)
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      *
      * @return Response object
      *
@@ -37097,7 +37097,7 @@ public final class DXAPI {
      */
     public static <T> T workflowSetDetails(String objectId, Object inputObject, Class<T> outputClass) {
         JsonNode input = mapper.valueToTree(inputObject);
-        return DXJSON.safeTreeToValue(
+        return DXJSON.safeTreeToValueIgnoreUnknown(
                 new DXHTTPRequest().request("/" + objectId + "/" + "setDetails",
                         input, RetryStrategy.SAFE_TO_RETRY), outputClass);
     }
@@ -37107,7 +37107,7 @@ public final class DXAPI {
      * <p>For more information about this method, see the <a href="https://documentation.dnanexus.com/developer/api/data-object-lifecycle/details-and-links#api-method-class-xxxx-setdetails">API specification</a>.
      *
      * @param objectId ID of the object to operate on
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      * @param env environment object specifying the auth token and remote server and protocol
      *
      * @return Response object
@@ -37129,7 +37129,7 @@ public final class DXAPI {
      *
      * @param objectId ID of the object to operate on
      * @param inputObject input object (to be JSON serialized to an input hash)
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      * @param env environment object specifying the auth token and remote server and protocol
      *
      * @return Response object
@@ -37143,7 +37143,7 @@ public final class DXAPI {
      */
     public static <T> T workflowSetDetails(String objectId, Object inputObject, Class<T> outputClass, DXEnvironment env) {
         JsonNode input = mapper.valueToTree(inputObject);
-        return DXJSON.safeTreeToValue(
+        return DXJSON.safeTreeToValueIgnoreUnknown(
             new DXHTTPRequest(env).request("/" + objectId + "/" + "setDetails",
                     input, RetryStrategy.SAFE_TO_RETRY), outputClass);
     }
@@ -37249,7 +37249,7 @@ public final class DXAPI {
      * <p>For more information about this method, see the <a href="https://documentation.dnanexus.com/developer/api/introduction-to-data-object-metadata/properties#api-method-class-xxxx-setproperties">API specification</a>.
      *
      * @param objectId ID of the object to operate on
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      *
      * @return Response object
      *
@@ -37270,7 +37270,7 @@ public final class DXAPI {
      *
      * @param objectId ID of the object to operate on
      * @param inputObject input object (to be JSON serialized to an input hash)
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      *
      * @return Response object
      *
@@ -37283,7 +37283,7 @@ public final class DXAPI {
      */
     public static <T> T workflowSetProperties(String objectId, Object inputObject, Class<T> outputClass) {
         JsonNode input = mapper.valueToTree(inputObject);
-        return DXJSON.safeTreeToValue(
+        return DXJSON.safeTreeToValueIgnoreUnknown(
                 new DXHTTPRequest().request("/" + objectId + "/" + "setProperties",
                         input, RetryStrategy.SAFE_TO_RETRY), outputClass);
     }
@@ -37293,7 +37293,7 @@ public final class DXAPI {
      * <p>For more information about this method, see the <a href="https://documentation.dnanexus.com/developer/api/introduction-to-data-object-metadata/properties#api-method-class-xxxx-setproperties">API specification</a>.
      *
      * @param objectId ID of the object to operate on
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      * @param env environment object specifying the auth token and remote server and protocol
      *
      * @return Response object
@@ -37315,7 +37315,7 @@ public final class DXAPI {
      *
      * @param objectId ID of the object to operate on
      * @param inputObject input object (to be JSON serialized to an input hash)
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      * @param env environment object specifying the auth token and remote server and protocol
      *
      * @return Response object
@@ -37329,7 +37329,7 @@ public final class DXAPI {
      */
     public static <T> T workflowSetProperties(String objectId, Object inputObject, Class<T> outputClass, DXEnvironment env) {
         JsonNode input = mapper.valueToTree(inputObject);
-        return DXJSON.safeTreeToValue(
+        return DXJSON.safeTreeToValueIgnoreUnknown(
             new DXHTTPRequest(env).request("/" + objectId + "/" + "setProperties",
                     input, RetryStrategy.SAFE_TO_RETRY), outputClass);
     }
@@ -37435,7 +37435,7 @@ public final class DXAPI {
      * <p>For more information about this method, see the <a href="https://documentation.dnanexus.com/developer/api/data-object-lifecycle/visibility#api-method-class-xxxx-setvisibility">API specification</a>.
      *
      * @param objectId ID of the object to operate on
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      *
      * @return Response object
      *
@@ -37456,7 +37456,7 @@ public final class DXAPI {
      *
      * @param objectId ID of the object to operate on
      * @param inputObject input object (to be JSON serialized to an input hash)
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      *
      * @return Response object
      *
@@ -37469,7 +37469,7 @@ public final class DXAPI {
      */
     public static <T> T workflowSetVisibility(String objectId, Object inputObject, Class<T> outputClass) {
         JsonNode input = mapper.valueToTree(inputObject);
-        return DXJSON.safeTreeToValue(
+        return DXJSON.safeTreeToValueIgnoreUnknown(
                 new DXHTTPRequest().request("/" + objectId + "/" + "setVisibility",
                         input, RetryStrategy.SAFE_TO_RETRY), outputClass);
     }
@@ -37479,7 +37479,7 @@ public final class DXAPI {
      * <p>For more information about this method, see the <a href="https://documentation.dnanexus.com/developer/api/data-object-lifecycle/visibility#api-method-class-xxxx-setvisibility">API specification</a>.
      *
      * @param objectId ID of the object to operate on
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      * @param env environment object specifying the auth token and remote server and protocol
      *
      * @return Response object
@@ -37501,7 +37501,7 @@ public final class DXAPI {
      *
      * @param objectId ID of the object to operate on
      * @param inputObject input object (to be JSON serialized to an input hash)
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      * @param env environment object specifying the auth token and remote server and protocol
      *
      * @return Response object
@@ -37515,7 +37515,7 @@ public final class DXAPI {
      */
     public static <T> T workflowSetVisibility(String objectId, Object inputObject, Class<T> outputClass, DXEnvironment env) {
         JsonNode input = mapper.valueToTree(inputObject);
-        return DXJSON.safeTreeToValue(
+        return DXJSON.safeTreeToValueIgnoreUnknown(
             new DXHTTPRequest(env).request("/" + objectId + "/" + "setVisibility",
                     input, RetryStrategy.SAFE_TO_RETRY), outputClass);
     }
@@ -37621,7 +37621,7 @@ public final class DXAPI {
      * <p>For more information about this method, see the <a href="https://documentation.dnanexus.com/developer/api/running-analyses/workflows-and-analyses#api-method-workflow-xxxx-update">API specification</a>.
      *
      * @param objectId ID of the object to operate on
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      *
      * @return Response object
      *
@@ -37642,7 +37642,7 @@ public final class DXAPI {
      *
      * @param objectId ID of the object to operate on
      * @param inputObject input object (to be JSON serialized to an input hash)
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      *
      * @return Response object
      *
@@ -37655,7 +37655,7 @@ public final class DXAPI {
      */
     public static <T> T workflowUpdate(String objectId, Object inputObject, Class<T> outputClass) {
         JsonNode input = mapper.valueToTree(inputObject);
-        return DXJSON.safeTreeToValue(
+        return DXJSON.safeTreeToValueIgnoreUnknown(
                 new DXHTTPRequest().request("/" + objectId + "/" + "update",
                         input, RetryStrategy.SAFE_TO_RETRY), outputClass);
     }
@@ -37665,7 +37665,7 @@ public final class DXAPI {
      * <p>For more information about this method, see the <a href="https://documentation.dnanexus.com/developer/api/running-analyses/workflows-and-analyses#api-method-workflow-xxxx-update">API specification</a>.
      *
      * @param objectId ID of the object to operate on
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      * @param env environment object specifying the auth token and remote server and protocol
      *
      * @return Response object
@@ -37687,7 +37687,7 @@ public final class DXAPI {
      *
      * @param objectId ID of the object to operate on
      * @param inputObject input object (to be JSON serialized to an input hash)
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      * @param env environment object specifying the auth token and remote server and protocol
      *
      * @return Response object
@@ -37701,7 +37701,7 @@ public final class DXAPI {
      */
     public static <T> T workflowUpdate(String objectId, Object inputObject, Class<T> outputClass, DXEnvironment env) {
         JsonNode input = mapper.valueToTree(inputObject);
-        return DXJSON.safeTreeToValue(
+        return DXJSON.safeTreeToValueIgnoreUnknown(
             new DXHTTPRequest(env).request("/" + objectId + "/" + "update",
                     input, RetryStrategy.SAFE_TO_RETRY), outputClass);
     }
@@ -37807,7 +37807,7 @@ public final class DXAPI {
      * <p>For more information about this method, see the <a href="https://documentation.dnanexus.com/developer/api/running-analyses/workflows-and-analyses#api-method-workflow-xxxx-updatestageexecutable">API specification</a>.
      *
      * @param objectId ID of the object to operate on
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      *
      * @return Response object
      *
@@ -37828,7 +37828,7 @@ public final class DXAPI {
      *
      * @param objectId ID of the object to operate on
      * @param inputObject input object (to be JSON serialized to an input hash)
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      *
      * @return Response object
      *
@@ -37841,7 +37841,7 @@ public final class DXAPI {
      */
     public static <T> T workflowUpdateStageExecutable(String objectId, Object inputObject, Class<T> outputClass) {
         JsonNode input = mapper.valueToTree(inputObject);
-        return DXJSON.safeTreeToValue(
+        return DXJSON.safeTreeToValueIgnoreUnknown(
                 new DXHTTPRequest().request("/" + objectId + "/" + "updateStageExecutable",
                         input, RetryStrategy.SAFE_TO_RETRY), outputClass);
     }
@@ -37851,7 +37851,7 @@ public final class DXAPI {
      * <p>For more information about this method, see the <a href="https://documentation.dnanexus.com/developer/api/running-analyses/workflows-and-analyses#api-method-workflow-xxxx-updatestageexecutable">API specification</a>.
      *
      * @param objectId ID of the object to operate on
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      * @param env environment object specifying the auth token and remote server and protocol
      *
      * @return Response object
@@ -37873,7 +37873,7 @@ public final class DXAPI {
      *
      * @param objectId ID of the object to operate on
      * @param inputObject input object (to be JSON serialized to an input hash)
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      * @param env environment object specifying the auth token and remote server and protocol
      *
      * @return Response object
@@ -37887,7 +37887,7 @@ public final class DXAPI {
      */
     public static <T> T workflowUpdateStageExecutable(String objectId, Object inputObject, Class<T> outputClass, DXEnvironment env) {
         JsonNode input = mapper.valueToTree(inputObject);
-        return DXJSON.safeTreeToValue(
+        return DXJSON.safeTreeToValueIgnoreUnknown(
             new DXHTTPRequest(env).request("/" + objectId + "/" + "updateStageExecutable",
                     input, RetryStrategy.SAFE_TO_RETRY), outputClass);
     }
@@ -37992,7 +37992,7 @@ public final class DXAPI {
      *
      * <p>For more information about this method, see the <a href="https://documentation.dnanexus.com/developer/api/running-analyses/workflows-and-analyses#api-method-workflow-new">API specification</a>.
      *
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      *
      * @return Server response parsed from JSON
      *
@@ -38011,7 +38011,7 @@ public final class DXAPI {
      *
      * <p>For more information about this method, see the <a href="https://documentation.dnanexus.com/developer/api/running-analyses/workflows-and-analyses#api-method-workflow-new">API specification</a>.
      *
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      * @param env environment object specifying the auth token and remote server and protocol
      *
      * @return Server response parsed from JSON
@@ -38032,7 +38032,7 @@ public final class DXAPI {
      * <p>For more information about this method, see the <a href="https://documentation.dnanexus.com/developer/api/running-analyses/workflows-and-analyses#api-method-workflow-new">API specification</a>.
      *
      * @param inputObject input object (to be JSON serialized to an input hash)
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      *
      * @return Server response parsed from JSON
      *
@@ -38045,7 +38045,7 @@ public final class DXAPI {
      */
     public static <T> T workflowNew(Object inputObject, Class<T> outputClass) {
         JsonNode input = Nonce.updateNonce(mapper.valueToTree(inputObject));
-        return DXJSON.safeTreeToValue(
+        return DXJSON.safeTreeToValueIgnoreUnknown(
                 new DXHTTPRequest().request("/workflow/new", input, RetryStrategy.SAFE_TO_RETRY),
                 outputClass);
     }
@@ -38055,7 +38055,7 @@ public final class DXAPI {
      * <p>For more information about this method, see the <a href="https://documentation.dnanexus.com/developer/api/running-analyses/workflows-and-analyses#api-method-workflow-new">API specification</a>.
      *
      * @param inputObject input object (to be JSON serialized to an input hash)
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      * @param env environment object specifying the auth token and remote server and protocol
      *
      * @return Server response parsed from JSON
@@ -38069,7 +38069,7 @@ public final class DXAPI {
      */
     public static <T> T workflowNew(Object inputObject, Class<T> outputClass, DXEnvironment env) {
         JsonNode input = Nonce.updateNonce(mapper.valueToTree(inputObject));
-        return DXJSON.safeTreeToValue(
+        return DXJSON.safeTreeToValueIgnoreUnknown(
                 new DXHTTPRequest(env).request("/workflow/new", input, RetryStrategy.SAFE_TO_RETRY),
                 outputClass);
     }

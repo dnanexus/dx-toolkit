@@ -6,6 +6,14 @@ Categories for each release: Added, Changed, Deprecated, Removed, Fixed, Securit
 
 ## Unreleased
 
+### Added
+
+* Java bindings: `DXJSON.safeTreeToValueIgnoreUnknown`, which deserializes JSON to a class while ignoring properties the class does not declare
+
+### Fixed
+
+* Java bindings: `DXAPI` methods taking an output class no longer throw `UnrecognizedPropertyException` when an API response contains properties the output class does not declare (e.g. `readOnly` in `/system/whoami`). `DXJSON.safeTreeToValue` is unchanged and remains strict
+
 ## [422.0] - beta
 
 ### Changed
