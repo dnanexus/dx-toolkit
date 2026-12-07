@@ -9,7 +9,7 @@ Categories for each release: Added, Changed, Deprecated, Removed, Fixed, Securit
 ### Added
 
 * `dx login --read-only` logs in in read-only mode, allowing to view but not change the state of the platform.
-* Error messages for read-only tokens: an action a read-only token is not allowed to perform, read-only tokens not enabled yet, and an auth server that does not support `--read-only`
+* Error messages for read-only tokens: an action a read-only token is not allowed to perform, and read-only tokens not enabled yet
 * `dx login --no-save` keeps the login local to the current session and its children, and keeps your saved login
 
 ### Changed

@@ -74,7 +74,15 @@ class InvalidAuthentication(DXAPIError):
     ''' Raised when the provided OAuth2 token is invalid. '''
 
 class PermissionDenied(DXAPIError):
-    ''' Raised when the supplied credentials have insufficient permissions to perform this action. '''
+    ''' Raised when the supplied credentials have insufficient permissions to perform this action. Also raised when
+    a read-only token is used for an action that read-only tokens are not allowed to perform, which the API server
+    reports with the error type ReadOnlyTokenError. '''
+    READ_ONLY_ERROR_TYPE = "ReadOnlyTokenError"
+
+    def error_message(self):
+        if self.name == self.READ_ONLY_ERROR_TYPE:
+            return "this action is not allowed in a read-only session."
+        return super(PermissionDenied, self).error_message()
 
 class SpendingLimitExceeded(DXAPIError):
     ''' Raised when the spending limit has been reached for the account that would be billed for this action. '''
@@ -103,14 +111,6 @@ class InternalError(DXAPIError):
 
 class ServiceUnavailable(DXAPIError):
     ''' Raised when an API service was temporarily unavailable. '''
-
-class TokenScopeError(DXAPIError):
-    ''' Raised when the requested token scope is invalid or not allowed for the requested operation. '''
-
-class ReadOnlyTokenError(DXAPIError):
-    ''' Raised when a read-only token is used for an action that read-only tokens are not allowed to perform. '''
-    def error_message(self):
-        return "this session is read-only. Log in without --read-only to modify the platform"
 
 class ReadOnlyTokensDisabled(DXAPIError):
     ''' Raised when a read-only token is requested that has not been enabled. '''
