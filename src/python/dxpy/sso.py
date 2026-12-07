@@ -55,6 +55,13 @@ class SSOUnavailable(SSOError):
     '''
 
 
+class SSOCodeFlowDisabled(SSOUnavailable):
+    '''
+    Code flow is turned off for the user's identity provider. The user may
+    still be able to sign in with the Loopback flow.
+    '''
+
+
 class SSOCodeRejected(SSOError):
     '''
     The auth server did not accept the one-time code. The SSO session is still
@@ -150,16 +157,14 @@ def initialize_code(authserver_base_url, idp_id, challenge):
     """
     Starts an SSO code-flow session and returns the response ("sessionId",
     "expiresIn"). Never retried. Raises SSOUnavailable if the auth server does
-    not support SSO login, or if Code flow is turned off for the identity
-    provider.
+    not support SSO login, or SSOCodeFlowDisabled if Code flow is turned off
+    for the identity provider.
     """
     try:
         return _initialize(authserver_base_url, {"type": "code", "codeChallenge": challenge, "idpId": idp_id})
     except DXAPIError as e:
         if e.name == "SSOCodeFlowDisabledError":
-            raise SSOUnavailable('Code-based SSO sign-in is disabled for your identity provider, and browser-based '
-                                 'sign-in is unavailable in this environment. Use the Profile page on the DNAnexus '
-                                 'website to create an API token, then run "dx login --token" to log in with it.')
+            raise SSOCodeFlowDisabled("Code-based SSO sign-in is disabled for your identity provider.")
         raise
 
 
@@ -220,8 +225,8 @@ class SSOLoginSession(object):
 def start_code_flow(authserver_base_url, idp_id):
     """
     Starts an SSO code-flow session for the identity provider *idp_id* and
-    returns it as an SSOLoginSession. Never retried. Raises SSOUnavailable if
-    the auth server does not support SSO login.
+    returns it as an SSOLoginSession. Never retried. Raises the same errors as
+    initialize_code().
     """
     verifier, challenge = make_pkce_pair()
     return SSOLoginSession(authserver_base_url, initialize_code(authserver_base_url, idp_id, challenge)["sessionId"], verifier)
