@@ -79,12 +79,8 @@ public abstract class DXExecution extends DXObject {
          * Returns the date at which the execution was created.
          *
          * @return the execution's creation date
-         *
-         * @throws IllegalStateException if creation time was not retrieved with the describe call
          */
         public Date getCreationDate() {
-            Preconditions.checkState(describeOutput.created != null,
-                    "creation time is not accessible because it was not retrieved with the describe call");
             return new Date(describeOutput.created);
         }
 
@@ -168,13 +164,8 @@ public abstract class DXExecution extends DXObject {
          * Returns the date at which the execution was last modified.
          *
          * @return the execution's modification date
-         *
-         * @throws IllegalStateException if modification time was not retrieved with the describe
-         *         call
          */
         public Date getModifiedDate() {
-            Preconditions.checkState(describeOutput.modified != null,
-                    "modification time is not accessible because it was not retrieved with the describe call");
             return new Date(describeOutput.modified);
         }
 
@@ -219,8 +210,9 @@ public abstract class DXExecution extends DXObject {
          * @return output object or null
          */
         public <T> T getOutput(Class<T> outputClass) {
-            // TODO: the same treatment with IllegalStateException should be given to the remaining
-            // fields that may be missing when describe options turn them off.
+            // TODO: the same treatment here with IllegalStateException should be given to all
+            // fields, although the bindings do not yet allow supplying describe options that would
+            // turn off those fields.
             if (describeOutput.output == null) {
                 throw new IllegalStateException(
                         "output is not available because it was not retrieved with the describe call");
@@ -261,12 +253,8 @@ public abstract class DXExecution extends DXObject {
          * Returns the project in which this execution was run.
          *
          * @return project
-         *
-         * @throws IllegalStateException if project was not retrieved with the describe call
          */
         public DXProject getProject() {
-            Preconditions.checkState(describeOutput.project != null,
-                    "project is not accessible because it was not retrieved with the describe call");
             return DXProject.getInstanceWithEnvironment(describeOutput.project, env);
         }
 
@@ -274,12 +262,8 @@ public abstract class DXExecution extends DXObject {
          * Returns the properties associated with the execution.
          *
          * @return Map of property keys and values
-         *
-         * @throws IllegalStateException if properties were not retrieved with the describe call
          */
         public Map<String, String> getProperties() {
-            Preconditions.checkState(describeOutput.properties != null,
-                    "properties is not accessible because it was not retrieved with the describe call");
             return ImmutableMap.copyOf(describeOutput.properties);
         }
 
@@ -289,12 +273,8 @@ public abstract class DXExecution extends DXObject {
          * analysis).
          *
          * @return root execution
-         *
-         * @throws IllegalStateException if root execution was not retrieved with the describe call
          */
         public DXExecution getRootExecution() {
-            Preconditions.checkState(describeOutput.rootExecution != null,
-                    "root execution is not accessible because it was not retrieved with the describe call");
             return DXExecution.getInstanceWithEnvironment(describeOutput.rootExecution, env);
         }
 
@@ -333,12 +313,8 @@ public abstract class DXExecution extends DXObject {
          * Returns the tags associated with the execution.
          *
          * @return List of tags
-         *
-         * @throws IllegalStateException if tags were not retrieved with the describe call
          */
         public List<String> getTags() {
-            Preconditions.checkState(describeOutput.tags != null,
-                    "tags is not accessible because it was not retrieved with the describe call");
             return ImmutableList.copyOf(describeOutput.tags);
         }
 
@@ -362,12 +338,8 @@ public abstract class DXExecution extends DXObject {
          * Returns the temporary workspace associated with the execution.
          *
          * @return temporary workspace
-         *
-         * @throws IllegalStateException if workspace was not retrieved with the describe call
          */
         public DXContainer getWorkspace() {
-            Preconditions.checkState(describeOutput.workspace != null,
-                    "workspace is not accessible because it was not retrieved with the describe call");
             return DXContainer.getInstanceWithEnvironment(describeOutput.workspace, env);
         }
 
@@ -460,12 +432,13 @@ public abstract class DXExecution extends DXObject {
      * find request), the same options are sent for both jobs and analyses, and the platform
      * behavior for a class-specific field (for example {@code function} or {@code originJob}) is
      * not documented. Add a class constraint when requesting such fields.</li>
-     * <li>Some accessors on the resulting {@link Describe} (for example {@code getCreationDate},
-     * {@code getProject}, {@code getTags}, {@code getInput} and {@code getOutput}) throw
-     * {@link IllegalStateException} when the corresponding field was not requested. Others (for
-     * example {@code getName}, {@code getState}, {@code getParentJob} and {@code getStartDate})
-     * return {@code null}, so a {@code null} result can also mean that the field was not
-     * requested.</li>
+     * <li>Accessors on the resulting {@link Describe} can only read fields that were returned.
+     * Request every field you intend to read. For a field that was not requested, some accessors
+     * (for example {@code getName}, {@code getState}, {@code getParentJob} and
+     * {@code getStartDate}) return {@code null}, so a {@code null} result can also mean that the
+     * field was not requested; {@code getInput} and {@code getOutput} throw
+     * {@link IllegalStateException}; and others (for example {@code getCreationDate},
+     * {@code getProject} and {@code getTags}) fail with {@link NullPointerException}.</li>
      * </ul>
      *
      * <p>

@@ -1392,9 +1392,9 @@ public final class DXSearch {
          *
          * <p>
          * Without a class constraint, the same options are sent for both jobs and analyses, and the
-         * platform behavior for class-specific fields is not documented. Fields that were not
-         * requested may read as {@code null} (or throw {@link IllegalStateException}), so a
-         * {@code null} value can mean the field was not requested. See
+         * platform behavior for class-specific fields is not documented. Request every field you
+         * intend to read: accessors for fields that were not requested may return {@code null} or
+         * throw, so a {@code null} value can mean the field was not requested. See
          * {@link DXExecution.DescribeOptions} for details.
          * </p>
          *

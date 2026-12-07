@@ -29,22 +29,9 @@ public class DXAnalysisTest {
     }
 
     @Test
-    public void testAnalysisDescribePartialFieldsThrow() throws IOException {
+    public void testAnalysisDescribePartialNullGettersUnchanged() throws IOException {
         DXAnalysis.Describe describe =
                 describeFrom("{\"id\": \"analysis-000000000000000000000000\"}");
-
-        try {
-            describe.getCreationDate();
-            Assert.fail("Expected retrieving creation date to fail");
-        } catch (IllegalStateException e) {
-            // Expected
-        }
-        try {
-            describe.getProject();
-            Assert.fail("Expected retrieving project to fail");
-        } catch (IllegalStateException e) {
-            // Expected
-        }
 
         // Getters that return null for a missing field are unchanged.
         Assert.assertNull(describe.getState());
