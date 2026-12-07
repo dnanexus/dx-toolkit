@@ -320,15 +320,13 @@ def _login_error_message(e, args):
     return str(e)
 
 def _login_save_target(args):
-    """Where `dx login` saves: "global" (the session and the global login), "session" (the session only), or None (nothing, in `dx sh`)."""
-    if state['interactive']:
-        return "global" if args.save else None
+    """Where `dx login` saves: "global" (the session and the global login) or "session" (the session only)."""
     if args.no_save:
         return "session"
     # --token defaults to --save, to keep non-interactive scripts working
     if args.save or args.token is not None:
         return "global"
-    if INTERACTIVE_CLI and not prompt_for_yn("Use this login in this terminal only?", default=True):
+    if INTERACTIVE_CLI and not prompt_for_yn("Use this login in this session and its children only?", default=True):
         return "global"
     return "session"
 
@@ -475,7 +473,7 @@ def login(args):
         timeout = datetime.timedelta(seconds=token_res["expires_in"])
         session_only = save_to == "session"
         print(fill(msg.format(mode=" with a read-only token" if args.read_only else "",
-                              scope=" (this terminal only)" if session_only else "",
+                              scope=" (this session and its children only)" if session_only else "",
                               conf_dir=dxpy.config.get_session_conf_dir() if session_only
                               else dxpy.config.get_user_conf_dir(),
                               timeout=timeout,
@@ -4670,12 +4668,11 @@ protocol_action = parser_login.add_argument('--protocol', help='Used in conjunct
 host_action.help = port_action.help = protocol_action.help = argparse.SUPPRESS
 parser_login.add_argument('--noprojects', dest='projects', help='Do not print available projects', action='store_false')
 login_save_group = parser_login.add_mutually_exclusive_group()
-login_save_group.add_argument('--save', action='store_true',
-                              help='Save the login settings so they can be used by other unrelated processes. The '
-                                   'default with --token')
 login_save_group.add_argument('--no-save', dest='no_save', action='store_true',
-                              help='Keep the login settings local to this session and its children. The default '
-                                   'without --token')
+                              help='Keep the login settings local to this session and its children.')
+login_save_group.add_argument('--save', action='store_true',
+                              help='Save the login settings for use as the default in unrelated dx sessions. The '
+                                   'default with --token')
 parser_login.add_argument('--timeout', default='18h',
                           help='Timeout for this login token (in seconds, or use suffix s, m, h), default 18h')
 parser_login.add_argument('--read-only', action='store_true',
