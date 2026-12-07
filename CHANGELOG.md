@@ -6,6 +6,21 @@ Categories for each release: Added, Changed, Deprecated, Removed, Fixed, Securit
 
 ## Unreleased
 
+### Added
+
+* `dx login --read-only` logs in with a read-only token, which can view but not change the platform. It cannot be used with `--token`
+* `dx login --no-save` keeps the login in the current session and its children, without replacing your saved login
+* In a read-only session, an action that needs write access fails with `PermissionDenied`. So does `dx login --read-only` when read-only tokens are not enabled on the auth server
+* The dxpy User-Agent includes an `ai-agent/<name>` token when an AI coding agent such as Claude Code, Codex or Cursor runs dx. Set `DX_USER_AGENT_NO_AGENT_INFO=1` to leave it out
+
+### Changed
+
+* `dx login` without `--token` keeps the login in the current session and its children by default. On a terminal it asks first, with yes as the default answer. Use `--save` to replace your saved login
+* `dx login --token` still replaces your saved login by default, so existing scripts keep working. Use `--no-save` to keep it in the current session only
+* `dx login` in a shell started from another logged-in shell no longer replaces the login of that other shell
+* `dx login --read-only` lists projects at VIEW instead of CONTRIBUTE
+* `dx get` of an app or applet skips its resources when the user's billing account is not visible, for example in a read-only session
+
 ## [422.0] - beta
 
 ### Changed
