@@ -28,7 +28,7 @@ access control. Set `DX_USER_AGENT_NO_AGENT_INFO=1` to leave it out.
 | `augment` | `augment`, `augment-cli` | contains `AUGMENT_AGENT` |
 | `qoder` | `qoder` | contains `QODER_AGENT` |
 | `windsurf` | `windsurf` | value `WINDSURF_CASCADE_TERMINAL=1` |
-| `kiro` | `kiro` | contains `KIRO` |
+| `kiro` | `kiro` | contains `KIRO_SESSION_ID` |
 | `grok` | `grok` | contains `GROK_SESSION_ID`, `GROK_AGENT` |
 | `replit` | `replit` | contains `REPL_ID` |
 | `goose` | `goose` | contains `GOOSE_PROVIDER` |

@@ -117,7 +117,7 @@ _AGENTS = (
     ("augment", (_contains("AUGMENT_AGENT"),)),
     ("qoder", (_contains("QODER_AGENT"),)),
     ("windsurf", (_equals("WINDSURF_CASCADE_TERMINAL", "1"),)),
-    ("kiro", (_contains("KIRO"),)),
+    ("kiro", (_contains("KIRO_SESSION_ID"),)),
     ("grok", (_contains("GROK_SESSION_ID"), _contains("GROK_AGENT"))),
     ("replit", (_contains("REPL_ID"),)),
     ("goose", (_contains("GOOSE_PROVIDER"),)),

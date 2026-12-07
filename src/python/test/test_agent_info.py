@@ -86,12 +86,16 @@ class TestAgentDetection(unittest.TestCase):
             with self.subTest(env=env):
                 self.assertEqual(tokens(env), ["ai-agent/" + label])
 
-    def test_kiro_in_variable_name(self):
-        for name in ("KIRO", "KIRO_HOME", "MY_KIRO_SETTING", "kiro_x"):
+    def test_kiro_session_id(self):
+        for name in ("KIRO_SESSION_ID", "MY_KIRO_SESSION_ID_2", "kiro_session_id"):
             with self.subTest(name=name):
-                self.assertEqual(tokens({name: "1"}), ["ai-agent/kiro"])
-        self.assertEqual(tokens({"KIROV_HOME": "1"}), [])
-        self.assertEqual(tokens({"KIRO_HOME": ""}), [])
+                self.assertEqual(tokens({name: "sess_1"}), ["ai-agent/kiro"])
+        self.assertEqual(tokens({"KIRO_SESSION_ID": ""}), [])
+
+    def test_kiro_settings_are_not_kiro(self):
+        for name in ("KIRO_HOME", "KIRO_API_KEY", "KIROV_SESSION_ID"):
+            with self.subTest(name=name):
+                self.assertEqual(tokens({name: "1"}), [])
 
     def test_contains_signal_names_need_whole_words(self):
         self.assertEqual(tokens({"REPLY_ID": "r"}), [])
