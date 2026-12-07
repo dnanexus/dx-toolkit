@@ -56,7 +56,7 @@ from ..app_categories import APP_CATEGORIES
 from ..utils.printing import (CYAN, BLUE, YELLOW, GREEN, RED, WHITE, UNDERLINE, BOLD, ENDC, DNANEXUS_LOGO,
                               DNANEXUS_X, set_colors, set_delimiter, get_delimiter, DELIMITER, fill,
                               tty_rows, tty_cols, pager, format_find_results, nostderr)
-from ..utils.pretty_print import format_tree, format_table
+from ..utils.pretty_print import format_tree, format_table, format_timedelta
 from ..utils.resolver import (clean_folder_path, pick, paginate_and_pick, is_hashid, is_data_obj_id, is_container_id, is_job_id,
                               is_analysis_id, get_last_pos_of_char, resolve_container_id_or_name, resolve_path,
                               resolve_existing_path, get_app_from_path, resolve_app, resolve_global_executable, get_exec_handler,
@@ -1435,10 +1435,10 @@ def new_user(args):
     # connection in certain situations. We cannot simply set `always_retry` to
     # False here because we receive a 504 error code from the server.
     # TODO: Allow retries when authserver issue is resolved.
-    dxpy.DXHTTPRequest(dxpy.get_auth_server_name() + "/user/new",
-                       _get_user_new_args(args),
-                       prepend_srv=False,
-                       max_retries=0)
+    resp = dxpy.DXHTTPRequest(dxpy.get_auth_server_name() + "/user/new",
+                              _get_user_new_args(args),
+                              prepend_srv=False,
+                              max_retries=0)
 
     user_id = "user-" + args.username.lower()
     if args.org is not None:
@@ -1448,7 +1448,13 @@ def new_user(args):
     if args.brief:
         print(user_id)
     else:
-        print(fill("Created new user account ({u})".format(u=user_id)))
+        msg = "Created new user account ({u})".format(u=user_id)
+        token_duration = resp.get("tokenDuration") if isinstance(resp, dict) else None
+        if isinstance(token_duration, int):
+            if token_duration > 0:
+                msg += ". The account activation link will expire in {d}.".format(
+                    d=format_timedelta(token_duration, largest_units="days", auto_singulars=True))
+        print(fill(msg))
 
 
 def new_project(args):
