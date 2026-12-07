@@ -6,6 +6,18 @@ Categories for each release: Added, Changed, Deprecated, Removed, Fixed, Securit
 
 ## Unreleased
 
+### Security
+
+* Updated dependencies in dxpy
+  * Bumped `setuptools` from `78.1.1` to `84.1.0` on Python >= 3.10
+  * Bumped `wheel` from `0.42.0` to `0.46.2` on Python >= 3.9
+  * Bumped `pytest` from `7.4.2` to `9.0.3` on Python >= 3.10
+  * Pinned `pip` to `26.0.1` on Python 3.9 (`26.2.2` requires Python >= 3.10)
+* Updated dependencies in dxjava
+  * Bumped `jackson-core` and `jackson-databind` from `2.18.2` to `2.18.12`
+  * Bumped `guava` from `33.4.0-jre` to `33.7.2-jre`
+  * Bumped `log4j-core` and `log4j-api` from `2.17.1` to `2.25.5`
+
 ## [422.0] - beta
 
 ### Changed
