@@ -9,11 +9,11 @@ Categories for each release: Added, Changed, Deprecated, Removed, Fixed, Securit
 ### Added
 
 * DXJava: `DXSearch.FindExecutionsRequestBuilder.includeDescribeOutput(DXExecution.DescribeOptions)` to choose which describe fields are returned for jobs and analyses (`withCustomFields`, `withDefaultFields`, and `withIo`, which is deprecated because the platform ignores `io` when fields are specified)
+* DXJava: `DXJSON.safeTreeToValueIgnoreUnknown`, which deserializes JSON to a class while ignoring properties the class does not declare
 
 ### Changed
 
 * DXJava: `DXExecution.Describe` and `DXJob.Describe` accessors that previously threw `NullPointerException` when a field was missing from the describe output (`getCreationDate`, `getModifiedDate`, `getProject`, `getProperties`, `getTags`, `getRootExecution`, `getWorkspace`, `getOriginJob`, `getStateTransitions`) now throw `IllegalStateException` with a descriptive message. Accessors that return `null` for a missing field are unchanged.
-* DXJava: `DXJSON.safeTreeToValueIgnoreUnknown`, which deserializes JSON to a class while ignoring properties the class does not declare
 * Updated dependencies in dxpy
   * Bumped `pip` to `26.3` (Python >= 3.10) and `26.0.1` (Python 3.9)
   * Bumped `setuptools` to `84.2.1` (Python >= 3.10) and `82.0.1` (Python 3.9)
