@@ -574,15 +574,12 @@ public abstract class DXExecution extends DXObject {
          *
          * @return a new {@code DescribeOptions} object
          *
-         * @throws IllegalStateException if {@link #withCustomFields(Collection)} was used
-         *
          * @deprecated The platform deprecated the {@code io} describe option and ignores it when
          *             fields are specified. Use {@link #withCustomFields(Collection)} to choose the
          *             fields to return instead.
          */
         @Deprecated
         public DescribeOptions withIo(boolean io) {
-            Preconditions.checkState(this.fields == null, "withIo may not be used with withCustomFields");
             return new DescribeOptions(this.fields, this.defaultFields, io);
         }
     }
