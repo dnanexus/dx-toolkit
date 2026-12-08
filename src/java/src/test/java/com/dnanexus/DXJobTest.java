@@ -369,6 +369,12 @@ public class DXJobTest {
             // Expected
         }
         try {
+            DXExecution.DescribeOptions.get().withCustomFields((String[]) null);
+            Assert.fail("Expected a null varargs array to be rejected");
+        } catch (NullPointerException e) {
+            // Expected
+        }
+        try {
             DXExecution.DescribeOptions.get().withCustomFields("a", null);
             Assert.fail("Expected a null field name to be rejected");
         } catch (NullPointerException e) {
