@@ -903,8 +903,12 @@ public class DXSearchTest {
                         .execute().asList());
         Assert.assertEquals("javatest", resultJobWithDescribeOptions.getCachedDescribe().getName());
         Assert.assertNotNull(resultJobWithDescribeOptions.getCachedDescribe().getState());
-        // folder was not requested, so it is not returned
-        Assert.assertNull(resultJobWithDescribeOptions.getCachedDescribe().getFolder());
+        try {
+            resultJobWithDescribeOptions.getCachedDescribe().getCreationDate();
+            Assert.fail("Expected IllegalStateException to be thrown because creationDate was not requested");
+        } catch (IllegalStateException e) {
+            // Expected
+        }
 
         assertEqualsAnyOrder(DXSearch.findExecutions().withIdsIn(ImmutableList.of(job)).execute()
                 .asList(), job);
