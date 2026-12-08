@@ -194,7 +194,7 @@ public final class DXJob extends DXExecution {
          */
         public List<StateTransition> getStateTransitions() {
             Preconditions.checkState(describeOutput.stateTransitions != null,
-                    "state transitions is not accessible because it was not retrieved with the describe call");
+                    "state transitions are not accessible because they were not retrieved with the describe call");
             return ImmutableList.copyOf(describeOutput.stateTransitions);
         }
 

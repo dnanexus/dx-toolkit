@@ -278,7 +278,7 @@ public abstract class DXExecution extends DXObject {
          */
         public Map<String, String> getProperties() {
             Preconditions.checkState(describeOutput.properties != null,
-                    "properties is not accessible because it was not retrieved with the describe call");
+                    "properties are not accessible because they were not retrieved with the describe call");
             return ImmutableMap.copyOf(describeOutput.properties);
         }
 
@@ -337,7 +337,7 @@ public abstract class DXExecution extends DXObject {
          */
         public List<String> getTags() {
             Preconditions.checkState(describeOutput.tags != null,
-                    "tags is not accessible because it was not retrieved with the describe call");
+                    "tags are not accessible because they were not retrieved with the describe call");
             return ImmutableList.copyOf(describeOutput.tags);
         }
 
@@ -574,12 +574,15 @@ public abstract class DXExecution extends DXObject {
          *
          * @return a new {@code DescribeOptions} object
          *
+         * @throws IllegalStateException if {@link #withCustomFields(Collection)} was used
+         *
          * @deprecated The platform deprecated the {@code io} describe option and ignores it when
          *             fields are specified. Use {@link #withCustomFields(Collection)} to choose the
          *             fields to return instead.
          */
         @Deprecated
         public DescribeOptions withIo(boolean io) {
+            Preconditions.checkState(this.fields == null, "withIo may not be used with withCustomFields");
             return new DescribeOptions(this.fields, this.defaultFields, io);
         }
     }
