@@ -348,16 +348,11 @@ public class DXJobTest {
             // Expected
         }
 
-        // withIo and withCustomFields may not be combined, in either order.
+        // As in DXDataObject.DescribeOptions (withProperties/withDetails), withCustomFields may not
+        // be used after withIo.
         try {
             DXExecution.DescribeOptions.get().withIo(false).withCustomFields("state");
             Assert.fail("Expected withCustomFields after withIo to be rejected");
-        } catch (IllegalStateException e) {
-            // Expected
-        }
-        try {
-            DXExecution.DescribeOptions.get().withCustomFields("state").withIo(false);
-            Assert.fail("Expected withIo after withCustomFields to be rejected");
         } catch (IllegalStateException e) {
             // Expected
         }
