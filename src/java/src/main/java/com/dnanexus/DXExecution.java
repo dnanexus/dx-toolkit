@@ -19,7 +19,6 @@ package com.dnanexus;
 import java.util.Arrays;
 import java.util.Collection;
 import java.util.Date;
-import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 
@@ -79,8 +78,12 @@ public abstract class DXExecution extends DXObject {
          * Returns the date at which the execution was created.
          *
          * @return the execution's creation date
+         *
+         * @throws IllegalStateException if creation time was not retrieved with the describe call
          */
         public Date getCreationDate() {
+            Preconditions.checkState(describeOutput.created != null,
+                    "creation time is not accessible because it was not retrieved with the describe call");
             return new Date(describeOutput.created);
         }
 
@@ -164,8 +167,13 @@ public abstract class DXExecution extends DXObject {
          * Returns the date at which the execution was last modified.
          *
          * @return the execution's modification date
+         *
+         * @throws IllegalStateException if modification time was not retrieved with the describe
+         *         call
          */
         public Date getModifiedDate() {
+            Preconditions.checkState(describeOutput.modified != null,
+                    "modification time is not accessible because it was not retrieved with the describe call");
             return new Date(describeOutput.modified);
         }
 
@@ -210,9 +218,8 @@ public abstract class DXExecution extends DXObject {
          * @return output object or null
          */
         public <T> T getOutput(Class<T> outputClass) {
-            // TODO: the same treatment here with IllegalStateException should be given to all
-            // fields, although the bindings do not yet allow supplying describe options that would
-            // turn off those fields.
+            // TODO: the same treatment with IllegalStateException should be given to the remaining
+            // fields that may be missing when describe options turn them off.
             if (describeOutput.output == null) {
                 throw new IllegalStateException(
                         "output is not available because it was not retrieved with the describe call");
@@ -253,8 +260,12 @@ public abstract class DXExecution extends DXObject {
          * Returns the project in which this execution was run.
          *
          * @return project
+         *
+         * @throws IllegalStateException if project was not retrieved with the describe call
          */
         public DXProject getProject() {
+            Preconditions.checkState(describeOutput.project != null,
+                    "project is not accessible because it was not retrieved with the describe call");
             return DXProject.getInstanceWithEnvironment(describeOutput.project, env);
         }
 
@@ -262,8 +273,12 @@ public abstract class DXExecution extends DXObject {
          * Returns the properties associated with the execution.
          *
          * @return Map of property keys and values
+         *
+         * @throws IllegalStateException if properties were not retrieved with the describe call
          */
         public Map<String, String> getProperties() {
+            Preconditions.checkState(describeOutput.properties != null,
+                    "properties is not accessible because it was not retrieved with the describe call");
             return ImmutableMap.copyOf(describeOutput.properties);
         }
 
@@ -273,8 +288,12 @@ public abstract class DXExecution extends DXObject {
          * analysis).
          *
          * @return root execution
+         *
+         * @throws IllegalStateException if root execution was not retrieved with the describe call
          */
         public DXExecution getRootExecution() {
+            Preconditions.checkState(describeOutput.rootExecution != null,
+                    "root execution is not accessible because it was not retrieved with the describe call");
             return DXExecution.getInstanceWithEnvironment(describeOutput.rootExecution, env);
         }
 
@@ -313,8 +332,12 @@ public abstract class DXExecution extends DXObject {
          * Returns the tags associated with the execution.
          *
          * @return List of tags
+         *
+         * @throws IllegalStateException if tags were not retrieved with the describe call
          */
         public List<String> getTags() {
+            Preconditions.checkState(describeOutput.tags != null,
+                    "tags is not accessible because it was not retrieved with the describe call");
             return ImmutableList.copyOf(describeOutput.tags);
         }
 
@@ -338,8 +361,12 @@ public abstract class DXExecution extends DXObject {
          * Returns the temporary workspace associated with the execution.
          *
          * @return temporary workspace
+         *
+         * @throws IllegalStateException if workspace was not retrieved with the describe call
          */
         public DXContainer getWorkspace() {
+            Preconditions.checkState(describeOutput.workspace != null,
+                    "workspace is not accessible because it was not retrieved with the describe call");
             return DXContainer.getInstanceWithEnvironment(describeOutput.workspace, env);
         }
 
@@ -432,13 +459,14 @@ public abstract class DXExecution extends DXObject {
      * find request), the same options are sent for both jobs and analyses, and the platform
      * behavior for a class-specific field (for example {@code function} or {@code originJob}) is
      * not documented. Add a class constraint when requesting such fields.</li>
-     * <li>Accessors on the resulting {@link Describe} can only read fields that were returned.
-     * Request every field you intend to read. For a field that was not requested, some accessors
-     * (for example {@code getName}, {@code getState}, {@code getParentJob} and
-     * {@code getStartDate}) return {@code null}, so a {@code null} result can also mean that the
-     * field was not requested; {@code getInput} and {@code getOutput} throw
-     * {@link IllegalStateException}; and others (for example {@code getCreationDate},
-     * {@code getProject} and {@code getTags}) fail with {@link NullPointerException}.</li>
+     * <li>When a field was not requested, these accessors on the resulting {@link Describe} throw
+     * {@link IllegalStateException}: {@code getCreationDate}, {@code getModifiedDate},
+     * {@code getProject}, {@code getProperties}, {@code getTags}, {@code getRootExecution},
+     * {@code getWorkspace}, {@code getInput}, {@code getOriginalInput}, {@code getRunInput} and
+     * {@code getOutput}, plus {@link DXJob.Describe#getOriginJob()} and
+     * {@link DXJob.Describe#getStateTransitions()} for jobs. All other accessors (for example
+     * {@code getName}, {@code getState}, {@code getParentJob} and {@code getStartDate}) return
+     * {@code null}, so a {@code null} result can also mean that the field was not requested.</li>
      * </ul>
      *
      * <p>
@@ -446,8 +474,8 @@ public abstract class DXExecution extends DXObject {
      * </p>
      *
      * <pre>
-     * DescribeOptions.get().withCustomFields("id", "name", "state")<br>
-     * DescribeOptions.get().withDefaultFields(true).withIo(false)
+     * DescribeOptions.get().withCustomFields("name", "state")<br>
+     * DescribeOptions.get().withDefaultFields(true).withCustomFields("runInput")
      * </pre>
      */
     @JsonInclude(Include.NON_NULL)
@@ -480,15 +508,19 @@ public abstract class DXExecution extends DXObject {
         }
 
         /**
-         * Returns a {@code DescribeOptions} that behaves like the current one, except that the
-         * specified fields are requested. This replaces any fields set by an earlier call, and
-         * duplicate names are ignored.
+         * Returns a {@code DescribeOptions} that behaves like the current one, except that only the
+         * specified fields will be included in the result. Supplying fields turns off the default
+         * fields, unless {@link #withDefaultFields(boolean) withDefaultFields(true)} is also set.
+         * This replaces any fields set by an earlier call. See the class documentation for how
+         * accessors behave for fields that were not requested.
          *
          * @param fieldNames API fields to be included
          *
          * @return a new {@code DescribeOptions} object
          *
          * @throws NullPointerException if {@code fieldNames} or any of its elements is null
+         * @throws IllegalArgumentException if a field name is given more than once
+         * @throws IllegalStateException if {@link #withIo(boolean)} was used
          */
         public DescribeOptions withCustomFields(String... fieldNames) {
             Preconditions.checkNotNull(fieldNames);
@@ -496,23 +528,28 @@ public abstract class DXExecution extends DXObject {
         }
 
         /**
-         * Returns a {@code DescribeOptions} that behaves like the current one, except that the
-         * fields in the specified collection are requested. This replaces any fields set by an
-         * earlier call, and duplicate names are ignored.
+         * Returns a {@code DescribeOptions} that behaves like the current one, except that only the
+         * fields in the specified collection will be included in the result. Supplying fields turns
+         * off the default fields, unless {@link #withDefaultFields(boolean)
+         * withDefaultFields(true)} is also set. This replaces any fields set by an earlier call.
+         * See the class documentation for how accessors behave for fields that were not requested.
          *
          * @param fieldNames collection of API fields to be included
          *
          * @return a new {@code DescribeOptions} object
          *
          * @throws NullPointerException if {@code fieldNames} or any of its elements is null
+         * @throws IllegalArgumentException if a field name is given more than once
+         * @throws IllegalStateException if {@link #withIo(boolean)} was used
          */
         public DescribeOptions withCustomFields(Collection<? extends String> fieldNames) {
             Preconditions.checkNotNull(fieldNames);
-            Map<String, Boolean> fieldMap = new LinkedHashMap<String, Boolean>();
+            Preconditions.checkState(this.io == null, "withIo may not be used with withCustomFields");
+            ImmutableMap.Builder<String, Boolean> fieldMap = ImmutableMap.builder();
             for (String fieldName : fieldNames) {
                 fieldMap.put(Preconditions.checkNotNull(fieldName), true);
             }
-            return new DescribeOptions(ImmutableMap.copyOf(fieldMap), this.defaultFields, this.io);
+            return new DescribeOptions(fieldMap.build(), this.defaultFields, this.io);
         }
 
         /**
@@ -529,13 +566,22 @@ public abstract class DXExecution extends DXObject {
 
         /**
          * Returns a {@code DescribeOptions} that behaves like the current one, except that it sets
-         * whether the input and output fields are returned.
+         * whether the input and output fields ({@code runInput}, {@code originalInput},
+         * {@code input} and {@code output}) are returned.
          *
          * @param io whether to return the input and output fields
          *
          * @return a new {@code DescribeOptions} object
+         *
+         * @throws IllegalStateException if {@link #withCustomFields(Collection)} was used
+         *
+         * @deprecated The platform deprecated the {@code io} describe option and ignores it when
+         *             fields are specified. Use {@link #withCustomFields(Collection)} to choose the
+         *             fields to return instead.
          */
+        @Deprecated
         public DescribeOptions withIo(boolean io) {
+            Preconditions.checkState(this.fields == null, "withIo may not be used with withCustomFields");
             return new DescribeOptions(this.fields, this.defaultFields, io);
         }
     }

@@ -213,8 +213,10 @@ public class DXJobTest {
     }
 
     @Test
-    public void testJobDescribePartialNullGettersUnchanged() throws IOException {
-        // Only the id is present. Pin that these getters currently return null (not throw).
+    public void testJobDescribePartialNullableGettersReturnNull() throws IOException {
+        // Only the id is present. null is a legitimate value for these getters, so they must keep
+        // returning null for a missing field rather than throwing (unlike the getters checked in
+        // testJobDescribePartialFieldsThrow).
         String describeJson = "{\"id\": \"job-000000000000000000000000\"}";
 
         DXJob.Describe describe = new DXJob.Describe(DXJSON.safeTreeToValue(
@@ -243,6 +245,73 @@ public class DXJobTest {
         Assert.assertNull(describe.getTry());
     }
 
+    @Test
+    public void testJobDescribePartialFieldsThrow() throws IOException {
+        // Only the id is present. These getters used to throw NullPointerException.
+        String describeJson = "{\"id\": \"job-000000000000000000000000\"}";
+
+        DXJob.Describe describe = new DXJob.Describe(DXJSON.safeTreeToValue(
+                DXJSON.parseJson(describeJson), DXJob.DescribeResponseHash.class),
+                DXEnvironment.create());
+
+        try {
+            describe.getCreationDate();
+            Assert.fail("Expected retrieving creation date to fail");
+        } catch (IllegalStateException e) {
+            Assert.assertEquals(
+                    "creation time is not accessible because it was not retrieved with the describe call",
+                    e.getMessage());
+        }
+        try {
+            describe.getModifiedDate();
+            Assert.fail("Expected retrieving modification date to fail");
+        } catch (IllegalStateException e) {
+            // Expected
+        }
+        try {
+            describe.getProject();
+            Assert.fail("Expected retrieving project to fail");
+        } catch (IllegalStateException e) {
+            // Expected
+        }
+        try {
+            describe.getProperties();
+            Assert.fail("Expected retrieving properties to fail");
+        } catch (IllegalStateException e) {
+            // Expected
+        }
+        try {
+            describe.getTags();
+            Assert.fail("Expected retrieving tags to fail");
+        } catch (IllegalStateException e) {
+            // Expected
+        }
+        try {
+            describe.getRootExecution();
+            Assert.fail("Expected retrieving root execution to fail");
+        } catch (IllegalStateException e) {
+            // Expected
+        }
+        try {
+            describe.getWorkspace();
+            Assert.fail("Expected retrieving workspace to fail");
+        } catch (IllegalStateException e) {
+            // Expected
+        }
+        try {
+            describe.getOriginJob();
+            Assert.fail("Expected retrieving origin job to fail");
+        } catch (IllegalStateException e) {
+            // Expected
+        }
+        try {
+            describe.getStateTransitions();
+            Assert.fail("Expected retrieving state transitions to fail");
+        } catch (IllegalStateException e) {
+            // Expected
+        }
+    }
+
     private static void assertSerializesTo(String expectedJson,
             DXExecution.DescribeOptions options) throws IOException {
         Assert.assertEquals(DXJSON.parseJson(expectedJson),
@@ -250,26 +319,48 @@ public class DXJobTest {
     }
 
     @Test
+    @SuppressWarnings("deprecation") // withIo is deprecated but still supported
     public void testExecutionDescribeOptionsSerialization() throws IOException {
         assertSerializesTo("{}", DXExecution.DescribeOptions.get());
         assertSerializesTo("{\"fields\": {\"id\": true, \"name\": true}}",
                 DXExecution.DescribeOptions.get().withCustomFields("id", "name"));
-        assertSerializesTo("{\"fields\": {\"name\": true}}", DXExecution.DescribeOptions.get()
-                .withCustomFields(ImmutableList.of("name", "name")));
         assertSerializesTo("{\"defaultFields\": true}",
                 DXExecution.DescribeOptions.get().withDefaultFields(true));
         assertSerializesTo("{\"io\": false}", DXExecution.DescribeOptions.get().withIo(false));
-        assertSerializesTo(
-                "{\"fields\": {\"state\": true}, \"defaultFields\": true, \"io\": false}",
-                DXExecution.DescribeOptions.get().withIo(false).withCustomFields("state")
+        assertSerializesTo("{\"fields\": {\"state\": true}, \"defaultFields\": true}",
+                DXExecution.DescribeOptions.get().withCustomFields("state")
                         .withDefaultFields(true));
+        assertSerializesTo("{\"defaultFields\": true, \"io\": false}",
+                DXExecution.DescribeOptions.get().withDefaultFields(true).withIo(false));
         assertSerializesTo("{\"fields\": {\"state\": true}}", DXExecution.DescribeOptions.get()
                 .withCustomFields("name").withCustomFields("state"));
 
         // Immutability: deriving a new instance does not modify the base.
-        DXExecution.DescribeOptions base = DXExecution.DescribeOptions.get().withIo(false);
+        DXExecution.DescribeOptions base = DXExecution.DescribeOptions.get().withDefaultFields(true);
         base.withCustomFields("name");
-        assertSerializesTo("{\"io\": false}", base);
+        assertSerializesTo("{\"defaultFields\": true}", base);
+
+        // Duplicate field names are rejected, as in DXDataObject.DescribeOptions.
+        try {
+            DXExecution.DescribeOptions.get().withCustomFields(ImmutableList.of("name", "name"));
+            Assert.fail("Expected duplicate field names to be rejected");
+        } catch (IllegalArgumentException e) {
+            // Expected
+        }
+
+        // withIo and withCustomFields may not be combined, in either order.
+        try {
+            DXExecution.DescribeOptions.get().withIo(false).withCustomFields("state");
+            Assert.fail("Expected withCustomFields after withIo to be rejected");
+        } catch (IllegalStateException e) {
+            // Expected
+        }
+        try {
+            DXExecution.DescribeOptions.get().withCustomFields("state").withIo(false);
+            Assert.fail("Expected withIo after withCustomFields to be rejected");
+        } catch (IllegalStateException e) {
+            // Expected
+        }
 
         try {
             DXExecution.DescribeOptions.get().withCustomFields((Collection<String>) null);

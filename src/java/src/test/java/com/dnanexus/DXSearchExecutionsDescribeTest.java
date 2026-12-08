@@ -56,6 +56,7 @@ public class DXSearchExecutionsDescribeTest {
      * Tests the request hash produced by includeDescribeOutput with DescribeOptions.
      */
     @Test
+    @SuppressWarnings("deprecation") // withIo is deprecated but still supported
     public void testIncludeDescribeOutputWithOptions() throws IOException {
         Assert.assertEquals(DXJSON.parseJson("{\"describe\": {}}"),
                 mapper.valueToTree(DXSearch.findExecutions()
@@ -98,6 +99,7 @@ public class DXSearchExecutionsDescribeTest {
      * Tests that describe output cannot be specified twice and that null options are rejected.
      */
     @Test
+    @SuppressWarnings("deprecation") // withIo is deprecated but still supported
     public void testIncludeDescribeOutputTwiceFails() {
         try {
             DXSearch.findExecutions().includeDescribeOutput()
