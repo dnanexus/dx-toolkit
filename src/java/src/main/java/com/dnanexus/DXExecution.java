@@ -218,8 +218,8 @@ public abstract class DXExecution extends DXObject {
          * @return output object or null
          */
         public <T> T getOutput(Class<T> outputClass) {
-            // TODO: the same treatment with IllegalStateException should be given to the remaining
-            // fields that may be missing when describe options turn them off.
+            // Accessors whose field can legitimately be null return null instead of throwing; see
+            // DescribeOptions.
             if (describeOutput.output == null) {
                 throw new IllegalStateException(
                         "output is not available because it was not retrieved with the describe call");
@@ -462,9 +462,10 @@ public abstract class DXExecution extends DXObject {
      * <li>When a field was not requested, these accessors on the resulting {@link Describe} throw
      * {@link IllegalStateException}: {@code getCreationDate}, {@code getModifiedDate},
      * {@code getProject}, {@code getProperties}, {@code getTags}, {@code getRootExecution},
-     * {@code getWorkspace}, {@code getInput}, {@code getOriginalInput}, {@code getRunInput} and
-     * {@code getOutput}, plus {@link DXJob.Describe#getOriginJob()} and
-     * {@link DXJob.Describe#getStateTransitions()} for jobs. All other accessors (for example
+     * {@code getWorkspace}, {@code getInput}, {@code getOriginalInput}, {@code getRunInput},
+     * {@code getOutput}, {@code getTotalPrice} and {@code isWorkspaceDestructionDelayed}, plus
+     * {@link DXJob.Describe#getOriginJob()}, {@link DXJob.Describe#getStateTransitions()} and
+     * {@link DXJob.Describe#isFree()} for jobs. All other accessors (for example
      * {@code getName}, {@code getState}, {@code getParentJob} and {@code getStartDate}) return
      * {@code null}, so a {@code null} result can also mean that the field was not requested.</li>
      * </ul>
