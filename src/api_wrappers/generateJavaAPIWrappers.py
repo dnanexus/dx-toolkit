@@ -51,7 +51,7 @@ class_method_template = '''
     /**
      * Invokes the {method_name} method with an empty input, deserializing to an object of the specified class.{wiki_link}
      *
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      *
      * @return Server response parsed from JSON
      *
@@ -68,7 +68,7 @@ class_method_template = '''
     /**
      * Invokes the {method_name} method with an empty input using the specified environment, deserializing to an object of the specified class.{wiki_link}
      *
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      * @param env environment object specifying the auth token and remote server and protocol
      *
      * @return Server response parsed from JSON
@@ -87,7 +87,7 @@ class_method_template = '''
      * Invokes the {method_name} method with the specified input, deserializing to an object of the specified class.{wiki_link}
      *
      * @param inputObject input object (to be JSON serialized to an input hash)
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      *
      * @return Server response parsed from JSON
      *
@@ -100,7 +100,7 @@ class_method_template = '''
      */
     public static <T> T {method_name}(Object inputObject, Class<T> outputClass) {{
         {input_code}
-        return DXJSON.safeTreeToValue(
+        return DXJSON.safeTreeToValueIgnoreUnknown(
                 new DXHTTPRequest().request("{route}", input, {retry_strategy_with_nonce}),
                 outputClass);
     }}
@@ -108,7 +108,7 @@ class_method_template = '''
      * Invokes the {method_name} method with the specified input using the specified environment, deserializing to an object of the specified class.{wiki_link}
      *
      * @param inputObject input object (to be JSON serialized to an input hash)
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      * @param env environment object specifying the auth token and remote server and protocol
      *
      * @return Server response parsed from JSON
@@ -122,7 +122,7 @@ class_method_template = '''
      */
     public static <T> T {method_name}(Object inputObject, Class<T> outputClass, DXEnvironment env) {{
         {input_code}
-        return DXJSON.safeTreeToValue(
+        return DXJSON.safeTreeToValueIgnoreUnknown(
                 new DXHTTPRequest(env).request("{route}", input, {retry_strategy_with_nonce}),
                 outputClass);
     }}
@@ -212,7 +212,7 @@ object_method_template = '''
      * Invokes the {method_name} method with an empty input, deserializing to an object of the specified class.{wiki_link}
      *
      * @param objectId ID of the object to operate on
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      *
      * @return Response object
      *
@@ -231,7 +231,7 @@ object_method_template = '''
      *
      * @param objectId ID of the object to operate on
      * @param inputObject input object (to be JSON serialized to an input hash)
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      *
      * @return Response object
      *
@@ -244,7 +244,7 @@ object_method_template = '''
      */
     public static <T> T {method_name}(String objectId, Object inputObject, Class<T> outputClass) {{
         {input_code}
-        return DXJSON.safeTreeToValue(
+        return DXJSON.safeTreeToValueIgnoreUnknown(
                 new DXHTTPRequest().request("/" + objectId + "/" + "{method_route}",
                         input, {retry_strategy_with_nonce}), outputClass);
     }}
@@ -252,7 +252,7 @@ object_method_template = '''
      * Invokes the {method_name} method with an empty input using the given environment, deserializing to an object of the specified class.{wiki_link}
      *
      * @param objectId ID of the object to operate on
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      * @param env environment object specifying the auth token and remote server and protocol
      *
      * @return Response object
@@ -272,7 +272,7 @@ object_method_template = '''
      *
      * @param objectId ID of the object to operate on
      * @param inputObject input object (to be JSON serialized to an input hash)
-     * @param outputClass class to deserialize the server reponse to
+     * @param outputClass class to deserialize the server response to (response properties it does not declare are ignored)
      * @param env environment object specifying the auth token and remote server and protocol
      *
      * @return Response object
@@ -286,7 +286,7 @@ object_method_template = '''
      */
     public static <T> T {method_name}(String objectId, Object inputObject, Class<T> outputClass, DXEnvironment env) {{
         {input_code}
-        return DXJSON.safeTreeToValue(
+        return DXJSON.safeTreeToValueIgnoreUnknown(
             new DXHTTPRequest(env).request("/" + objectId + "/" + "{method_route}",
                     input, {retry_strategy_with_nonce}), outputClass);
     }}
@@ -418,7 +418,7 @@ for method in json.loads(sys.stdin.read()):
     #
     # public static <T> T appRun(String objectId, Object inputObject, Class<T> outputClass) {
     #     JsonNode input = Nonce.updateNonce(mapper.valueToTree(inputObject));
-    #     return DXJSON.safeTreeToValue(
+    #     return DXJSON.safeTreeToValueIgnoreUnknown(
     #             new DXHTTPRequest().request("/" + objectId + "/" + "run",
     #                     input, RetryStrategy.SAFE_TO_RETRY), outputClass);
     # }

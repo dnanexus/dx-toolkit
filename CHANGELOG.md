@@ -8,11 +8,25 @@ Categories for each release: Added, Changed, Deprecated, Removed, Fixed, Securit
 
 ### Added
 
-* Java bindings: `DXSearch.FindExecutionsRequestBuilder.includeDescribeOutput(DXExecution.DescribeOptions)` to choose which describe fields are returned for jobs and analyses (`withCustomFields`, `withDefaultFields`, and `withIo`, which is deprecated because the platform ignores `io` when fields are specified)
+* DXJava: `DXSearch.FindExecutionsRequestBuilder.includeDescribeOutput(DXExecution.DescribeOptions)` to choose which describe fields are returned for jobs and analyses (`withCustomFields`, `withDefaultFields`, and `withIo`, which is deprecated because the platform ignores `io` when fields are specified)
 
 ### Changed
 
-* Java bindings: `DXExecution.Describe` and `DXJob.Describe` accessors that previously threw `NullPointerException` when a field was missing from the describe output (`getCreationDate`, `getModifiedDate`, `getProject`, `getProperties`, `getTags`, `getRootExecution`, `getWorkspace`, `getOriginJob`, `getStateTransitions`) now throw `IllegalStateException` with a descriptive message. Accessors that return `null` for a missing field are unchanged.
+* DXJava: `DXExecution.Describe` and `DXJob.Describe` accessors that previously threw `NullPointerException` when a field was missing from the describe output (`getCreationDate`, `getModifiedDate`, `getProject`, `getProperties`, `getTags`, `getRootExecution`, `getWorkspace`, `getOriginJob`, `getStateTransitions`) now throw `IllegalStateException` with a descriptive message. Accessors that return `null` for a missing field are unchanged.
+* DXJava: `DXJSON.safeTreeToValueIgnoreUnknown`, which deserializes JSON to a class while ignoring properties the class does not declare
+* Updated dependencies in dxpy
+  * Bumped `pip` to `26.3` (Python >= 3.10) and `26.0.1` (Python 3.9)
+  * Bumped `setuptools` to `84.2.1` (Python >= 3.10) and `82.0.1` (Python 3.9)
+  * Bumped `wheel` to `0.48.0` (Python >= 3.9) and `0.45.1` (Python 3.8)
+  * Bumped `pytest` to `9.2.0` (Python >= 3.10), `8.4.2` (Python 3.9) and `8.3.5` (Python 3.8)
+* Updated dependencies in DXJava
+  * Bumped `jackson-core` and `jackson-databind` from `2.18.2` to `2.18.12`
+  * Bumped `guava` from `33.4.0-jre` to `33.7.2-jre`
+  * Bumped `log4j-core` and `log4j-api` from `2.17.1` to `2.25.5`
+
+### Fixed
+
+* DXJava: `DXAPI` methods taking an output class no longer throw `UnrecognizedPropertyException` when an API response contains properties the output class does not declare (e.g. `readOnly` in `/system/whoami`). `DXJSON.safeTreeToValue` is unchanged and remains strict
 
 ## [422.0] - beta
 
