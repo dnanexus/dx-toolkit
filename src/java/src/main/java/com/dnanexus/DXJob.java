@@ -104,8 +104,12 @@ public final class DXJob extends DXExecution {
          * was run by a user directly or was run as a stage in an analysis.
          *
          * @return origin job
+         *
+         * @throws IllegalStateException if origin job was not retrieved with the describe call
          */
         public DXJob getOriginJob() {
+            Preconditions.checkState(describeOutput.originJob != null,
+                    "origin job is not accessible because it was not retrieved with the describe call");
             return DXJob.getInstanceWithEnvironment(describeOutput.originJob, env);
         }
 
@@ -184,8 +188,13 @@ public final class DXJob extends DXExecution {
          * appear in the state transition list).
          *
          * @return List of state transitions
+         *
+         * @throws IllegalStateException if state transitions were not retrieved with the describe
+         *         call
          */
         public List<StateTransition> getStateTransitions() {
+            Preconditions.checkState(describeOutput.stateTransitions != null,
+                    "state transitions are not accessible because they were not retrieved with the describe call");
             return ImmutableList.copyOf(describeOutput.stateTransitions);
         }
 
