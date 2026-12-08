@@ -311,17 +311,6 @@ class DXCLICompleter():
         else:
             return None
 
-def _login_session_only(args):
-    """Whether `dx login` saves to this session only. Otherwise it saves to this session and the global login."""
-    if args.no_save:
-        return True
-    # --token defaults to --save, to keep non-interactive scripts working
-    if args.save or args.token is not None:
-        return False
-    if INTERACTIVE_CLI:
-        return prompt_for_yn("Use this login in this session and its children only?", default=True)
-    return True
-
 def login(args):
     default_authserver = 'https://auth.dnanexus.com'
     using_default = False
@@ -405,8 +394,7 @@ def login(args):
             using_default = True
         sec_context = {'auth_token': args.token, 'auth_token_type': 'Bearer'}
 
-    session_only = _login_session_only(args)
-    dxpy.config.set_session_only(session_only)
+    dxpy.config.set_session_only(args.local)
 
     os.environ['DX_SECURITY_CONTEXT'] = json.dumps(sec_context)
     dxpy.set_security_context(sec_context)
@@ -461,8 +449,8 @@ def login(args):
               " to end this session."
         timeout = datetime.timedelta(seconds=token_res["expires_in"])
         print(fill(msg.format(mode=" with a read-only token" if args.read_only else "",
-                              scope=" (this session and its children only)" if session_only else "",
-                              conf_dir=dxpy.config.get_session_conf_dir() if session_only
+                              scope=" (this session and its children only)" if args.local else "",
+                              conf_dir=dxpy.config.get_session_conf_dir() if args.local
                               else dxpy.config.get_user_conf_dir(),
                               timeout=timeout,
                               tip=tip)))
@@ -4503,7 +4491,7 @@ class SetStagingEnv(argparse.Action):
         setattr(namespace, 'port', '443')
         setattr(namespace, 'protocol', 'https')
         setattr(namespace, 'staging', True)
-        # Not written here: --save/--no-save may not be parsed yet. login() saves it with the token.
+        # Not written here: --local may not be parsed yet. login() saves it with the token.
         set_api(protocol='https', host='stagingapi.dnanexus.com', port='443', write=False)
 
 class PrintDXVersion(argparse.Action):
@@ -4655,17 +4643,15 @@ port_action = parser_login.add_argument('--port', type=int, help='Log into the g
 protocol_action = parser_login.add_argument('--protocol', help='Used in conjunction with host and port arguments, gives the protocol to use when contacting auth server', default='https')
 host_action.help = port_action.help = protocol_action.help = argparse.SUPPRESS
 parser_login.add_argument('--noprojects', dest='projects', help='Do not print available projects', action='store_false')
-login_save_group = parser_login.add_mutually_exclusive_group()
-login_save_group.add_argument('--no-save', dest='no_save', action='store_true',
-                              help='Keep the login settings local to this session and its children.')
-login_save_group.add_argument('--save', action='store_true',
-                              help='Save the login settings for use as the default in unrelated dx sessions. The '
-                                   'default with --token')
+parser_login.add_argument('--save', help=argparse.SUPPRESS, action='store_true')
 parser_login.add_argument('--timeout', default='18h',
                           help='Timeout for this login token (in seconds, or use suffix s, m, h), default 18h')
 parser_login.add_argument('--read-only', action='store_true',
                           help='Log in in read-only mode, allowing to view but not change the state of the platform. '
                                'Not compatible with --token')
+parser_login.add_argument('--local', action='store_true',
+                          help='Keep the login session local to this process and its children.  Don\'t make it the '
+                               'default for unrelated sessions.')
 parser_login.add_argument('--staging', nargs=0, help=argparse.SUPPRESS, action=SetStagingEnv)
 parser_login.set_defaults(staging=False, func=login)
 register_parser(parser_login, categories='session')
@@ -4737,7 +4723,7 @@ register_parser(parser_setenv, categories='other')
 # clearenv
 #####################################
 parser_clearenv = subparsers.add_parser('clearenv', help='Clears all environment variables set by dx',
-                                        description='Clears all environment variables set by dx, for both this session and other terminals.  More specifically, it removes this session\'s settings and the saved login in ~/.dnanexus_config that other terminals use, even after "dx login --no-save".  Does not affect the environment variables currently set in your shell.', prog='dx clearenv')
+                                        description='Clears all environment variables set by dx, for both this session and other terminals.  More specifically, it removes this session\'s settings and the saved login in ~/.dnanexus_config that other terminals use, even after "dx login --local".  Does not affect the environment variables currently set in your shell.', prog='dx clearenv')
 parser_clearenv.add_argument('--reset', help='Reset dx environment variables to empty values. Use this to avoid interference between multiple dx sessions when using shell environment variables.',
                              action='store_true')
 parser_clearenv.set_defaults(func=clearenv, interactive=False)

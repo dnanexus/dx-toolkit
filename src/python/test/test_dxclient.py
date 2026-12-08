@@ -272,98 +272,68 @@ class TestDXLoginSave(DXLoginTestCase):
         self.assertTrue(os.path.exists(self.marker()))
         self.assertEqual(self.global_bytes(), global_bytes)
 
-    def test_no_save_leaves_global_login_unchanged(self):
+    def test_local_leaves_global_login_unchanged(self):
         self.seed_global_login(self.GLOBAL_CONTEXT)
         before = self.global_bytes()
-        exit_code, _, _ = self.login("--no-save", "--token", "user-token")
+        exit_code, _, _ = self.login("--local", "--token", "user-token")
         self.assertIsNone(exit_code)
         self.assert_saved_to_session_only("user-token", before)
 
-    def test_later_saves_in_session_only_session_leave_global_login_unchanged(self):
+    def test_later_saves_in_local_session_leave_global_login_unchanged(self):
         self.seed_global_login(self.GLOBAL_CONTEXT)
         before = self.global_bytes()
-        self.login("--no-save", "--token", "user-token")
+        self.login("--local", "--token", "user-token")
         dx_script.set_wd("/", True)
         self.assertEqual(self.global_bytes(), before)
         self.assertEqual(self.saved_session_env()["DX_CLI_WD"], "/")
 
-    def test_save_replaces_global_login_and_removes_marker(self):
+    def test_credentials_login_saves_globally_and_removes_marker(self):
         self.seed_global_login(self.GLOBAL_CONTEXT)
         dxpy.config.set_session_only(True)
-        with patch.object(dx_script, "prompt_for_yn") as prompt:
-            exit_code, stdout, _ = self.login("--save")
+        exit_code, stdout, _ = self.login()
         self.assertIsNone(exit_code)
-        prompt.assert_not_called()
         self.assert_saved_globally("new-token")
+        self.assertEqual(self.saved_username(), "alice")
         self.assertIn("You are now logged in.", stdout)
 
     def test_token_login_saves_globally(self):
         self.seed_global_login(self.GLOBAL_CONTEXT)
-        with patch.object(dx_script, "prompt_for_yn") as prompt:
-            self.login("--token", "user-token")
-        prompt.assert_not_called()
+        self.login("--token", "user-token")
         self.assert_saved_globally("user-token")
 
-    def test_read_only_login_without_terminal_saves_to_session_only(self):
+    def test_read_only_login_saves_globally(self):
         self.seed_global_login(self.GLOBAL_CONTEXT)
-        before = self.global_bytes()
-        with patch.object(dx_script, "prompt_for_yn") as prompt:
-            self.login("--read-only")
-        prompt.assert_not_called()
-        self.assert_saved_to_session_only("new-token", before)
+        self.login("--read-only")
+        self.assert_saved_globally("new-token")
 
-    def test_credentials_login_without_terminal_saves_to_session_only(self):
+    def test_read_only_local_login_saves_to_session_only(self):
         self.seed_global_login(self.GLOBAL_CONTEXT)
         before = self.global_bytes()
-        with patch.object(dx_script, "prompt_for_yn") as prompt:
-            exit_code, stdout, _ = self.login()
+        exit_code, stdout, _ = self.login("--read-only", "--local")
         self.assertIsNone(exit_code)
-        prompt.assert_not_called()
         self.assert_saved_to_session_only("new-token", before)
-        self.assertIn("You are now logged in (this session and its children only).", stdout)
+        self.assertIn("You are now logged in with a read-only token (this session and its children only).", stdout)
         self.assertFalse(os.path.exists(os.path.join(self.conf_dir, "DX_USERNAME")))
 
-    def login_on_terminal(self, *answers, argv=()):
+    def test_login_on_terminal_does_not_prompt(self):
         with patch.object(dx_script, "INTERACTIVE_CLI", True), \
-                patch.object(dx_script, "prompt_for_yn", side_effect=list(answers)) as prompt:
-            self.login(*argv)
-        return [c[0][0] for c in prompt.call_args_list]
-
-    def test_read_only_login_on_terminal_defaults_to_this_terminal(self):
-        self.seed_global_login(self.GLOBAL_CONTEXT)
-        before = self.global_bytes()
-        prompts = self.login_on_terminal(True, argv=["--read-only"])
-        self.assertEqual(prompts, ["Use this login in this session and its children only?"])
-        self.assert_saved_to_session_only("new-token", before)
-
-    def test_read_only_login_on_terminal_can_save_globally(self):
-        self.seed_global_login(self.GLOBAL_CONTEXT)
-        prompts = self.login_on_terminal(False, argv=["--read-only"])
-        self.assertEqual(prompts, ["Use this login in this session and its children only?"])
+                patch.object(dx_script, "prompt_for_yn") as prompt:
+            self.login()
+        prompt.assert_not_called()
         self.assert_saved_globally("new-token")
 
-    def test_credentials_login_on_terminal_defaults_to_this_terminal(self):
+    def test_save_is_accepted_and_hidden_from_help(self):
         self.seed_global_login(self.GLOBAL_CONTEXT)
-        before = self.global_bytes()
-        prompts = self.login_on_terminal(True)
-        self.assertEqual(prompts, ["Use this login in this session and its children only?"])
-        self.assert_saved_to_session_only("new-token", before)
-
-    def test_credentials_login_on_terminal_can_save_globally(self):
-        self.seed_global_login(self.GLOBAL_CONTEXT)
-        prompts = self.login_on_terminal(False)
-        self.assertEqual(prompts, ["Use this login in this session and its children only?"])
+        exit_code, _, _ = self.login("--save")
+        self.assertIsNone(exit_code)
         self.assert_saved_globally("new-token")
-        self.assertEqual(self.saved_username(), "alice")
+        help_text = dx_script.parser_login.format_help()
+        self.assertNotIn("--save", help_text)
+        self.assertNotIn("--no-save", help_text)
+        self.assertIn("--local", help_text)
 
-    def test_save_and_no_save_never_prompt_on_terminal(self):
-        self.assertEqual(self.login_on_terminal(argv=["--save"]), [])
-        self.assert_saved_globally("new-token")
-        self.assertEqual(self.login_on_terminal(argv=["--no-save"]), [])
-        self.assertTrue(os.path.exists(self.marker()))
-
-    def test_staging_no_save_saves_api_server_to_session_only(self):
-        exit_code, _, _ = self.login("--staging", "--no-save", "--token", "user-token")
+    def test_staging_local_saves_api_server_to_session_only(self):
+        exit_code, _, _ = self.login("--staging", "--local", "--token", "user-token")
         self.assertIsNone(exit_code)
         self.assertFalse(os.path.exists(self.global_file()))
         self.assertEqual(self.saved_session_env()["DX_APISERVER_HOST"], "stagingapi.dnanexus.com")
@@ -376,12 +346,6 @@ class TestDXLoginSave(DXLoginTestCase):
         self.assertEqual(len(self.server.calls_to("/system/newAuthToken")), 3)
         self.assertFalse(os.path.exists(os.path.join(self.conf_dir, "DX_USERNAME")))
         self.assertFalse(os.path.exists(os.path.join(self.session_dir(), "DX_USERNAME")))
-
-    def test_save_and_no_save_are_exclusive(self):
-        with patch("sys.stderr", new_callable=io.StringIO):
-            with self.assertRaises(SystemExit) as cm:
-                dx_script.parser.parse_args(["login", "--save", "--no-save"])
-        self.assertEqual(cm.exception.code, 2)
 
 
 class TestDXReadOnlySession(unittest.TestCase):
