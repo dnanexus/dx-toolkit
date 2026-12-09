@@ -312,7 +312,7 @@ class TestDXLoginSave(DXLoginTestCase):
         exit_code, stdout, _ = self.login("--read-only", "--local")
         self.assertIsNone(exit_code)
         self.assert_saved_to_session_only("new-token", before)
-        self.assertIn("You are now logged in with a read-only token (this session and its children only).", stdout)
+        self.assertIn("You are now logged in with a read-only token in this session and its children only.", stdout)
         self.assertFalse(os.path.exists(os.path.join(self.conf_dir, "DX_USERNAME")))
 
     def test_login_on_terminal_does_not_prompt(self):

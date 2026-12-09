@@ -449,7 +449,7 @@ def login(args):
               " to end this session."
         timeout = datetime.timedelta(seconds=token_res["expires_in"])
         print(fill(msg.format(mode=" with a read-only token" if args.read_only else "",
-                              scope=" (this session and its children only)" if args.local else "",
+                              scope=" in this session and its children only" if args.local else "",
                               conf_dir=dxpy.config.get_session_conf_dir() if args.local
                               else dxpy.config.get_user_conf_dir(),
                               timeout=timeout,
@@ -4723,7 +4723,7 @@ register_parser(parser_setenv, categories='other')
 # clearenv
 #####################################
 parser_clearenv = subparsers.add_parser('clearenv', help='Clears all environment variables set by dx',
-                                        description='Clears all environment variables set by dx, for both this session and other terminals.  More specifically, it removes this session\'s settings and the saved login in ~/.dnanexus_config that other terminals use, even after "dx login --local".  Does not affect the environment variables currently set in your shell.', prog='dx clearenv')
+                                        description='Removes this dx session\'s settings and the default dx settings from ~/.dnanexus_config and its subfolders. Does not affect the environment variables currently set in your shell.', prog='dx clearenv')
 parser_clearenv.add_argument('--reset', help='Reset dx environment variables to empty values. Use this to avoid interference between multiple dx sessions when using shell environment variables.',
                              action='store_true')
 parser_clearenv.set_defaults(func=clearenv, interactive=False)

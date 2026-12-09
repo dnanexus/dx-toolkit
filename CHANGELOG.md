@@ -16,7 +16,7 @@ Categories for each release: Added, Changed, Deprecated, Removed, Fixed, Securit
 ### Changed
 
 * `dx login --save` is no longer shown in the help. It is still accepted and has no effect, as before
-* `dx login` in a shell started from another logged-in shell no longer replaces the login of that other shell
+* A shell started from another shell keeps its own dx settings. `dx login`, `dx select` and `dx cd` in it no longer change the login, project or folder of the shell it was started from
 * `dx login --read-only` lists projects at VIEW instead of CONTRIBUTE
 * `dx get` of an app or applet skips its resources when the user's billing account is not visible, for example in a read-only session
 

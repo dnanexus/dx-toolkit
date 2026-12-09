@@ -307,10 +307,14 @@ class DXConfig(MutableMapping):
             _remove_ignore_errors(marker)
 
     def save(self):
-        session_conf_dir = self.get_session_conf_dir()
-        if not os.path.exists(os.path.join(session_conf_dir, self.SESSION_ONLY_MARKER)):
+        session_only = os.path.exists(os.path.join(self.get_session_conf_dir(), self.SESSION_ONLY_MARKER))
+        if not session_only:
             self._write_conf_dir(self._user_conf_dir)
+        session_conf_dir = self.get_session_conf_dir(own=True)
         self._write_conf_dir(session_conf_dir)
+        if session_only:
+            with _open_for_writing_with_permissions(os.path.join(session_conf_dir, self.SESSION_ONLY_MARKER), 0o600):
+                pass
         self._write_unsetenv(self._user_conf_dir)
 
     def _write_unsetenv(self, conf_dir):
