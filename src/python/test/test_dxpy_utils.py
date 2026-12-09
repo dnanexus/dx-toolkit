@@ -19,7 +19,7 @@
 
 from __future__ import print_function, unicode_literals, division, absolute_import
 
-import unittest, time, json, re, os
+import unittest, time, json, re, os, shutil, stat, tempfile
 import dateutil.parser
 import dxpy
 from dxpy import AppError, AppInternalError, DXError, DXFile, DXRecord
@@ -337,6 +337,118 @@ class TestDXConfig(unittest.TestCase):
         finally:
             os.environ.update(environ_backup)
             dxpy.config.__init__(suppress_warning=True)
+
+class TestDXConfigSessionOnly(unittest.TestCase):
+    def setUp(self):
+        self.tmp_dir = tempfile.mkdtemp()
+        self.conf_dir = os.path.join(self.tmp_dir, "conf")
+        self.environ_backup = os.environ.copy()
+        for var in list(os.environ):
+            if var.startswith("DX_"):
+                del os.environ[var]
+        os.environ["DX_USER_CONF_DIR"] = self.conf_dir
+        self.config = config.DXConfig(suppress_warning=True)
+
+    def tearDown(self):
+        os.environ.clear()
+        os.environ.update(self.environ_backup)
+        dxpy.config.__init__(suppress_warning=True)
+        shutil.rmtree(self.tmp_dir, ignore_errors=True)
+
+    def saved_wd(self, conf_dir):
+        with open(os.path.join(conf_dir, "DX_CLI_WD")) as fd:
+            return fd.read()
+
+    def marker(self):
+        return os.path.join(self.config.get_session_conf_dir(), config.DXConfig.SESSION_ONLY_MARKER)
+
+    def test_save_skips_global_conf_only_while_marked(self):
+        session_dir = self.config.get_session_conf_dir()
+        self.config.write("DX_CLI_WD", "/a")
+        self.assertEqual(self.saved_wd(self.conf_dir), "/a")
+        self.assertEqual(self.saved_wd(session_dir), "/a")
+
+        self.config.set_session_only(True)
+        self.config.write("DX_CLI_WD", "/b")
+        self.assertEqual(self.saved_wd(self.conf_dir), "/a")
+        self.assertEqual(self.saved_wd(session_dir), "/b")
+
+        self.config.set_session_only(False)
+        self.assertFalse(os.path.exists(self.marker()))
+        self.config.write("DX_CLI_WD", "/c")
+        self.assertEqual(self.saved_wd(self.conf_dir), "/c")
+        self.assertEqual(self.saved_wd(session_dir), "/c")
+
+    def test_set_session_only_creates_private_conf_dir(self):
+        self.config.set_session_only(True)
+        self.assertTrue(os.path.exists(self.marker()))
+        self.assertEqual(stat.S_IMODE(os.stat(self.conf_dir).st_mode), 0o700)
+
+    def test_clear_removes_marker(self):
+        self.config.set_session_only(True)
+        self.config.clear()
+        self.assertFalse(os.path.exists(self.marker()))
+
+    def start_in_nested_shell(self, outer_marked):
+        """
+        Simulates running in a shell started from another shell that is logged in: the grandparent process
+        has a session directory and the parent process has none. Returns (outer session dir, own session dir).
+        """
+        import psutil
+        parent = psutil.Process(os.getpid()).parent()
+        grandparent = parent.parent() if parent is not None else None
+        if grandparent is None or grandparent.pid == 0:
+            self.skipTest("needs a grandparent process")
+        sessions_dir = os.path.join(self.conf_dir, "sessions")
+        outer_dir = os.path.join(sessions_dir, str(grandparent.pid))
+        os.makedirs(outer_dir)
+        with open(os.path.join(outer_dir, "DX_CLI_WD"), "w") as fd:
+            fd.write("/outer")
+        if outer_marked:
+            open(os.path.join(outer_dir, config.DXConfig.SESSION_ONLY_MARKER), "w").close()
+        self.config = config.DXConfig(suppress_warning=True)
+        self.assertEqual(self.config.get_session_conf_dir(), outer_dir)
+        self.assertEqual(self.config["DX_CLI_WD"], "/outer")
+        return outer_dir, os.path.join(sessions_dir, str(parent.pid))
+
+    def test_session_only_in_nested_shell_leaves_outer_session_unchanged(self):
+        outer_dir, own_dir = self.start_in_nested_shell(outer_marked=False)
+        self.config.set_session_only(True)
+        # The own session starts as a copy of the inherited settings
+        self.assertEqual(self.saved_wd(own_dir), "/outer")
+        self.config.write("DX_CLI_WD", "/inner")
+        self.assertEqual(self.config.get_session_conf_dir(), own_dir)
+        self.assertEqual(self.saved_wd(own_dir), "/inner")
+        self.assertTrue(os.path.exists(os.path.join(own_dir, config.DXConfig.SESSION_ONLY_MARKER)))
+        self.assertEqual(self.saved_wd(outer_dir), "/outer")
+        self.assertFalse(os.path.exists(os.path.join(outer_dir, config.DXConfig.SESSION_ONLY_MARKER)))
+        self.assertFalse(os.path.exists(os.path.join(self.conf_dir, "DX_CLI_WD")))
+
+    def test_global_save_in_nested_shell_keeps_outer_session_only(self):
+        outer_dir, own_dir = self.start_in_nested_shell(outer_marked=True)
+        self.config.set_session_only(False)
+        self.config.write("DX_CLI_WD", "/inner")
+        self.assertEqual(self.saved_wd(own_dir), "/inner")
+        self.assertEqual(self.saved_wd(self.conf_dir), "/inner")
+        self.assertEqual(self.saved_wd(outer_dir), "/outer")
+        self.assertTrue(os.path.exists(os.path.join(outer_dir, config.DXConfig.SESSION_ONLY_MARKER)))
+
+    def test_save_in_nested_shell_without_login_leaves_outer_session_unchanged(self):
+        outer_dir, own_dir = self.start_in_nested_shell(outer_marked=False)
+        self.config.write("DX_CLI_WD", "/inner")
+        self.assertEqual(self.config.get_session_conf_dir(), own_dir)
+        self.assertEqual(self.saved_wd(own_dir), "/inner")
+        self.assertEqual(self.saved_wd(self.conf_dir), "/inner")
+        self.assertEqual(self.saved_wd(outer_dir), "/outer")
+        self.assertFalse(os.path.exists(os.path.join(own_dir, config.DXConfig.SESSION_ONLY_MARKER)))
+
+    def test_save_in_nested_shell_of_session_only_shell_stays_session_only(self):
+        outer_dir, own_dir = self.start_in_nested_shell(outer_marked=True)
+        self.config.write("DX_CLI_WD", "/inner")
+        self.assertEqual(self.saved_wd(own_dir), "/inner")
+        self.assertTrue(os.path.exists(os.path.join(own_dir, config.DXConfig.SESSION_ONLY_MARKER)))
+        self.assertEqual(self.saved_wd(outer_dir), "/outer")
+        self.assertFalse(os.path.exists(os.path.join(self.conf_dir, "DX_CLI_WD")))
 
 class TestPrettyPrint(unittest.TestCase):
     def test_flatten_json_array(self):
@@ -659,6 +771,56 @@ class TestNoProxy(unittest.TestCase):
         finally:
             server.shutdown()
             server.server_close()
+
+
+class TestReadOnlyPermissionDenied(unittest.TestCase):
+    """The API server refuses a read-only token used for a write with PermissionDenied, which dxpy raises as is."""
+
+    def request_with_error(self, error_type, message):
+        import threading
+        import traceback
+        from http.server import BaseHTTPRequestHandler, HTTPServer
+        from unittest import mock
+
+        class Handler(BaseHTTPRequestHandler):
+            def do_POST(self):
+                self.rfile.read(int(self.headers.get('Content-Length', 0)))
+                body = json.dumps({"error": {"type": error_type, "message": message}}).encode()
+                self.send_response(401)
+                self.send_header('Content-Type', 'application/json')
+                self.send_header('Content-Length', str(len(body)))
+                self.end_headers()
+                self.wfile.write(body)
+
+            def log_message(self, *args):
+                pass
+
+        server = HTTPServer(('127.0.0.1', 0), Handler)
+        threading.Thread(target=server.serve_forever, daemon=True).start()
+        url = 'http://127.0.0.1:{0}/project-xxxx/newFolder'.format(server.server_port)
+        try:
+            with mock.patch.dict(os.environ, {'no_proxy': '127.0.0.1'}), \
+                    mock.patch.object(dxpy, '_pool_manager', None), \
+                    mock.patch.object(dxpy, '_direct_pool_manager', None):
+                with self.assertRaises(dxpy.exceptions.PermissionDenied) as cm:
+                    dxpy.DXHTTPRequest(url, {}, prepend_srv=False, auth=None, max_retries=0)
+        finally:
+            server.shutdown()
+            server.server_close()
+        return cm.exception, "".join(traceback.format_exception_only(type(cm.exception), cm.exception)).strip()
+
+    def test_read_only_refusal_shows_server_message(self):
+        error, printed = self.request_with_error("PermissionDenied",
+                                                 "A read-only token cannot be used to perform this action")
+        self.assertIs(type(error), dxpy.exceptions.PermissionDenied)
+        self.assertIn("A read-only token cannot be used to perform this action", printed)
+
+    def test_other_permission_denied_keeps_server_message(self):
+        error, printed = self.request_with_error("PermissionDenied", "Not allowed to write to project-xxxx")
+        self.assertIs(type(error), dxpy.exceptions.PermissionDenied)
+        self.assertIn("Not allowed to write to project-xxxx", printed)
+        self.assertNotIn("read-only", printed)
+
 
 if __name__ == '__main__':
     unittest.main()

@@ -62,9 +62,10 @@ class DXConfig(MutableMapping):
 
     To save (serialize) the value of a variable to a persistent dxpy
     configuration file, use ``dxpy.config.write(key, value)`` or
-    ``dxpy.config.save()`` after assigning variable values. To clear
-    the values in persistent dxpy configuration, use
-    ``dxpy.config.clear()``.
+    ``dxpy.config.save()`` after assigning variable values. Saved values
+    apply to the current terminal and to future sessions, or only to the
+    current terminal if it is marked session-only. To clear the values
+    in persistent dxpy configuration, use ``dxpy.config.clear()``.
     """
     CORE_VAR_NAMES = {"DX_APISERVER_HOST", "DX_APISERVER_PORT",
                       "DX_APISERVER_PROTOCOL", "DX_PROJECT_CONTEXT_ID",
@@ -83,6 +84,7 @@ class DXConfig(MutableMapping):
         "DX_CLI_WD": "/"
     }
     _global_conf_dir = "/etc/dnanexus"
+    SESSION_ONLY_MARKER = "session_only"
 
     def __init__(self, suppress_warning=False):
         """
@@ -162,11 +164,14 @@ class DXConfig(MutableMapping):
     def get_user_conf_dir(self):
         return self._user_conf_dir
 
-    def get_session_conf_dir(self, cleanup=False):
+    def get_session_conf_dir(self, cleanup=False, own=False):
         """
         Tries to find the session configuration directory by looking in ~/.dnanexus_config/sessions/<PID>,
         where <PID> is pid of the parent of this process, then its parent, and so on.
         If none of those exist, the path for the immediate parent is given, even if it doesn't exist.
+
+        If *own* is True, the path for the immediate parent is given without looking at its ancestors, so that
+        a shell started from another shell does not get the session configuration directory of that other shell.
 
         If *cleanup* is True, looks up and deletes all session configuration directories that belong to nonexistent
         processes.
@@ -198,6 +203,8 @@ class DXConfig(MutableMapping):
             if parent_process is None:
                 parent_process = Process(os.getpid())
             default_session_dir = os.path.join(sessions_dir, str(parent_process.pid))
+            if own:
+                return default_session_dir
             while parent_process is not None and parent_process.pid != 0:
                 session_dir = os.path.join(sessions_dir, str(parent_process.pid))
                 if os.path.exists(session_dir):
@@ -277,9 +284,37 @@ class DXConfig(MutableMapping):
         self[item] = value
         self.save()
 
+    def set_session_only(self, session_only):
+        """
+        If *session_only* is True, marks the shell session so that later saves write only its session
+        configuration directory and leave ~/.dnanexus_config unchanged. If False, removes the mark.
+
+        Either way, the shell gets its own session configuration directory, holding a copy of the current
+        settings, so that later saves go there and not to the directory of a shell it was started from.
+        """
+        session_conf_dir = self.get_session_conf_dir(own=True)
+        # Create the user conf dir first so that makedirs does not leave it with default permissions
+        try:
+            os.makedirs(self._user_conf_dir, 0o700)
+        except OSError:
+            pass
+        self._write_conf_dir(session_conf_dir)
+        marker = os.path.join(session_conf_dir, self.SESSION_ONLY_MARKER)
+        if session_only:
+            with _open_for_writing_with_permissions(marker, 0o600):
+                pass
+        else:
+            _remove_ignore_errors(marker)
+
     def save(self):
-        self._write_conf_dir(self._user_conf_dir)
-        self._write_conf_dir(self.get_session_conf_dir())
+        session_only = os.path.exists(os.path.join(self.get_session_conf_dir(), self.SESSION_ONLY_MARKER))
+        if not session_only:
+            self._write_conf_dir(self._user_conf_dir)
+        session_conf_dir = self.get_session_conf_dir(own=True)
+        self._write_conf_dir(session_conf_dir)
+        if session_only:
+            with _open_for_writing_with_permissions(os.path.join(session_conf_dir, self.SESSION_ONLY_MARKER), 0o600):
+                pass
         self._write_unsetenv(self._user_conf_dir)
 
     def _write_unsetenv(self, conf_dir):
