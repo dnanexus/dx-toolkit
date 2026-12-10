@@ -367,7 +367,8 @@ def login(args):
                     idp_id = sso.lookup_idp(username)
                     if idp_id:
                         token_res = sso_login.run_sso_flow(authserver, idp_id, expires,
-                                                           prompt=getpass.getpass, output=print)
+                                                           prompt=getpass.getpass, output=print,
+                                                           no_browser=args.no_browser)
                         token_lifetime = datetime.timedelta(seconds=token_res['expires_in'])
                         break
                 credentials = get_credentials(username, password=password, get_otp=using_otp)
@@ -4660,6 +4661,7 @@ parser_login.add_argument('--save', help='Save token and other environment varia
                           action='store_true')
 parser_login.add_argument('--timeout', default='18h',
                           help='Timeout for this login token (in seconds, or use suffix s, m, h)')
+parser_login.add_argument('--no-browser', action='store_true')
 parser_login.add_argument('--staging', nargs=0, help=argparse.SUPPRESS, action=SetStagingEnv)
 parser_login.set_defaults(staging=False, func=login)
 register_parser(parser_login, categories='session')

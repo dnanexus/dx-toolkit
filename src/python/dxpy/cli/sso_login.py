@@ -18,9 +18,9 @@
 This submodule contains the single sign-on (SSO) login used by "dx login".
 
 When a local graphical browser is available, the Loopback flow opens it and
-receives the authorization callback on a local listener. Otherwise, the Code
-flow prints a link and asks the user to enter the one-time code shown by the
-browser.
+receives the authorization callback on a local listener. Otherwise, or with
+"dx login --no-browser", the Code flow prints a link and asks the user to enter
+the one-time code shown by the browser.
 '''
 
 from __future__ import print_function, unicode_literals, division, absolute_import
@@ -182,11 +182,12 @@ def run_loopback_flow(authserver, idp_id, expires, listener: LoopbackListener, b
         listener.close()
 
 
-def run_sso_flow(authserver, idp_id, expires, prompt, output):
+def run_sso_flow(authserver, idp_id, expires, prompt, output, no_browser=False):
     """
     Runs the SSO login flow and returns the response containing the API token.
+    If *no_browser* is set, uses Code flow without looking for a browser.
     """
-    browser = find_local_browser()
+    browser = None if no_browser else find_local_browser()
     if browser is None:
         return run_code_flow(authserver, idp_id, expires, prompt, output)
 
