@@ -97,15 +97,10 @@ def run_code_flow(authserver, idp_id, expires, prompt, output):
     that expires at *expires*. A code that is not valid is asked for again;
     the login ends after 3 rejected codes.
     *output* shows a line to the user (e.g. print). Never opens a browser.
-    Raises SSOUnavailable or SSOLoginEnded if the login cannot complete.
+    Raises SSOUnavailable (SSOCodeFlowDisabled if Code flow is turned off) or
+    SSOLoginEnded if the login cannot complete.
     """
-    try:
-        session = sso.start_code_flow(authserver, idp_id)
-    except sso.SSOCodeFlowDisabled:
-        raise sso.SSOUnavailable('Code-based SSO sign-in is disabled for your identity provider, and browser-based '
-                                 'sign-in is unavailable in this environment. Run "dx login" in an environment with '
-                                 'a graphical browser. If your identity provider permits API tokens, you can instead '
-                                 'create one on the Profile page of the DNAnexus website, then run "dx login --token".')
+    session = sso.start_code_flow(authserver, idp_id)
     attempt = 1
 
     output("To log in with single sign-on, open the following URL in a browser:")
@@ -188,13 +183,22 @@ def run_sso_flow(authserver, idp_id, expires, prompt, output, no_browser=False):
     If *no_browser* is set, uses Code flow without looking for a browser.
     """
     browser = None if no_browser else find_local_browser()
-    if browser is None:
-        return run_code_flow(authserver, idp_id, expires, prompt, output)
+    if browser is not None:
+        try:
+            listener = LoopbackListener(sso.normalize_one_time_code)
+        except OSError:
+            output("Could not start a local browser callback; using code-based sign-in.")
+        else:
+            return run_loopback_flow(authserver, idp_id, expires, listener, browser, output)
 
     try:
-        listener = LoopbackListener(sso.normalize_one_time_code)
-    except OSError:
-        output("Could not start a local browser callback; using code-based sign-in.")
         return run_code_flow(authserver, idp_id, expires, prompt, output)
-
-    return run_loopback_flow(authserver, idp_id, expires, listener, browser, output)
+    except sso.SSOCodeFlowDisabled:
+        if no_browser:
+            reason = ('Code-based SSO sign-in is disabled for your identity provider. Run "dx login" without '
+                      '--no-browser in an environment with a graphical browser.')
+        else:
+            reason = ('Code-based SSO sign-in is disabled for your identity provider, and browser-based sign-in is '
+                      'unavailable in this environment. Run "dx login" in an environment with a graphical browser.')
+        raise sso.SSOUnavailable(reason + ' If your identity provider permits API tokens, you can instead create '
+                                 'one on the Profile page of the DNAnexus website, then run "dx login --token".')
