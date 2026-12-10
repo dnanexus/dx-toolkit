@@ -38,7 +38,7 @@ from urllib.parse import urlencode, urlsplit
 import pexpect
 
 from dxpy.exceptions import EXPECTED_ERR_EXIT_STATUS
-from dxpy_testutil import override_environment, s256
+from dxpy_testutil import override_environment, run, s256
 
 spawn_extra_args = {"encoding": "utf-8"}
 
@@ -472,6 +472,23 @@ class TestDXLogin(unittest.TestCase):
         self.assertNotIn("/sso/authorize/", output)
         self.assertNotIn("Password", output)
         self.assertNotIn("Login error", output)
+
+    def test_sso_code_flow_disabled_with_no_browser(self):
+        self.fake.code_flow_enabled = False
+        self.fake.sso_id = SSO_ID
+        dx_login = self._spawn(" --no-browser", gui=True)
+        dx_login.expect("Username: ")
+        dx_login.sendline("alice")
+        dx_login.expect_exact("dxpy.sso.SSOUnavailable: Code-based SSO sign-in is disabled for your "
+                              "identity provider.")
+        dx_login.expect(r'Run\s+"dx\s+login"\s+without\s+--no-browser')
+        self.assertEqual(self._exit_status(dx_login), EXPECTED_ERR_EXIT_STATUS)
+        # A browser is available, but no Loopback session or other way of logging in is tried
+        self.assertEqual(self._paths(), ["/user/getSSOId", "/sso/initialize"])
+        self.assertEqual(self.fake.requests[1][1]["type"], "code")
+        output = dx_login.logfile_read.getvalue()
+        self.assertNotIn("Opening your browser", output)
+        self.assertNotIn("Password", output)
 
     def test_sso_finalize_not_retried(self):
         self.fake.errors["/sso/finalize"] = (500, {"error": {"type": "InternalError", "message": "Internal error"}})

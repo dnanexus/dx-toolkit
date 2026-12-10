@@ -451,6 +451,18 @@ class TestRunSsoFlow(unittest.TestCase):
         listener_class.assert_not_called()
         run_code_flow.assert_called_once_with(AUTHSERVER, "0oa123", EXPIRES, "prompt", "output")
 
+    def test_no_browser_uses_code_flow_without_browser_or_listener(self):
+        with patch.object(sso_login, "find_local_browser", return_value=Mock()) as find_local_browser, \
+                patch.object(sso_login, "LoopbackListener") as listener_class, \
+                patch.object(sso_login, "run_code_flow", return_value=TOKEN) as run_code_flow, \
+                patch.object(sso_login, "run_loopback_flow") as run_loopback_flow:
+            result = sso_login.run_sso_flow(AUTHSERVER, "0oa123", EXPIRES, "prompt", "output", no_browser=True)
+        self.assertIs(result, TOKEN)
+        find_local_browser.assert_not_called()
+        listener_class.assert_not_called()
+        run_loopback_flow.assert_not_called()
+        run_code_flow.assert_called_once_with(AUTHSERVER, "0oa123", EXPIRES, "prompt", "output")
+
     def test_bind_failure_uses_code_flow(self):
         output = Mock()
         with patch.object(sso_login, "find_local_browser", return_value=Mock()), \
