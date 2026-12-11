@@ -310,7 +310,9 @@ class DXConfig(MutableMapping):
                 fd.write(value)
 
     def clear(self, reset=False):
-        rmtree(self.get_session_conf_dir(), ignore_errors=True)
+        session_conf_dir = self._get_ppid_session_conf_dir(os.path.join(self._user_conf_dir, "sessions"))
+        rmtree(session_conf_dir, ignore_errors=True)
+        os.makedirs(session_conf_dir, 0o700, exist_ok=True)
         _remove_ignore_errors(os.path.join(self._user_conf_dir, "environment"))
         _remove_ignore_errors(os.path.join(self._user_conf_dir, "environment.json"))
         for f in self.STANDALONE_VAR_NAMES:
