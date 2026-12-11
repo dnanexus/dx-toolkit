@@ -16,17 +16,43 @@
 #   License for the specific language governing permissions and limitations
 #   under the License.
 
-import os, unittest, subprocess, sys
+import json, os, unittest, subprocess, sys
 from tempfile import NamedTemporaryFile, mkdtemp
 import pytest
 
 import dxpy
 import dxpy_testutil as testutil
 from dxpy.exceptions import DXError
+from dxpy.utils.completer import InstanceTypesCompleter
 
 # TODO: unit tests for dxpy.utils.completer
 
 IFS = '\013'
+
+
+class TestInstanceTypesCompleter(unittest.TestCase):
+    """Offline checks of the static instance type lists; no platform calls."""
+
+    def test_oci_nextflow_defaults_are_known_instance_types(self):
+        json_path = os.path.join(os.path.dirname(dxpy.__file__), 'nextflow',
+                                 'default_nextflow_instance_types.json')
+        with open(json_path) as fh:
+            defaults = json.load(fh)
+        oci_defaults = {region: name for region, name in defaults.items() if region.startswith('oci:')}
+        self.assertTrue(oci_defaults)
+        for region, name in oci_defaults.items():
+            self.assertIn(name, InstanceTypesCompleter.oci_preferred_instance_types,
+                          "Nextflow default for {} is not a known instance type".format(region))
+
+    def test_oci_amd_instance_types(self):
+        oci_types = InstanceTypesCompleter.oci_preferred_instance_types
+        for suffix in ('v4a', 'v5a'):
+            self.assertEqual(len([name for name in oci_types if '_{}_'.format(suffix) in name]), 35)
+            self.assertEqual(tuple(oci_types['oci:mem1_ssd1_{}_x2'.format(suffix)])[1:], (2, 3.9, 50))
+            self.assertEqual(tuple(oci_types['oci:mem2_ssd1_{}_x4'.format(suffix)])[1:], (4, 15.6, 150))
+            self.assertEqual(tuple(oci_types['oci:mem3_ssd2_{}_x64'.format(suffix)])[1:], (64, 500.0, 15200))
+            self.assertEqual(tuple(oci_types['oci:mem3_ssd3_{}_x32'.format(suffix)])[1:], (32, 250.0, 20000))
+        self.assertIn('oci:mem2_ssd1_v5a_x4', InstanceTypesCompleter().instance_type_names)
 
 
 class TestDXTabCompletion(unittest.TestCase):
