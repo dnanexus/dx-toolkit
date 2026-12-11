@@ -19,7 +19,7 @@
 
 from __future__ import print_function, unicode_literals, division, absolute_import
 
-import unittest, time, json, re, os, shutil, stat, tempfile
+import unittest, time, json, re, os, shutil, stat, subprocess, sys, tempfile
 import dateutil.parser
 import dxpy
 from dxpy import AppError, AppInternalError, DXError, DXFile, DXRecord
@@ -449,6 +449,137 @@ class TestDXConfigSessionOnly(unittest.TestCase):
         self.assertTrue(os.path.exists(os.path.join(own_dir, config.DXConfig.SESSION_ONLY_MARKER)))
         self.assertEqual(self.saved_wd(outer_dir), "/outer")
         self.assertFalse(os.path.exists(os.path.join(self.conf_dir, "DX_CLI_WD")))
+
+class TestDXConfigClear(unittest.TestCase):
+    """
+    Simulates running in a shell started from another shell: the parent of this process stands for the child shell
+    and its parent for the shell it was started from.
+    """
+    def setUp(self):
+        try:
+            import psutil
+        except ImportError:
+            self.skipTest("needs psutil")
+        own_process = psutil.Process(os.getpid()).parent()
+        outer_process = own_process.parent() if own_process is not None else None
+        if outer_process is None or outer_process.pid == 0:
+            self.skipTest("needs a grandparent process")
+
+        self.tmp_dir = tempfile.mkdtemp()
+        self.conf_dir = os.path.join(self.tmp_dir, "conf")
+        sessions_dir = os.path.join(self.conf_dir, "sessions")
+        self.own_dir = os.path.join(sessions_dir, str(own_process.pid))
+        self.outer_dir = os.path.join(sessions_dir, str(outer_process.pid))
+        self.environ_backup = os.environ.copy()
+        for var in list(os.environ):
+            if var.startswith("DX_"):
+                del os.environ[var]
+        os.environ["DX_USER_CONF_DIR"] = self.conf_dir
+
+    def tearDown(self):
+        os.environ.clear()
+        os.environ.update(self.environ_backup)
+        dxpy.config.__init__(suppress_warning=True)
+        shutil.rmtree(self.tmp_dir, ignore_errors=True)
+
+    def load(self):
+        for var in config.DXConfig.VAR_NAMES:
+            os.environ.pop(var, None)
+        return config.DXConfig(suppress_warning=True)
+
+    def write_wd(self, conf_dir, value):
+        if not os.path.exists(conf_dir):
+            os.makedirs(conf_dir)
+        with open(os.path.join(conf_dir, "DX_CLI_WD"), "w") as fd:
+            fd.write(value)
+
+    def saved_wd(self, conf_dir):
+        with open(os.path.join(conf_dir, "DX_CLI_WD")) as fd:
+            return fd.read()
+
+    def assert_cleared(self, c):
+        self.assertEqual(c.get_session_conf_dir(), self.own_dir)
+        self.assertEqual(os.listdir(self.own_dir), [])
+        self.assertNotIn(c.get("DX_CLI_WD"), ("/outer", "/inner", "/user"))
+
+    def test_clear_in_child_without_own_session_keeps_outer_session(self):
+        self.write_wd(self.outer_dir, "/outer")
+        c = self.load()
+        self.assertEqual(c.get_session_conf_dir(), self.outer_dir)
+        self.assertEqual(c["DX_CLI_WD"], "/outer")
+
+        c.clear()
+        self.assert_cleared(self.load())
+        self.assertEqual(self.saved_wd(self.outer_dir), "/outer")
+
+    def test_clear_in_child_with_own_session_keeps_outer_session(self):
+        self.write_wd(self.outer_dir, "/outer")
+        self.write_wd(self.own_dir, "/inner")
+        c = self.load()
+        self.assertEqual(c["DX_CLI_WD"], "/inner")
+
+        c.clear()
+        self.assert_cleared(self.load())
+        self.assertEqual(self.saved_wd(self.outer_dir), "/outer")
+
+    def test_clear_twice_keeps_outer_session(self):
+        self.write_wd(self.outer_dir, "/outer")
+        c = self.load()
+        for _ in range(2):
+            c.clear()
+            c = self.load()
+            self.assert_cleared(c)
+            self.assertEqual(self.saved_wd(self.outer_dir), "/outer")
+
+    def test_clear_removes_user_conf(self):
+        self.write_wd(self.conf_dir, "/user")
+        for name in ("environment", "environment.json", "DX_USERNAME", "DX_PROJECT_CONTEXT_NAME"):
+            open(os.path.join(self.conf_dir, name), "w").close()
+        c = self.load()
+        self.assertEqual(c["DX_CLI_WD"], "/user")
+
+        c.clear()
+        for name in ("environment", "environment.json", "DX_CLI_WD", "DX_USERNAME", "DX_PROJECT_CONTEXT_NAME"):
+            self.assertFalse(os.path.exists(os.path.join(self.conf_dir, name)), name)
+        self.assert_cleared(self.load())
+
+    def test_clear_without_conf_dir(self):
+        self.assertFalse(os.path.exists(self.conf_dir))
+        self.load().clear()
+        self.assertEqual(os.listdir(self.own_dir), [])
+        self.assertEqual(stat.S_IMODE(os.stat(self.own_dir).st_mode), 0o700)
+
+    def test_save_after_clear_stays_in_child(self):
+        self.write_wd(self.outer_dir, "/outer")
+        self.load().clear()
+
+        c = self.load()
+        c.write("DX_CLI_WD", "/inner")
+        self.assertEqual(self.saved_wd(self.own_dir), "/inner")
+        self.assertEqual(self.saved_wd(self.conf_dir), "/inner")
+        self.assertEqual(self.saved_wd(self.outer_dir), "/outer")
+        self.assertEqual(self.load()["DX_CLI_WD"], "/inner")
+
+    def test_clear_reset_in_child_keeps_outer_session(self):
+        self.write_wd(self.outer_dir, "/outer")
+        self.load().clear(reset=True)
+        self.assertEqual(self.saved_wd(self.own_dir), "/")
+        self.assertEqual(self.saved_wd(self.conf_dir), "/")
+        self.assertEqual(self.saved_wd(self.outer_dir), "/outer")
+        self.assertEqual(self.load()["DX_CLI_WD"], "/")
+
+    def test_processes_started_from_cleared_child_are_cleared(self):
+        self.write_wd(self.outer_dir, "/outer")
+        self.load().clear()
+
+        code = ("import dxpy; print(dxpy.config.get_session_conf_dir()); "
+                "print(dxpy.config.get('DX_CLI_WD', ''))")
+        env = {k: v for k, v in os.environ.items() if k not in config.DXConfig.VAR_NAMES}
+        env["PYTHONPATH"] = os.pathsep.join(p for p in sys.path if p)
+        out = subprocess.check_output([sys.executable, "-c", code], env=env).decode().splitlines()
+        self.assertEqual(out[0], self.own_dir)
+        self.assertNotEqual(out[1], "/outer")
+        self.assertEqual(self.saved_wd(self.outer_dir), "/outer")
 
 class TestPrettyPrint(unittest.TestCase):
     def test_flatten_json_array(self):
