@@ -571,7 +571,89 @@ class InstanceTypesCompleter():
               InstanceTypeSpec('oci:mem3_ssd3_v3i_x8', 8, 62.5, 5000),
               InstanceTypeSpec('oci:mem3_ssd3_v3i_x12', 12, 93.8, 7500),
               InstanceTypeSpec('oci:mem3_ssd3_v3i_x24', 24, 187.5, 15000),
-              InstanceTypeSpec('oci:mem3_ssd3_v3i_x32', 32, 250.0, 20000)):
+              InstanceTypeSpec('oci:mem3_ssd3_v3i_x32', 32, 250.0, 20000),
+
+              InstanceTypeSpec('oci:mem1_ssd1_v4a_x2', 2, 3.9, 50),
+              InstanceTypeSpec('oci:mem1_ssd1_v4a_x4', 4, 7.8, 100),
+              InstanceTypeSpec('oci:mem1_ssd1_v4a_x8', 8, 15.6, 200),
+              InstanceTypeSpec('oci:mem1_ssd1_v4a_x16', 16, 31.3, 400),
+              InstanceTypeSpec('oci:mem1_ssd1_v4a_x32', 32, 62.5, 800),
+              InstanceTypeSpec('oci:mem1_ssd1_v4a_x64', 64, 125.0, 1600),
+
+              InstanceTypeSpec('oci:mem1_ssd2_v4a_x2', 2, 3.9, 160),
+              InstanceTypeSpec('oci:mem1_ssd2_v4a_x4', 4, 7.8, 320),
+              InstanceTypeSpec('oci:mem1_ssd2_v4a_x8', 8, 15.6, 640),
+              InstanceTypeSpec('oci:mem1_ssd2_v4a_x16', 16, 31.3, 1280),
+              InstanceTypeSpec('oci:mem1_ssd2_v4a_x32', 32, 62.5, 2560),
+              InstanceTypeSpec('oci:mem1_ssd2_v4a_x64', 64, 125.0, 5120),
+
+              InstanceTypeSpec('oci:mem2_ssd1_v4a_x2', 2, 7.8, 75),
+              InstanceTypeSpec('oci:mem2_ssd1_v4a_x4', 4, 15.6, 150),
+              InstanceTypeSpec('oci:mem2_ssd1_v4a_x8', 8, 31.3, 300),
+              InstanceTypeSpec('oci:mem2_ssd1_v4a_x16', 16, 62.5, 600),
+              InstanceTypeSpec('oci:mem2_ssd1_v4a_x32', 32, 125.0, 1200),
+              InstanceTypeSpec('oci:mem2_ssd1_v4a_x64', 64, 250.0, 2400),
+
+              InstanceTypeSpec('oci:mem3_ssd1_v4a_x2', 2, 15.6, 75),
+              InstanceTypeSpec('oci:mem3_ssd1_v4a_x4', 4, 31.3, 150),
+              InstanceTypeSpec('oci:mem3_ssd1_v4a_x8', 8, 62.5, 300),
+              InstanceTypeSpec('oci:mem3_ssd1_v4a_x16', 16, 125.0, 600),
+              InstanceTypeSpec('oci:mem3_ssd1_v4a_x32', 32, 250.0, 1200),
+              InstanceTypeSpec('oci:mem3_ssd1_v4a_x64', 64, 500.0, 2400),
+
+              InstanceTypeSpec('oci:mem3_ssd2_v4a_x2', 2, 15.6, 475),
+              InstanceTypeSpec('oci:mem3_ssd2_v4a_x4', 4, 31.3, 950),
+              InstanceTypeSpec('oci:mem3_ssd2_v4a_x8', 8, 62.5, 1900),
+              InstanceTypeSpec('oci:mem3_ssd2_v4a_x16', 16, 125.0, 3800),
+              InstanceTypeSpec('oci:mem3_ssd2_v4a_x32', 32, 250.0, 7600),
+              InstanceTypeSpec('oci:mem3_ssd2_v4a_x64', 64, 500.0, 15200),
+
+              InstanceTypeSpec('oci:mem3_ssd3_v4a_x2', 2, 15.6, 1250),
+              InstanceTypeSpec('oci:mem3_ssd3_v4a_x4', 4, 31.3, 2500),
+              InstanceTypeSpec('oci:mem3_ssd3_v4a_x8', 8, 62.5, 5000),
+              InstanceTypeSpec('oci:mem3_ssd3_v4a_x16', 16, 125.0, 10000),
+              InstanceTypeSpec('oci:mem3_ssd3_v4a_x32', 32, 250.0, 20000),
+
+              InstanceTypeSpec('oci:mem1_ssd1_v5a_x2', 2, 3.9, 50),
+              InstanceTypeSpec('oci:mem1_ssd1_v5a_x4', 4, 7.8, 100),
+              InstanceTypeSpec('oci:mem1_ssd1_v5a_x8', 8, 15.6, 200),
+              InstanceTypeSpec('oci:mem1_ssd1_v5a_x16', 16, 31.3, 400),
+              InstanceTypeSpec('oci:mem1_ssd1_v5a_x32', 32, 62.5, 800),
+              InstanceTypeSpec('oci:mem1_ssd1_v5a_x64', 64, 125.0, 1600),
+
+              InstanceTypeSpec('oci:mem1_ssd2_v5a_x2', 2, 3.9, 160),
+              InstanceTypeSpec('oci:mem1_ssd2_v5a_x4', 4, 7.8, 320),
+              InstanceTypeSpec('oci:mem1_ssd2_v5a_x8', 8, 15.6, 640),
+              InstanceTypeSpec('oci:mem1_ssd2_v5a_x16', 16, 31.3, 1280),
+              InstanceTypeSpec('oci:mem1_ssd2_v5a_x32', 32, 62.5, 2560),
+              InstanceTypeSpec('oci:mem1_ssd2_v5a_x64', 64, 125.0, 5120),
+
+              InstanceTypeSpec('oci:mem2_ssd1_v5a_x2', 2, 7.8, 75),
+              InstanceTypeSpec('oci:mem2_ssd1_v5a_x4', 4, 15.6, 150),
+              InstanceTypeSpec('oci:mem2_ssd1_v5a_x8', 8, 31.3, 300),
+              InstanceTypeSpec('oci:mem2_ssd1_v5a_x16', 16, 62.5, 600),
+              InstanceTypeSpec('oci:mem2_ssd1_v5a_x32', 32, 125.0, 1200),
+              InstanceTypeSpec('oci:mem2_ssd1_v5a_x64', 64, 250.0, 2400),
+
+              InstanceTypeSpec('oci:mem3_ssd1_v5a_x2', 2, 15.6, 75),
+              InstanceTypeSpec('oci:mem3_ssd1_v5a_x4', 4, 31.3, 150),
+              InstanceTypeSpec('oci:mem3_ssd1_v5a_x8', 8, 62.5, 300),
+              InstanceTypeSpec('oci:mem3_ssd1_v5a_x16', 16, 125.0, 600),
+              InstanceTypeSpec('oci:mem3_ssd1_v5a_x32', 32, 250.0, 1200),
+              InstanceTypeSpec('oci:mem3_ssd1_v5a_x64', 64, 500.0, 2400),
+
+              InstanceTypeSpec('oci:mem3_ssd2_v5a_x2', 2, 15.6, 475),
+              InstanceTypeSpec('oci:mem3_ssd2_v5a_x4', 4, 31.3, 950),
+              InstanceTypeSpec('oci:mem3_ssd2_v5a_x8', 8, 62.5, 1900),
+              InstanceTypeSpec('oci:mem3_ssd2_v5a_x16', 16, 125.0, 3800),
+              InstanceTypeSpec('oci:mem3_ssd2_v5a_x32', 32, 250.0, 7600),
+              InstanceTypeSpec('oci:mem3_ssd2_v5a_x64', 64, 500.0, 15200),
+
+              InstanceTypeSpec('oci:mem3_ssd3_v5a_x2', 2, 15.6, 1250),
+              InstanceTypeSpec('oci:mem3_ssd3_v5a_x4', 4, 31.3, 2500),
+              InstanceTypeSpec('oci:mem3_ssd3_v5a_x8', 8, 62.5, 5000),
+              InstanceTypeSpec('oci:mem3_ssd3_v5a_x16', 16, 125.0, 10000),
+              InstanceTypeSpec('oci:mem3_ssd3_v5a_x32', 32, 250.0, 20000)):
         oci_preferred_instance_types[i.Name] = i
 
     gpu_instance_types = OrderedDict()
