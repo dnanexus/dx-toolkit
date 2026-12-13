@@ -164,14 +164,11 @@ class DXConfig(MutableMapping):
     def get_user_conf_dir(self):
         return self._user_conf_dir
 
-    def get_session_conf_dir(self, cleanup=False, own=False):
+    def get_session_conf_dir(self, cleanup=False):
         """
         Tries to find the session configuration directory by looking in ~/.dnanexus_config/sessions/<PID>,
         where <PID> is pid of the parent of this process, then its parent, and so on.
         If none of those exist, the path for the immediate parent is given, even if it doesn't exist.
-
-        If *own* is True, the path for the immediate parent is given without looking at its ancestors, so that
-        a shell started from another shell does not get the session configuration directory of that other shell.
 
         If *cleanup* is True, looks up and deletes all session configuration directories that belong to nonexistent
         processes.
@@ -203,8 +200,6 @@ class DXConfig(MutableMapping):
             if parent_process is None:
                 parent_process = Process(os.getpid())
             default_session_dir = os.path.join(sessions_dir, str(parent_process.pid))
-            if own:
-                return default_session_dir
             while parent_process is not None and parent_process.pid != 0:
                 session_dir = os.path.join(sessions_dir, str(parent_process.pid))
                 if os.path.exists(session_dir):
@@ -288,11 +283,8 @@ class DXConfig(MutableMapping):
         """
         If *session_only* is True, marks the shell session so that later saves write only its session
         configuration directory and leave ~/.dnanexus_config unchanged. If False, removes the mark.
-
-        Either way, the shell gets its own session configuration directory, holding a copy of the current
-        settings, so that later saves go there and not to the directory of a shell it was started from.
         """
-        session_conf_dir = self.get_session_conf_dir(own=True)
+        session_conf_dir = self.get_session_conf_dir()
         # Create the user conf dir first so that makedirs does not leave it with default permissions
         try:
             os.makedirs(self._user_conf_dir, 0o700)
@@ -307,14 +299,10 @@ class DXConfig(MutableMapping):
             _remove_ignore_errors(marker)
 
     def save(self):
-        session_only = os.path.exists(os.path.join(self.get_session_conf_dir(), self.SESSION_ONLY_MARKER))
-        if not session_only:
+        session_conf_dir = self.get_session_conf_dir()
+        if not os.path.exists(os.path.join(session_conf_dir, self.SESSION_ONLY_MARKER)):
             self._write_conf_dir(self._user_conf_dir)
-        session_conf_dir = self.get_session_conf_dir(own=True)
         self._write_conf_dir(session_conf_dir)
-        if session_only:
-            with _open_for_writing_with_permissions(os.path.join(session_conf_dir, self.SESSION_ONLY_MARKER), 0o600):
-                pass
         self._write_unsetenv(self._user_conf_dir)
 
     def _write_unsetenv(self, conf_dir):

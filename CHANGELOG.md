@@ -16,7 +16,6 @@ Categories for each release: Added, Changed, Deprecated, Removed, Fixed, Securit
 ### Changed
 
 * `dx login --save` is hidden from the help
-* A shell started from another shell keeps its own dx settings. Commands from child process are no longer overwrite parent configuration.
 * `dx login --read-only` lists projects at VIEW instead of CONTRIBUTE
 * `dx get` of an app or applet skips its resources when the user's billing account is not visible, for example in a read-only session
 
