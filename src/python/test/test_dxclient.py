@@ -348,6 +348,61 @@ class TestDXLoginSave(DXLoginTestCase):
         self.assertFalse(os.path.exists(os.path.join(self.session_dir(), "DX_USERNAME")))
 
 
+class TestDXLoginInheritedSessionWarning(DXLoginTestCase):
+    """Simulates "dx login" in a shell started from a logged-in shell: the parent of the test process stands for
+    the child shell and the grandparent for the shell it was started from."""
+
+    def setUp(self):
+        super(TestDXLoginInheritedSessionWarning, self).setUp()
+        import psutil
+        own_process = psutil.Process(os.getpid()).parent()
+        outer_process = own_process.parent() if own_process is not None else None
+        if outer_process is None or outer_process.pid == 0:
+            self.skipTest("needs a grandparent process")
+        sessions_dir = os.path.join(self.conf_dir, "sessions")
+        self.own_dir = os.path.join(sessions_dir, str(own_process.pid))
+        self.outer_dir = os.path.join(sessions_dir, str(outer_process.pid))
+
+    def assert_warned(self, stderr):
+        self.assertIn("WARNING: This login also replaces the dx login of the parent shell, which shares its session "
+                      "with this shell.", stderr)
+
+    def test_login_warns_when_it_replaces_outer_session(self):
+        os.makedirs(self.outer_dir)
+        exit_code, _, stderr = self.login("--token", "user-token")
+        self.assertIsNone(exit_code)
+        self.assert_warned(stderr)
+        self.assertEqual(self.session_dir(), self.outer_dir)
+        self.assertEqual(self.saved_session_security_context()["auth_token"], "user-token")
+
+    def test_local_login_warns_when_it_replaces_outer_session(self):
+        os.makedirs(self.outer_dir)
+        exit_code, _, stderr = self.login("--local", "--token", "user-token")
+        self.assertIsNone(exit_code)
+        self.assert_warned(stderr)
+
+    def test_password_login_warns_before_asking_for_credentials(self):
+        os.makedirs(self.outer_dir)
+        self.server.new_token_error = dxpy.exceptions.DXAPIError(
+            {"error": {"type": "UsernameOrPasswordError", "message": "Incorrect username and/or password"}}, 401)
+        _, _, stderr = self.login()
+        self.assert_warned(stderr)
+        self.assertLess(stderr.index("WARNING"), stderr.index("Incorrect username and/or password"))
+
+    def test_login_does_not_warn_without_outer_session(self):
+        exit_code, _, stderr = self.login("--token", "user-token")
+        self.assertIsNone(exit_code)
+        self.assertNotIn("WARNING", stderr)
+
+    def test_login_does_not_warn_with_own_session(self):
+        os.makedirs(self.outer_dir)
+        os.makedirs(self.own_dir)
+        exit_code, _, stderr = self.login("--token", "user-token")
+        self.assertIsNone(exit_code)
+        self.assertNotIn("WARNING", stderr)
+        self.assertEqual(self.session_dir(), self.own_dir)
+
+
 class TestDXReadOnlySession(unittest.TestCase):
     """Checks commands other than "dx login" in a read-only session, with the API mocked."""
 
