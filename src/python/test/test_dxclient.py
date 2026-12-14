@@ -364,8 +364,7 @@ class TestDXLoginInheritedSessionWarning(DXLoginTestCase):
         self.outer_dir = os.path.join(sessions_dir, str(outer_process.pid))
 
     def assert_warned(self, stderr):
-        self.assertIn("WARNING: This login also replaces the dx login of the parent shell, which shares its session "
-                      "with this shell.", stderr)
+        self.assertIn("WARNING: This login will replace the dx login of the parent shell.", stderr)
 
     def test_login_warns_when_it_replaces_outer_session(self):
         os.makedirs(self.outer_dir)
