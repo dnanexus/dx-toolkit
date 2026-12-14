@@ -10,6 +10,7 @@ Categories for each release: Added, Changed, Deprecated, Removed, Fixed, Securit
 
 * `dx login --read-only` logs in with a read-only token, which can view but not change the platform. It cannot be used with `--token`
 * `dx login --local` keeps the login in the current session and its children, without making it the default for other sessions
+* `dx login` warns when the shell shares its dx session with the shell it was started from, since the login also replaces the login of that shell
 * In a read-only session, an action that needs write access fails with `PermissionDenied`. So does `dx login --read-only` when read-only tokens are not enabled on the auth server
 * The dxpy User-Agent includes an `ai-agent/<name>` token when an AI coding agent such as Claude Code, Codex or Cursor runs dx. Set `DX_USER_AGENT_NO_AGENT_INFO=1` to leave it out
 

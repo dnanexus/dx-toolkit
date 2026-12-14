@@ -389,6 +389,35 @@ class TestDXConfigSessionOnly(unittest.TestCase):
         self.config.clear()
         self.assertFalse(os.path.exists(self.marker()))
 
+    def session_dirs_of_nested_shell(self):
+        import psutil
+        own_process = psutil.Process(os.getpid()).parent()
+        outer_process = own_process.parent() if own_process is not None else None
+        if outer_process is None or outer_process.pid == 0:
+            self.skipTest("needs a grandparent process")
+        sessions_dir = os.path.join(self.conf_dir, "sessions")
+        return os.path.join(sessions_dir, str(own_process.pid)), os.path.join(sessions_dir, str(outer_process.pid))
+
+    def test_no_inherited_session_without_session_dirs(self):
+        self.assertIsNone(self.config.get_inherited_session_conf_dir())
+
+    def test_inherited_session_is_outer_session(self):
+        _, outer_dir = self.session_dirs_of_nested_shell()
+        os.makedirs(outer_dir)
+        self.assertEqual(self.config.get_inherited_session_conf_dir(), outer_dir)
+
+    def test_no_inherited_session_with_own_session(self):
+        own_dir, outer_dir = self.session_dirs_of_nested_shell()
+        os.makedirs(outer_dir)
+        os.makedirs(own_dir)
+        self.assertIsNone(self.config.get_inherited_session_conf_dir())
+
+    def test_no_inherited_session_after_own_save(self):
+        own_dir, _ = self.session_dirs_of_nested_shell()
+        self.config.write("DX_CLI_WD", "/a")
+        self.assertTrue(os.path.isdir(own_dir))
+        self.assertIsNone(self.config.get_inherited_session_conf_dir())
+
 class TestPrettyPrint(unittest.TestCase):
     def test_flatten_json_array(self):
         json_string = (

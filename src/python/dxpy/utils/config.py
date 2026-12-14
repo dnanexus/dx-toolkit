@@ -215,6 +215,13 @@ class DXConfig(MutableMapping):
             warn(fill("Unexpected error while retrieving session configuration: " + format_exception(e)))
         return self._get_ppid_session_conf_dir(sessions_dir)
 
+    def get_inherited_session_conf_dir(self):
+        session_conf_dir = self.get_session_conf_dir()
+        own_session_conf_dir = self._get_ppid_session_conf_dir(os.path.join(self._user_conf_dir, "sessions"))
+        if session_conf_dir != own_session_conf_dir and os.path.isdir(session_conf_dir):
+            return session_conf_dir
+        return None
+
     def _get_ppid_session_conf_dir(self, sessions_dir):
         try:
             return os.path.join(sessions_dir, str(os.getppid()))
