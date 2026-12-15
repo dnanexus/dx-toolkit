@@ -64,7 +64,7 @@ class DXConfig(MutableMapping):
     configuration file, use ``dxpy.config.write(key, value)`` or
     ``dxpy.config.save()`` after assigning variable values. Saved values
     apply to the current terminal and to future sessions, or only to the
-    current terminal if it is marked session-only. To clear the values
+    current terminal if it is a local session. To clear the values
     in persistent dxpy configuration, use ``dxpy.config.clear()``.
     """
     CORE_VAR_NAMES = {"DX_APISERVER_HOST", "DX_APISERVER_PORT",
@@ -84,7 +84,7 @@ class DXConfig(MutableMapping):
         "DX_CLI_WD": "/"
     }
     _global_conf_dir = "/etc/dnanexus"
-    SESSION_ONLY_MARKER = "session_only"
+    LOCAL_SESSION_MARKER = "local_session"
 
     def __init__(self, suppress_warning=False):
         """
@@ -286,9 +286,9 @@ class DXConfig(MutableMapping):
         self[item] = value
         self.save()
 
-    def set_session_only(self, session_only):
+    def set_local_session(self, local_session):
         """
-        If *session_only* is True, marks the shell session so that later saves write only its session
+        If *local_session* is True, marks the shell session so that later saves write only its session
         configuration directory and leave ~/.dnanexus_config unchanged. If False, removes the mark.
         """
         session_conf_dir = self.get_session_conf_dir()
@@ -298,8 +298,8 @@ class DXConfig(MutableMapping):
         except OSError:
             pass
         self._write_conf_dir(session_conf_dir)
-        marker = os.path.join(session_conf_dir, self.SESSION_ONLY_MARKER)
-        if session_only:
+        marker = os.path.join(session_conf_dir, self.LOCAL_SESSION_MARKER)
+        if local_session:
             with _open_for_writing_with_permissions(marker, 0o600):
                 pass
         else:
@@ -307,7 +307,7 @@ class DXConfig(MutableMapping):
 
     def save(self):
         session_conf_dir = self.get_session_conf_dir()
-        if not os.path.exists(os.path.join(session_conf_dir, self.SESSION_ONLY_MARKER)):
+        if not os.path.exists(os.path.join(session_conf_dir, self.LOCAL_SESSION_MARKER)):
             self._write_conf_dir(self._user_conf_dir)
         self._write_conf_dir(session_conf_dir)
         self._write_unsetenv(self._user_conf_dir)

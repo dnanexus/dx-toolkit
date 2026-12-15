@@ -397,7 +397,7 @@ def login(args):
             using_default = True
         sec_context = {'auth_token': args.token, 'auth_token_type': 'Bearer'}
 
-    dxpy.config.set_session_only(args.local)
+    dxpy.config.set_local_session(args.local)
 
     os.environ['DX_SECURITY_CONTEXT'] = json.dumps(sec_context)
     dxpy.set_security_context(sec_context)

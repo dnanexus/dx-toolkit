@@ -338,7 +338,7 @@ class TestDXConfig(unittest.TestCase):
             os.environ.update(environ_backup)
             dxpy.config.__init__(suppress_warning=True)
 
-class TestDXConfigSessionOnly(unittest.TestCase):
+class TestDXConfigLocalSession(unittest.TestCase):
     def setUp(self):
         self.tmp_dir = tempfile.mkdtemp()
         self.conf_dir = os.path.join(self.tmp_dir, "conf")
@@ -360,7 +360,7 @@ class TestDXConfigSessionOnly(unittest.TestCase):
             return fd.read()
 
     def marker(self):
-        return os.path.join(self.config.get_session_conf_dir(), config.DXConfig.SESSION_ONLY_MARKER)
+        return os.path.join(self.config.get_session_conf_dir(), config.DXConfig.LOCAL_SESSION_MARKER)
 
     def test_save_skips_global_conf_only_while_marked(self):
         session_dir = self.config.get_session_conf_dir()
@@ -368,24 +368,24 @@ class TestDXConfigSessionOnly(unittest.TestCase):
         self.assertEqual(self.saved_wd(self.conf_dir), "/a")
         self.assertEqual(self.saved_wd(session_dir), "/a")
 
-        self.config.set_session_only(True)
+        self.config.set_local_session(True)
         self.config.write("DX_CLI_WD", "/b")
         self.assertEqual(self.saved_wd(self.conf_dir), "/a")
         self.assertEqual(self.saved_wd(session_dir), "/b")
 
-        self.config.set_session_only(False)
+        self.config.set_local_session(False)
         self.assertFalse(os.path.exists(self.marker()))
         self.config.write("DX_CLI_WD", "/c")
         self.assertEqual(self.saved_wd(self.conf_dir), "/c")
         self.assertEqual(self.saved_wd(session_dir), "/c")
 
-    def test_set_session_only_creates_private_conf_dir(self):
-        self.config.set_session_only(True)
+    def test_set_local_session_creates_private_conf_dir(self):
+        self.config.set_local_session(True)
         self.assertTrue(os.path.exists(self.marker()))
         self.assertEqual(stat.S_IMODE(os.stat(self.conf_dir).st_mode), 0o700)
 
     def test_clear_removes_marker(self):
-        self.config.set_session_only(True)
+        self.config.set_local_session(True)
         self.config.clear()
         self.assertFalse(os.path.exists(self.marker()))
 

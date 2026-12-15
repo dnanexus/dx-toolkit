@@ -252,7 +252,7 @@ class TestDXLoginSave(DXLoginTestCase):
         return os.path.join(self.conf_dir, "environment.json")
 
     def marker(self):
-        return os.path.join(self.session_dir(), dxpy.config.SESSION_ONLY_MARKER)
+        return os.path.join(self.session_dir(), dxpy.config.LOCAL_SESSION_MARKER)
 
     def seed_global_login(self, sec_context):
         with open(self.global_file(), "w") as fd:
@@ -267,7 +267,7 @@ class TestDXLoginSave(DXLoginTestCase):
         self.assertEqual(self.saved_session_security_context()["auth_token"], token)
         self.assertFalse(os.path.exists(self.marker()))
 
-    def assert_saved_to_session_only(self, token, global_bytes):
+    def assert_saved_to_local_session(self, token, global_bytes):
         self.assertEqual(self.saved_session_security_context()["auth_token"], token)
         self.assertTrue(os.path.exists(self.marker()))
         self.assertEqual(self.global_bytes(), global_bytes)
@@ -277,7 +277,7 @@ class TestDXLoginSave(DXLoginTestCase):
         before = self.global_bytes()
         exit_code, _, _ = self.login("--local", "--token", "user-token")
         self.assertIsNone(exit_code)
-        self.assert_saved_to_session_only("user-token", before)
+        self.assert_saved_to_local_session("user-token", before)
 
     def test_later_saves_in_local_session_leave_global_login_unchanged(self):
         self.seed_global_login(self.GLOBAL_CONTEXT)
@@ -289,7 +289,7 @@ class TestDXLoginSave(DXLoginTestCase):
 
     def test_credentials_login_saves_globally_and_removes_marker(self):
         self.seed_global_login(self.GLOBAL_CONTEXT)
-        dxpy.config.set_session_only(True)
+        dxpy.config.set_local_session(True)
         exit_code, stdout, _ = self.login()
         self.assertIsNone(exit_code)
         self.assert_saved_globally("new-token")
@@ -306,12 +306,12 @@ class TestDXLoginSave(DXLoginTestCase):
         self.login("--read-only")
         self.assert_saved_globally("new-token")
 
-    def test_read_only_local_login_saves_to_session_only(self):
+    def test_read_only_local_login_saves_to_local_session(self):
         self.seed_global_login(self.GLOBAL_CONTEXT)
         before = self.global_bytes()
         exit_code, stdout, _ = self.login("--read-only", "--local")
         self.assertIsNone(exit_code)
-        self.assert_saved_to_session_only("new-token", before)
+        self.assert_saved_to_local_session("new-token", before)
         self.assertIn("You are now logged in with a read-only token in this session and its children only.", stdout)
         self.assertFalse(os.path.exists(os.path.join(self.conf_dir, "DX_USERNAME")))
 
@@ -332,7 +332,7 @@ class TestDXLoginSave(DXLoginTestCase):
         self.assertNotIn("--no-save", help_text)
         self.assertIn("--local", help_text)
 
-    def test_staging_local_saves_api_server_to_session_only(self):
+    def test_staging_local_saves_api_server_to_local_session(self):
         exit_code, _, _ = self.login("--staging", "--local", "--token", "user-token")
         self.assertIsNone(exit_code)
         self.assertFalse(os.path.exists(self.global_file()))
