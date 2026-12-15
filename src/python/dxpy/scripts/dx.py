@@ -4654,7 +4654,7 @@ parser_login.add_argument('--read-only', action='store_true',
                                'Not compatible with --token')
 parser_login.add_argument('--local', action='store_true',
                           help='Keep the login session local to this process and its children.  Don\'t make it the '
-                               'default for unrelated sessions.')
+                               'default for unrelated sessions')
 parser_login.add_argument('--staging', nargs=0, help=argparse.SUPPRESS, action=SetStagingEnv)
 parser_login.set_defaults(staging=False, func=login)
 register_parser(parser_login, categories='session')
