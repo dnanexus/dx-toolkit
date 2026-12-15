@@ -368,7 +368,7 @@ def login(args):
                     if idp_id:
                         token_res = sso_login.run_sso_flow(authserver, idp_id, expires,
                                                            prompt=getpass.getpass, output=print,
-                                                           no_browser=args.no_browser)
+                                                           sso_code=args.sso_code)
                         token_lifetime = datetime.timedelta(seconds=token_res['expires_in'])
                         break
                 credentials = get_credentials(username, password=password, get_otp=using_otp)
@@ -4661,10 +4661,9 @@ parser_login.add_argument('--save', help='Save token and other environment varia
                           action='store_true')
 parser_login.add_argument('--timeout', default='18h',
                           help='Timeout for this login token (in seconds, or use suffix s, m, h)')
-parser_login.add_argument('--no-browser',
-                          help='Use manual SSO code entry without opening a local browser. Open the displayed '
-                               'sign-in URL yourself and enter the code. Your identity provider must allow '
-                               'code-based sign-in.',
+parser_login.add_argument('--sso-code',
+                          help='For single sign-on (SSO) accounts, print a sign-in URL to open in a browser, '
+                               'then wait for the authorization code.',
                           action='store_true')
 parser_login.add_argument('--staging', nargs=0, help=argparse.SUPPRESS, action=SetStagingEnv)
 parser_login.set_defaults(staging=False, func=login)

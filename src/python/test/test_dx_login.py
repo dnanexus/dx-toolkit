@@ -238,12 +238,12 @@ class TestDXLogin(unittest.TestCase):
         dx_login.setwinsize(20, 90)
         return dx_login
 
-    def _start_code_sso(self, opts=""):
+    def _start_code_sso(self, opts="", gui=False):
         """Starts "dx login" for an SSO user, and signs in to the printed link as
         the browser does. Returns dx_login at the code prompt, and the code.
         """
         self.fake.sso_id = SSO_ID
-        dx_login = self._spawn(opts)
+        dx_login = self._spawn(opts, gui=gui)
         dx_login.expect("Username: ")
         dx_login.sendline("alice")
         dx_login.expect(re.escape(self.authserver + "/sso/authorize/") + r"(\w+)")
@@ -277,6 +277,13 @@ class TestDXLogin(unittest.TestCase):
         self.assertTrue(wait_for_file(self.browser_response_marker, 2))
         with open(self.browser_response_marker) as fd:
             return fd.read()
+
+    def test_help_documents_sso_code(self):
+        output = " ".join(run("dx login --help").split())
+        self.assertIn("--sso-code", output)
+        self.assertNotIn("--no-browser", output)
+        self.assertIn("For single sign-on (SSO) accounts, print a sign-in URL to open in a browser, "
+                      "then wait for the authorization code.", output)
 
     def test_password_login(self):
         dx_login = self._spawn()
@@ -431,6 +438,18 @@ class TestDXLogin(unittest.TestCase):
         self.assertNotIn(typed, output)
         self.assertNotIn(code, output)
 
+    def test_sso_code_flag_with_browser(self):
+        dx_login, code = self._start_code_sso(" --sso-code", gui=True)
+        dx_login.sendline(code)
+        self.assertEqual(self._exit_status(dx_login), 0)
+        self.assertEqual(self._paths(), ["/user/getSSOId", "/sso/initialize", "/sso/finalize"])
+        self.assertEqual(self.fake.requests[1][1]["type"], "code")
+        self.assertNotIn("redirectUrl", self.fake.requests[1][1])
+        self.assertEqual(json.loads(self._saved("DX_SECURITY_CONTEXT")),
+                         {"auth_token": "sso-token", "auth_token_type": "bearer"})
+        self.assertNotIn("Opening your browser", dx_login.logfile_read.getvalue())
+        self.assertFalse(os.path.exists(self.browser_response_marker))
+
     def test_sso_wrong_code_then_right(self):
         dx_login, code = self._start_code_sso()
         dx_login.sendline("QRST6789")
@@ -473,15 +492,15 @@ class TestDXLogin(unittest.TestCase):
         self.assertNotIn("Password", output)
         self.assertNotIn("Login error", output)
 
-    def test_sso_code_flow_disabled_with_no_browser(self):
+    def test_sso_code_flow_disabled_with_sso_code(self):
         self.fake.code_flow_enabled = False
         self.fake.sso_id = SSO_ID
-        dx_login = self._spawn(" --no-browser", gui=True)
+        dx_login = self._spawn(" --sso-code", gui=True)
         dx_login.expect("Username: ")
         dx_login.sendline("alice")
         dx_login.expect_exact("dxpy.sso.SSOUnavailable: Code-based SSO sign-in is disabled for your "
                               "identity provider.")
-        dx_login.expect(r'Run\s+"dx\s+login"\s+without\s+--no-browser')
+        dx_login.expect(r'Run\s+"dx\s+login"\s+without\s+--sso-code')
         self.assertEqual(self._exit_status(dx_login), EXPECTED_ERR_EXIT_STATUS)
         # A browser is available, but no Loopback session or other way of logging in is tried
         self.assertEqual(self._paths(), ["/user/getSSOId", "/sso/initialize"])

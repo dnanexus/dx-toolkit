@@ -19,7 +19,7 @@ This submodule contains the single sign-on (SSO) login used by "dx login".
 
 When a local graphical browser is available, the Loopback flow opens it and
 receives the authorization callback on a local listener. Otherwise, or with
-"dx login --no-browser", the Code flow prints a link and asks the user to enter
+"dx login --sso-code", the Code flow prints a link and asks the user to enter
 the one-time code shown by the browser.
 '''
 
@@ -174,12 +174,12 @@ def run_loopback_flow(authserver_base_url, idp_id, expires, listener: LoopbackLi
         listener.close()
 
 
-def run_sso_flow(authserver_base_url, idp_id, expires, prompt, output, no_browser=False):
+def run_sso_flow(authserver_base_url, idp_id, expires, prompt, output, sso_code=False):
     """
     Runs the SSO login flow and returns the response containing the API token.
-    If *no_browser* is set, uses Code flow without looking for a browser.
+    If *sso_code* is set, uses Code flow without looking for a browser.
     """
-    browser = None if no_browser else find_local_browser()
+    browser = None if sso_code else find_local_browser()
     if browser is not None:
         try:
             listener = LoopbackListener(sso.normalize_one_time_code)
@@ -191,9 +191,9 @@ def run_sso_flow(authserver_base_url, idp_id, expires, prompt, output, no_browse
     try:
         return run_code_flow(authserver_base_url, idp_id, expires, prompt, output)
     except sso.SSOCodeFlowDisabled:
-        if no_browser:
+        if sso_code:
             reason = ('Code-based SSO sign-in is disabled for your identity provider. Run "dx login" without '
-                      '--no-browser in an environment with a graphical browser.')
+                      '--sso-code in an environment with a graphical browser.')
         else:
             reason = ('Code-based SSO sign-in is disabled for your identity provider, and browser-based sign-in is '
                       'unavailable in this environment. Run "dx login" in an environment with a graphical browser.')
