@@ -8,7 +8,7 @@ Categories for each release: Added, Changed, Deprecated, Removed, Fixed, Securit
 
 ### Added
 
-* `dx login --read-only` logs in with a read-only token, which can view but not change the platform. It cannot be used with `--token`
+* `dx login --read-only` logs in in read-only mode, allowing to view but not change the state of the platform. Not compatible with `--token`
 * `dx login --local` keeps the login session local to this process and its children, without making it the default for unrelated sessions
 * `dx login` warns when the shell shares its dx session with an ancestor shell it was started from, since the login also replaces the login of that shell and its children
 * In a read-only session, an action that needs write access fails with `PermissionDenied`. So does `dx login --read-only` when read-only tokens are not enabled on the auth server
