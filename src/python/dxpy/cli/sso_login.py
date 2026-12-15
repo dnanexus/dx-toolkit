@@ -34,7 +34,7 @@ from .. import sso
 CODE_ATTEMPTS = 3
 
 
-def run_code_flow(authserver, idp_id, expires, prompt, output):
+def run_code_flow(authserver_base_url, idp_id, expires, prompt, output):
     """
     Prints the sign-in link, reads the one-time code with *prompt* (e.g.
     getpass.getpass), and returns the response from finalize() for a token
@@ -43,7 +43,7 @@ def run_code_flow(authserver, idp_id, expires, prompt, output):
     *output* shows a line to the user (e.g. print). Never opens a browser.
     Raises SSOUnavailable or SSOLoginEnded if the login cannot complete.
     """
-    session = sso.start_code_flow(authserver, idp_id)
+    session = sso.start_code_flow(authserver_base_url, idp_id)
     attempt = 1
 
     output("To log in with single sign-on, open the following URL in a browser:")
@@ -62,8 +62,8 @@ def run_code_flow(authserver, idp_id, expires, prompt, output):
             attempt += 1
 
 
-def run_sso_flow(authserver, idp_id, expires, prompt, output):
+def run_sso_flow(authserver_base_url, idp_id, expires, prompt, output):
     """
     Runs the SSO login flow and returns the response containing the API token.
     """
-    return run_code_flow(authserver, idp_id, expires, prompt, output)
+    return run_code_flow(authserver_base_url, idp_id, expires, prompt, output)

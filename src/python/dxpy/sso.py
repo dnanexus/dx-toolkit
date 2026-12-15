@@ -97,12 +97,12 @@ def get_sso_id_args(username):
     return {"id": "user-" + username}
 
 
-def authorize_url(authserver, session_id):
+def authorize_url(authserver_base_url, session_id):
     """
     Returns the sign-in link for the session, without the port when it is the
     default for the scheme (e.g. ":443" for https).
     """
-    url = urlsplit(authserver)
+    url = urlsplit(authserver_base_url)
     if url.port is not None and url.port == DEFAULT_PORTS.get(url.scheme):
         url = url._replace(netloc=url.netloc.rsplit(":", 1)[0])
     return url.geturl() + "/sso/authorize/" + session_id
@@ -121,13 +121,13 @@ def lookup_idp(username):
         return None
 
 
-def _initialize(authserver, body):
+def _initialize(authserver_base_url, body):
     """
     Starts an SSO session with *body* and returns the response. Never retried.
     Raises SSOUnavailable if the auth server does not support SSO login.
     """
     try:
-        return dxpy.DXHTTPRequest(authserver + "/sso/initialize", body,
+        return dxpy.DXHTTPRequest(authserver_base_url + "/sso/initialize", body,
                                   prepend_srv=False, auth=None, max_retries=0)
     except HTTPErrorWithContent as e:
         # A non-JSON 404 means the auth server has no /sso routes. DXHTTPRequest
@@ -139,16 +139,16 @@ def _initialize(authserver, body):
         raise
 
 
-def initialize_code(authserver, idp_id, challenge):
+def initialize_code(authserver_base_url, idp_id, challenge):
     """
     Starts an SSO code-flow session and returns the response ("sessionId",
     "expiresIn"). Never retried. Raises SSOUnavailable if the auth server does
     not support SSO login.
     """
-    return _initialize(authserver, {"type": "code", "codeChallenge": challenge, "idpId": idp_id})
+    return _initialize(authserver_base_url, {"type": "code", "codeChallenge": challenge, "idpId": idp_id})
 
 
-def finalize(authserver, session_id, verifier, code, expires):
+def finalize(authserver_base_url, session_id, verifier, code, expires):
     """
     Exchanges a one-time code for an API token that expires at *expires*
     (milliseconds since the epoch). Never retried, because the auth server
@@ -157,7 +157,7 @@ def finalize(authserver, session_id, verifier, code, expires):
     changed. Other errors are raised unchanged.
     """
     try:
-        return dxpy.DXHTTPRequest(authserver + "/sso/finalize",
+        return dxpy.DXHTTPRequest(authserver_base_url + "/sso/finalize",
                                   {"sessionId": session_id, "cliCodeVerifier": verifier, "oneTimeCode": code,
                                    "expires": expires},
                                   prepend_srv=False, auth=None, max_retries=0)
@@ -176,10 +176,10 @@ class SSOSession(object):
     PKCE verifier stays inside the session.
     '''
 
-    def __init__(self, authserver, session_id, verifier):
-        self.authserver = authserver
+    def __init__(self, authserver_base_url, session_id, verifier):
+        self.authserver_base_url = authserver_base_url
         self.session_id = session_id
-        self.url = authorize_url(authserver, session_id)
+        self.url = authorize_url(authserver_base_url, session_id)
         self._verifier = verifier
 
     def finish(self, code, expires):
@@ -188,14 +188,14 @@ class SSOSession(object):
         token that expires at *expires* (milliseconds since the epoch), and
         returns the response. Raises the same errors as finalize().
         """
-        return finalize(self.authserver, self.session_id, self._verifier, code, expires)
+        return finalize(self.authserver_base_url, self.session_id, self._verifier, code, expires)
 
 
-def start_code_flow(authserver, idp_id):
+def start_code_flow(authserver_base_url, idp_id):
     """
     Starts an SSO code-flow session for the identity provider *idp_id* and
     returns it as an SSOSession. Never retried. Raises SSOUnavailable if the
     auth server does not support SSO login.
     """
     verifier, challenge = make_pkce_pair()
-    return SSOSession(authserver, initialize_code(authserver, idp_id, challenge)["sessionId"], verifier)
+    return SSOSession(authserver_base_url, initialize_code(authserver_base_url, idp_id, challenge)["sessionId"], verifier)
