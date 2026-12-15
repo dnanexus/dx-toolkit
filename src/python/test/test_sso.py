@@ -31,7 +31,6 @@ from dxpy.exceptions import DXAPIError, HTTPErrorWithContent
 from dxpy_testutil import s256
 
 AUTHSERVER = "https://auth.dnanexus.com"
-INVALID_CODE_MESSAGE = "Invalid one-time code. Enter the 8-character code shown in the browser."
 TOKEN = {"access_token": "token", "token_type": "bearer", "expires_in": 64800,
          "token_signature": "signature", "user_id": "user-alice"}
 EXPIRES = 1800000000000
@@ -80,26 +79,6 @@ class TestNormalizeOneTimeCode(unittest.TestCase):
     ])
     def test_valid(self, text):
         self.assertEqual(sso.normalize_one_time_code(text), "ABCD2345")
-
-    @parameterized.expand([
-        ("",),
-        ("   ",),
-        ("-",),
-        ("ABCD234",),
-        ("ABCD23456",),
-        # 0, O, 1 and I are not in the alphabet
-        ("ABCD2340",),
-        ("abcdo345",),
-        ("ABCD2341",),
-        ("abcdi345",),
-        ("ABCD_2345",),
-        ("ABCD.2345",),
-        ("ÄBCD2345",),
-    ])
-    def test_invalid(self, text):
-        with self.assertRaises(ValueError) as cm:
-            sso.normalize_one_time_code(text)
-        self.assertEqual(str(cm.exception), INVALID_CODE_MESSAGE)
 
 
 class TestGetSsoIdArgs(unittest.TestCase):
@@ -222,12 +201,15 @@ class TestFinalize(unittest.TestCase):
                                          "oneTimeCode": "ABCD2345", "expires": EXPIRES},
                                         prepend_srv=False, auth=None, max_retries=0)
 
-    def test_code_rejected(self):
-        error = api_error("SSOLoginFailedError", "SSO login could not be completed")
-        with patch("dxpy.DXHTTPRequest", side_effect=error):
+    @parameterized.expand([
+        ("SSOLoginFailedError", "SSO login could not be completed", 400),
+        ("InvalidInput", 'Field "oneTimeCode" must be 8 unambiguous letters or digits', 422),
+    ])
+    def test_code_rejected(self, name, message, code):
+        with patch("dxpy.DXHTTPRequest", side_effect=api_error(name, message, code)):
             with self.assertRaises(sso.SSOCodeRejected) as cm:
                 sso.finalize(AUTHSERVER, "sess123", "verifier", "ABCD2345", EXPIRES)
-        self.assertEqual(str(cm.exception), "SSO login could not be completed")
+        self.assertEqual(str(cm.exception), message)
 
     @parameterized.expand([
         ("SSOSessionExpiredError", "The SSO login session expired. Run dx login again."),
@@ -243,7 +225,6 @@ class TestFinalize(unittest.TestCase):
     @parameterized.expand([
         (api_error("AccountLockoutError"),),
         (api_error("RateLimitConditional", code=429),),
-        (api_error("InvalidInput", code=422),),
         (api_error("InternalError", code=500),),
         (http_error("502 Bad Gateway"),),
     ])

@@ -38,8 +38,8 @@ def run_code_flow(authserver_base_url, idp_id, expires, prompt, output):
     """
     Prints the sign-in link, reads the one-time code with *prompt* (e.g.
     getpass.getpass), and returns the response from finalize() for a token
-    that expires at *expires*. A code that is not valid is asked for again;
-    the login ends after 3 rejected codes.
+    that expires at *expires*. A code the auth server rejects is asked for
+    again; the login ends after 3 rejected codes.
     *output* shows a line to the user (e.g. print). Never opens a browser.
     Raises SSOUnavailable or SSOLoginEnded if the login cannot complete.
     """

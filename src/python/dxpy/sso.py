@@ -20,7 +20,7 @@ This module contains single sign-on (SSO) login.
 lookup_idp() tells whether a user signs in with SSO. In the code flow,
 start_code_flow() starts an SSO session on the auth server. The user opens the
 session's URL in a browser, signs in with their identity provider, and gets a
-one-time code, which SSOSession.finish() exchanges for an API token.
+one-time code, which SSOLoginSession.finish() exchanges for an API token.
 '''
 
 from __future__ import print_function, unicode_literals, division, absolute_import
@@ -162,18 +162,19 @@ def finalize(authserver_base_url, session_id, verifier, code, expires):
                                    "expires": expires},
                                   prepend_srv=False, auth=None, max_retries=0)
     except DXAPIError as e:
-        if e.name == "SSOLoginFailedError":
+        # The auth server checks the code's format and answers InvalidInput for a malformed code
+        if e.name in ("SSOLoginFailedError", "InvalidInput"):
             raise SSOCodeRejected(e.msg)
         if e.name in FINALIZE_ENDED_ERRORS:
             raise SSOLoginEnded(e.msg)
         raise
 
 
-class SSOSession(object):
+class SSOLoginSession(object):
     '''
-    An SSO session started by start_code_flow(). The user signs in at *url*,
-    and finish() exchanges the one-time code they get for an API token. The
-    PKCE verifier stays inside the session.
+    An SSO login session started by start_code_flow(). The user signs in at
+    *url*, and finish() exchanges the one-time code they get for an API token.
+    The PKCE verifier stays inside the session.
     '''
 
     def __init__(self, authserver_base_url, session_id, verifier):
@@ -194,8 +195,8 @@ class SSOSession(object):
 def start_code_flow(authserver_base_url, idp_id):
     """
     Starts an SSO code-flow session for the identity provider *idp_id* and
-    returns it as an SSOSession. Never retried. Raises SSOUnavailable if the
-    auth server does not support SSO login.
+    returns it as an SSOLoginSession. Never retried. Raises SSOUnavailable if
+    the auth server does not support SSO login.
     """
     verifier, challenge = make_pkce_pair()
-    return SSOSession(authserver_base_url, initialize_code(authserver_base_url, idp_id, challenge)["sessionId"], verifier)
+    return SSOLoginSession(authserver_base_url, initialize_code(authserver_base_url, idp_id, challenge)["sessionId"], verifier)

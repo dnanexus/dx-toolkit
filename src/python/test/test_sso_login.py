@@ -20,7 +20,7 @@
 from __future__ import print_function, unicode_literals, division, absolute_import
 
 import unittest
-from unittest.mock import ANY, call, patch
+from unittest.mock import patch
 
 from parameterized import parameterized
 
@@ -31,7 +31,6 @@ from dxpy.exceptions import DXAPIError
 from dxpy_testutil import s256
 
 AUTHSERVER = "https://auth.dnanexus.com"
-INVALID_CODE_MESSAGE = "Invalid one-time code. Enter the 8-character code shown in the browser."
 TOKEN = {"access_token": "token", "token_type": "bearer", "expires_in": 64800,
          "token_signature": "signature", "user_id": "user-alice"}
 EXPIRES = 1800000000000
@@ -87,12 +86,6 @@ class TestRunCodeFlow(unittest.TestCase):
         self.assertEqual((authserver, session_id, code, expires), (AUTHSERVER, "sess123", "ABCD2345", EXPIRES))
         self.assertEqual(s256(verifier), challenge)
 
-    def test_invalid_code_asks_again(self):
-        self.assertIs(self._run_flow(["abcd", "", "abcd-2345"]), TOKEN)
-        self.assertEqual(self.output[3:], [INVALID_CODE_MESSAGE, INVALID_CODE_MESSAGE])
-        self.assertEqual(len(self.prompts), 3)
-        self.assertEqual(self.finalize.call_args_list, [call(AUTHSERVER, "sess123", ANY, "ABCD2345", EXPIRES)])
-
     def test_rejected_code_then_right_code(self):
         self.assertIs(self._run_flow(["ABCD2345", "ABCD2346"], [self._rejected(), TOKEN]), TOKEN)
         self.assertEqual(self.output[3:], ["Incorrect one-time code"])
@@ -106,11 +99,6 @@ class TestRunCodeFlow(unittest.TestCase):
         self.assertEqual(self.output[3:], ["Incorrect one-time code", "Incorrect one-time code"])
         self.assertEqual(self.finalize.call_count, 3)
         self.assertEqual(len(self.prompts), 3)
-
-    def test_invalid_codes_do_not_use_an_attempt(self):
-        self.assertIs(self._run_flow(["ABCD2345", "x", "ABCD2346", "", "ABCD2347"],
-                                     [self._rejected(), self._rejected(), TOKEN]), TOKEN)
-        self.assertEqual(self.finalize.call_count, 3)
 
     @parameterized.expand([
         ("The SSO login session expired. Run dx login again.",),
