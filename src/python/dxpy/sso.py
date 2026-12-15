@@ -33,9 +33,6 @@ from urllib.parse import urlsplit
 import dxpy
 from .exceptions import DXAPIError, DXError, HTTPErrorWithContent
 
-# One-time codes have no 0, O, 1 or I, so that they are easy to read and type
-ONE_TIME_CODE_ALPHABET = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789"
-ONE_TIME_CODE_LENGTH = 8
 
 DEFAULT_PORTS = {"http": 80, "https": 443}
 
@@ -86,14 +83,8 @@ def make_pkce_pair():
 def normalize_one_time_code(text):
     """
     Removes whitespace and "-" from a typed one-time code and upper-cases it.
-    Raises ValueError if it is not a valid code; the message is meant for the
-    user and never repeats what was typed.
     """
-    code = "".join(text.split()).replace("-", "").upper()
-    if len(code) != ONE_TIME_CODE_LENGTH or not set(code) <= set(ONE_TIME_CODE_ALPHABET):
-        raise ValueError("Invalid one-time code. Enter the {}-character code shown in the browser."
-                         .format(ONE_TIME_CODE_LENGTH))
-    return code
+    return "".join(text.split()).replace("-", "").upper()
 
 
 def get_sso_id_args(username):

@@ -51,11 +51,8 @@ def run_code_flow(authserver, idp_id, expires, prompt, output):
     output("Then enter the one-time code shown in the browser.")
 
     while True:
-        try:
-            code = sso.normalize_one_time_code(prompt("One-time code: "))
-        except ValueError as e:
-            output(str(e))
-            continue
+        code = sso.normalize_one_time_code(prompt("One-time code: "))
+
         try:
             return session.finish(code, expires)
         except sso.SSOCodeRejected:
