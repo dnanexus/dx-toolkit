@@ -322,7 +322,7 @@ def login(args):
         err_exit('Error: --read-only cannot be used with --token', 2)
 
     if dxpy.config.get_inherited_session_conf_dir() is not None:
-        warn("WARNING: This login will replace the dx login of the parent shell.")
+        warn("WARNING: This login will replace the dx login in the ancestor shell and its children.")
 
     # API server should have already been set up if --host or one of
     # the --special-host flags has been set.
