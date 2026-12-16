@@ -24,6 +24,7 @@ import json
 import os
 import re
 import secrets
+import shlex
 import shutil
 import sys
 import tempfile
@@ -32,6 +33,7 @@ import time
 import unittest
 from http.server import BaseHTTPRequestHandler, HTTPServer
 from unittest.mock import ANY
+from urllib.parse import urlencode, urlsplit
 
 import pexpect
 
@@ -48,6 +50,16 @@ PASSWORD_TOKEN = {"access_token": "password-token", "token_type": "Bearer"}
 SSO_TOKEN = {"access_token": "sso-token", "token_type": "bearer", "expires_in": 64800,
              "token_signature": "signature", "user_id": "user-alice"}
 NOT_FOUND_PAGE = "<html><title>404 Not Found</title></html>"
+FAKE_BROWSER = os.path.join(os.path.dirname(os.path.abspath(__file__)), "fake_browser.py")
+FINALIZE_RESPONSE_HOLD_SECONDS = 1
+
+
+def wait_for_file(path, timeout):
+    """Waits up to *timeout* seconds for *path* to exist, and returns whether it does."""
+    deadline = time.monotonic() + timeout
+    while not os.path.exists(path) and time.monotonic() < deadline:
+        time.sleep(0.01)
+    return os.path.exists(path)
 
 
 class FakeServer(HTTPServer):
@@ -55,6 +67,8 @@ class FakeServer(HTTPServer):
     A fake API server and auth server on one local port, for the requests that
     "dx login" makes. Each request is kept in *requests* as a (path, body)
     pair. A path in *errors* gets that (status, content) response instead.
+    Setting *code_flow_enabled* to False refuses Code-flow sessions, as the
+    auth server does for an identity provider with Code flow turned off.
     """
 
     def __init__(self):
@@ -62,8 +76,13 @@ class FakeServer(HTTPServer):
         self.requests = []
         self.errors = {}
         self.sso_id = ""
+        self.code_flow_enabled = True
         self.otp_required = False
         self.expires_in = SSO_TOKEN["expires_in"]
+        self.session_expires_in = 300
+        self.authorization_error = None
+        self.browser_response_marker = None
+        self.browser_response_completed_while_finalize_pending = None
         self.sessions = {}
 
     def approve(self, session_id):
@@ -72,6 +91,11 @@ class FakeServer(HTTPServer):
         return ONE_TIME_CODE
 
     def respond(self, path, body):
+        session = None
+        if path == "/sso/finalize":
+            session = self.sessions.get(body["sessionId"])
+            if session is not None and session["type"] == "loopback":
+                self._record_browser_response_during_finalize()
         if path in self.errors:
             return self.errors[path]
         if path == "/user/getSSOId":
@@ -84,11 +108,19 @@ class FakeServer(HTTPServer):
                 return 401, {"error": {"type": "OTPRequiredError", "message": "Verification code required"}}
             return 200, PASSWORD_TOKEN
         if path == "/sso/initialize":
+            # Like the auth server, refused before a session is opened, and never for Loopback flow
+            if body["type"] == "code" and not self.code_flow_enabled:
+                return 403, {"error": {"type": "SSOCodeFlowDisabledError",
+                                       "message": "Code-based SSO sign-in is disabled for this identity provider."}}
             session_id = secrets.token_hex(12)
-            self.sessions[session_id] = {"challenge": body["codeChallenge"], "code": None}
-            return 200, {"sessionId": session_id, "expiresIn": 300}
+            self.sessions[session_id] = {
+                "challenge": body["codeChallenge"],
+                "code": None,
+                "type": body["type"],
+                "redirect_url": body.get("redirectUrl"),
+            }
+            return 200, {"sessionId": session_id, "expiresIn": self.session_expires_in}
         if path == "/sso/finalize":
-            session = self.sessions.get(body["sessionId"])
             # Like the auth server, one error for a wrong session, code or verifier
             if (session is None or body["oneTimeCode"] != session["code"]
                     or s256(body["cliCodeVerifier"]) != session["challenge"]):
@@ -97,14 +129,52 @@ class FakeServer(HTTPServer):
             return 200, dict(SSO_TOKEN, expires_in=self.expires_in)
         return 404, NOT_FOUND_PAGE
 
+    def _record_browser_response_during_finalize(self):
+        if self.browser_response_marker is None:
+            return
+
+        # Hold finalize pending so an early callback response has time to
+        # complete and create the marker.
+        self.browser_response_completed_while_finalize_pending = wait_for_file(
+            self.browser_response_marker, FINALIZE_RESPONSE_HOLD_SECONDS
+        )
+
+    def authorize(self, session_id):
+        """Returns the Loopback callback URL produced by browser authorization."""
+        session = self.sessions.get(session_id)
+        if session is None or session["type"] != "loopback" or session["redirect_url"] is None:
+            return None
+
+        if self.authorization_error is None:
+            query = [("code", self.approve(session_id)), ("state", session_id)]
+        else:
+            query = [("error", self.authorization_error), ("state", session_id)]
+        return session["redirect_url"] + "?" + urlencode(query)
+
 
 class FakeServerHandler(BaseHTTPRequestHandler):
-    """Answers each POST with FakeServer.respond(), as JSON or as an HTML page."""
+    """Answers dxpy API requests and redirects browser authorization."""
 
     def do_POST(self):
         body = json.loads(self.rfile.read(int(self.headers["Content-Length"])))
         self.server.requests.append((self.path, body))
         status, content = self.server.respond(self.path, body)
+        self._send_content(status, content)
+
+    def do_GET(self):
+        self.server.requests.append((self.path, None))
+        match = re.fullmatch(r"/sso/authorize/(\w+)", urlsplit(self.path).path)
+        location = self.server.authorize(match.group(1)) if match is not None else None
+        if location is None:
+            self._send_content(404, NOT_FOUND_PAGE)
+            return
+
+        self.send_response(302)
+        self.send_header("Location", location)
+        self.send_header("Content-Length", "0")
+        self.end_headers()
+
+    def _send_content(self, status, content):
         if isinstance(content, dict):
             content_type, content = "application/json", json.dumps(content)
         else:
@@ -130,24 +200,32 @@ class TestDXLogin(unittest.TestCase):
         self.authserver = "http://127.0.0.1:{}".format(self.fake.server_port)
         self.home = tempfile.mkdtemp()
         self.addCleanup(shutil.rmtree, self.home)
-        # "dx login" gets this script as $BROWSER, which webbrowser runs instead of a real
-        # browser. So no test opens a browser, and the marker shows if one would have opened.
-        self.browser_opened = os.path.join(self.home, "browser-opened")
-        self.browser = os.path.join(self.home, "browser")
-        with open(self.browser, "w") as fd:
-            fd.write("#!/bin/sh\ntouch '{}'\n".format(self.browser_opened))
-        os.chmod(self.browser, 0o755)
+        self.browser_response_marker = os.path.join(self.home, "browser-response-complete")
+        self.fake.browser_response_marker = self.browser_response_marker
+        self.fake_browser = "{} {} %s {}".format(
+            shlex.quote(sys.executable),
+            shlex.quote(FAKE_BROWSER),
+            shlex.quote(self.browser_response_marker),
+        )
+        self.idle_browser = os.path.join(self.home, "idle-browser")
+        with open(self.idle_browser, "w") as fd:
+            fd.write("#!/bin/sh\nexit 0\n")
+        os.chmod(self.idle_browser, 0o755)
+        self.idle_browser_command = shlex.quote(self.idle_browser) + " %s"
 
-    def _spawn(self, opts=""):
+    def _spawn(self, opts="", gui=False, browser=None):
         """Starts "dx login" against the fake server, with a new config directory.
         Everything it prints is kept in dx_login.logfile_read.
         """
         port = str(self.fake.server_port)
+        browser = self.fake_browser if browser is None else browser
         env = override_environment(HOME=self.home, DX_USER_CONF_DIR=None, DX_USERNAME=None,
                                    DX_SECURITY_CONTEXT=None, DX_APISERVER_HOST="127.0.0.1",
                                    DX_APISERVER_PORT=port, DX_APISERVER_PROTOCOL="http",
                                    DX_AUTHSERVER_HOST="http://127.0.0.1", DX_AUTHSERVER_PORT=port,
-                                   BROWSER=self.browser)
+                                   SSH_CONNECTION=None if gui else "test", SSH_TTY=None,
+                                   DISPLAY=":99" if gui else None, WAYLAND_DISPLAY=None,
+                                   BROWSER=browser)
         dx_login = pexpect.spawn("dx login --noprojects" + opts, env=env, **spawn_extra_args)
         self.addCleanup(dx_login.close)
         # Serve only after the fork, because forking a process that has threads can deadlock
@@ -160,7 +238,7 @@ class TestDXLogin(unittest.TestCase):
         dx_login.setwinsize(20, 90)
         return dx_login
 
-    def _start_sso(self, opts=""):
+    def _start_code_sso(self, opts=""):
         """Starts "dx login" for an SSO user, and signs in to the printed link as
         the browser does. Returns dx_login at the code prompt, and the code.
         """
@@ -172,6 +250,14 @@ class TestDXLogin(unittest.TestCase):
         code = self.fake.approve(dx_login.match.group(1))
         dx_login.expect("One-time code: ")
         return dx_login, code
+
+    def _start_loopback_sso(self, browser=None):
+        """Starts "dx login" for an SSO user with a detected graphical browser."""
+        self.fake.sso_id = SSO_ID
+        dx_login = self._spawn(gui=True, browser=browser)
+        dx_login.expect("Username: ")
+        dx_login.sendline("alice")
+        return dx_login
 
     def _exit_status(self, dx_login):
         dx_login.expect(pexpect.EOF)
@@ -185,6 +271,12 @@ class TestDXLogin(unittest.TestCase):
 
     def _paths(self):
         return [path for path, body in self.fake.requests]
+
+    def _browser_page(self):
+        """Waits for the fake browser to get the callback response, and returns the page."""
+        self.assertTrue(wait_for_file(self.browser_response_marker, 2))
+        with open(self.browser_response_marker) as fd:
+            return fd.read()
 
     def test_password_login(self):
         dx_login = self._spawn()
@@ -233,14 +325,104 @@ class TestDXLogin(unittest.TestCase):
         self.assertEqual(self.fake.requests[2][1],
                          {"username": "alice", "password": PASSWORD, "otp": OTP, "expires": ANY})
 
-    def test_sso_login(self):
-        dx_login, code = self._start_sso()
+    def test_sso_loopback_login(self):
+        dx_login = self._start_loopback_sso()
+        dx_login.expect("Waiting for authorization")
+        self.assertEqual(self._exit_status(dx_login), 0)
+        self.assertEqual(
+            self._paths(),
+            ["/user/getSSOId", "/sso/initialize", ANY, "/sso/finalize"],
+        )
+        initialize = self.fake.requests[1][1]
+        self.assertEqual(initialize["type"], "loopback")
+        self.assertEqual(initialize["idpId"], SSO_ID)
+        redirect = urlsplit(initialize["redirectUrl"])
+        self.assertEqual((redirect.scheme, redirect.path), ("http", "/callback"))
+        self.assertIn(redirect.hostname, ("127.0.0.1", "::1"))
+        self.assertGreater(redirect.port, 0)
+        self.assertRegex(self.fake.requests[2][0], r"^/sso/authorize/\w+$")
+        self.assertEqual(json.loads(self._saved("DX_SECURITY_CONTEXT")),
+                         {"auth_token": "sso-token", "auth_token_type": "bearer"})
+        self.assertEqual(self._saved("DX_USERNAME"), "alice")
+        self.assertIs(self.fake.browser_response_completed_while_finalize_pending, False)
+        self.assertIn("Login completed successfully.", self._browser_page())
+        output = dx_login.logfile_read.getvalue()
+        self.assertNotIn("Password", output)
+        self.assertNotIn("One-time code", output)
+        self.assertNotIn(ONE_TIME_CODE, output)
+
+    def test_sso_loopback_authserver_failure(self):
+        self.fake.authorization_error = "Access denied"
+        dx_login = self._start_loopback_sso()
+        dx_login.expect("SSOLoginEnded: Access denied")
+        self.assertEqual(self._exit_status(dx_login), EXPECTED_ERR_EXIT_STATUS)
+        self.assertEqual(
+            self._paths(),
+            ["/user/getSSOId", "/sso/initialize", ANY],
+        )
+        self.assertRegex(self.fake.requests[2][0], r"^/sso/authorize/\w+$")
+        self.assertNotIn("/sso/finalize", self._paths())
+        self.assertIsNone(self.fake.browser_response_completed_while_finalize_pending)
+        self.assertIn("Login failed: Access denied. Return to your terminal.", self._browser_page())
+        self.assertNotIn("One-time code", dx_login.logfile_read.getvalue())
+
+    def test_sso_loopback_finalize_failure_releases_browser(self):
+        self.fake.errors["/sso/finalize"] = (
+            500,
+            {"error": {"type": "InternalError", "message": "Internal error"}},
+        )
+        dx_login = self._start_loopback_sso()
+        dx_login.expect("Internal error")
+        self.assertEqual(self._exit_status(dx_login), EXPECTED_ERR_EXIT_STATUS)
+        self.assertEqual(self._paths().count("/sso/finalize"), 1)
+        self.assertIs(self.fake.browser_response_completed_while_finalize_pending, False)
+        self.assertIn("Login failed: Login could not be completed. Return to your terminal.",
+                      self._browser_page())
+
+    def test_sso_loopback_initialize_error_does_not_fall_back(self):
+        self.fake.errors["/sso/initialize"] = (
+            422,
+            {"error": {"type": "InvalidInput", "message": "Invalid redirectUrl"}},
+        )
+        dx_login = self._start_loopback_sso()
+        dx_login.expect("Invalid redirectUrl")
+        self.assertEqual(self._exit_status(dx_login), EXPECTED_ERR_EXIT_STATUS)
+        self.assertEqual(self._paths(), ["/user/getSSOId", "/sso/initialize"])
+        initialize = self.fake.requests[1][1]
+        self.assertEqual(initialize["type"], "loopback")
+        self.assertIn("redirectUrl", initialize)
+        self.assertNotIn("One-time code", dx_login.logfile_read.getvalue())
+
+    def test_sso_loopback_timeout(self):
+        self.fake.session_expires_in = 1
+        dx_login = self._start_loopback_sso(browser=self.idle_browser_command)
+        dx_login.expect("Sign-in did not finish within 1 second.")
+        self.assertEqual(self._exit_status(dx_login), EXPECTED_ERR_EXIT_STATUS)
+        self.assertEqual(self._paths(), ["/user/getSSOId", "/sso/initialize"])
+        self.assertNotIn("/sso/finalize", self._paths())
+        self.assertNotIn("One-time code", dx_login.logfile_read.getvalue())
+
+    def test_sso_loopback_login_with_code_flow_disabled(self):
+        self.fake.code_flow_enabled = False
+        dx_login = self._start_loopback_sso()
+        self.assertEqual(self._exit_status(dx_login), 0)
+        # One Loopback session, and no Code-flow session is tried
+        self.assertEqual(self._paths(), ["/user/getSSOId", "/sso/initialize", ANY, "/sso/finalize"])
+        self.assertEqual(self.fake.requests[1][1]["type"], "loopback")
+        self.assertEqual(json.loads(self._saved("DX_SECURITY_CONTEXT")),
+                         {"auth_token": "sso-token", "auth_token_type": "bearer"})
+
+    def test_sso_code_flow_without_browser(self):
+        dx_login, code = self._start_code_sso()
         # Typed as the browser shows it
         typed = code[:4] + "-" + code[4:]
         dx_login.sendline(typed)
         self.assertEqual(self._exit_status(dx_login), 0)
         self.assertEqual(self._paths(), ["/user/getSSOId", "/sso/initialize", "/sso/finalize"])
-        self.assertEqual(self.fake.requests[1][1]["idpId"], SSO_ID)
+        initialize = self.fake.requests[1][1]
+        self.assertEqual(initialize["idpId"], SSO_ID)
+        self.assertEqual(initialize["type"], "code")
+        self.assertNotIn("redirectUrl", initialize)
         self.assertEqual(json.loads(self._saved("DX_SECURITY_CONTEXT")),
                          {"auth_token": "sso-token", "auth_token_type": "bearer"})
         self.assertEqual(self._saved("DX_USERNAME"), "alice")
@@ -250,7 +432,7 @@ class TestDXLogin(unittest.TestCase):
         self.assertNotIn(code, output)
 
     def test_sso_wrong_code_then_right(self):
-        dx_login, code = self._start_sso()
+        dx_login, code = self._start_code_sso()
         dx_login.sendline("QRST6789")
         dx_login.expect("Incorrect one-time code")
         dx_login.expect("One-time code: ")
@@ -274,9 +456,26 @@ class TestDXLogin(unittest.TestCase):
         # Shown once, not again as "Login error: ..."
         self.assertNotIn("Login error", dx_login.logfile_read.getvalue())
 
+    def test_sso_code_flow_disabled_without_browser(self):
+        self.fake.code_flow_enabled = False
+        self.fake.sso_id = SSO_ID
+        dx_login = self._spawn()
+        dx_login.expect("Username: ")
+        dx_login.sendline("alice")
+        dx_login.expect_exact("dxpy.sso.SSOUnavailable: Code-based SSO sign-in is disabled for your "
+                              "identity provider")
+        self.assertEqual(self._exit_status(dx_login), EXPECTED_ERR_EXIT_STATUS)
+        # Not retried, and no other way of logging in is tried
+        self.assertEqual(self._paths(), ["/user/getSSOId", "/sso/initialize"])
+        self.assertEqual(self.fake.requests[1][1]["type"], "code")
+        output = dx_login.logfile_read.getvalue()
+        self.assertNotIn("/sso/authorize/", output)
+        self.assertNotIn("Password", output)
+        self.assertNotIn("Login error", output)
+
     def test_sso_finalize_not_retried(self):
         self.fake.errors["/sso/finalize"] = (500, {"error": {"type": "InternalError", "message": "Internal error"}})
-        dx_login, code = self._start_sso()
+        dx_login, code = self._start_code_sso()
         dx_login.sendline(code)
         dx_login.expect("Login error: ")
         self.assertEqual(self._exit_status(dx_login), EXPECTED_ERR_EXIT_STATUS)
@@ -286,7 +485,7 @@ class TestDXLogin(unittest.TestCase):
         # A security policy can give the token a shorter lifetime than requested
         self.fake.expires_in = 3600
         start = int(time.time() * 1000)
-        dx_login, code = self._start_sso(" --timeout 2h")
+        dx_login, code = self._start_code_sso(" --timeout 2h")
         dx_login.sendline(code)
         self.assertEqual(self._exit_status(dx_login), 0)
         end = int(time.time() * 1000)
