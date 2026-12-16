@@ -41,7 +41,6 @@ import dxpy.executable_builder
 import dxpy.workflow_builder
 from dxpy.scripts import dx_build_app
 from dxpy.scripts import dx as dx_script
-from dxpy.utils import executable_unbuilder
 from dxpy_testutil import (DXTestCase, DXTestCaseBuildApps, DXTestCaseBuildWorkflows, check_output, temporary_project,
                            select_project, cd, override_environment, generate_unique_username_email,
                            without_project_context, without_auth, as_second_user, chdir, run, DXCalledProcessError)
@@ -364,7 +363,7 @@ class TestDXLoginInheritedSessionWarning(DXLoginTestCase):
         self.outer_dir = os.path.join(sessions_dir, str(outer_process.pid))
 
     def assert_warned(self, stderr):
-        self.assertIn("WARNING: This login will replace the dx login of the parent shell.", stderr)
+        self.assertIn("WARNING: This login will replace the dx login in the ancestor shell and its children.", stderr)
 
     def test_login_warns_when_it_replaces_outer_session(self):
         os.makedirs(self.outer_dir)
@@ -414,29 +413,6 @@ class TestDXReadOnlySession(unittest.TestCase):
             dxpy.SECURITY_CONTEXT = {"auth_token": "child-token", "auth_token_type": "Bearer"}
             self.assertEqual(dxpy.whoami(), "user-alice")
         self.assertEqual(request.call_args[0][:2], ("/system/whoami", {}))
-
-    def test_get_applet_skips_resources_without_bill_to(self):
-        applet = dxpy.DXApplet("applet-" + "x" * 24)
-        resource = {"name": "resources.tar.gz", "id": {"$dnanexus_link": "file-" + "y" * 24}}
-        info = {"name": "my_applet", "inputSpec": [], "outputSpec": [],
-                "runSpec": {"interpreter": "bash", "code": "main() { :; }",
-                            "bundledDependsByRegion": {"aws:us-east-1": [resource]}}}
-        work_dir = tempfile.mkdtemp()
-        self.addCleanup(shutil.rmtree, work_dir, ignore_errors=True)
-        with chdir(work_dir), \
-                patch.object(applet, "get", return_value=info), \
-                patch("dxpy.whoami", return_value="user-alice"), \
-                patch("dxpy.api.user_describe", return_value={"id": "user-alice"}), \
-                patch("dxpy.DXHTTPRequest") as request, \
-                patch("dxpy.utils.executable_unbuilder.download_dxfile") as download, \
-                patch("sys.stderr", new_callable=io.StringIO) as stderr:
-            executable_unbuilder._dump_app_or_applet(applet)
-            with open("dxapp.json") as fd:
-                dxapp_json = json.load(fd)
-        self.assertFalse(request.called)
-        self.assertFalse(download.called)
-        self.assertIn("Resources will not be downloaded", stderr.getvalue())
-        self.assertEqual(dxapp_json["regionalOptions"], {"aws:us-east-1": {"bundledDepends": [resource]}})
 
 
 class TestDXTestUtils(DXTestCase):

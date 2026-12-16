@@ -18,7 +18,6 @@ Categories for each release: Added, Changed, Deprecated, Removed, Fixed, Securit
 
 * `dx login --save` is hidden from the help
 * `dx login --read-only` lists projects at VIEW instead of CONTRIBUTE
-* `dx get` of an app or applet skips its resources when the user's billing account is not visible, for example in a read-only session
 
 ## [423.0] - beta
 
