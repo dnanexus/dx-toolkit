@@ -367,7 +367,8 @@ def login(args):
                     idp_id = sso.lookup_idp(username)
                     if idp_id:
                         token_res = sso_login.run_sso_flow(authserver, idp_id, expires,
-                                                           prompt=getpass.getpass, output=print)
+                                                           prompt=getpass.getpass, output=print,
+                                                           sso_code=args.sso_code)
                         token_lifetime = datetime.timedelta(seconds=token_res['expires_in'])
                         break
                 credentials = get_credentials(username, password=password, get_otp=using_otp)
@@ -4641,7 +4642,14 @@ subparsers.metavar = 'command'
 # login
 #####################################
 parser_login = subparsers.add_parser('login', help='Log in (interactively or with an existing API token)',
-                                     description='Log in interactively and acquire credentials.  If your account uses single sign-on, you will be asked to sign in through a browser.  Use "--token" to log in with an existing API token.',
+                                     description='Log in interactively and acquire credentials.  If your account '
+                                                 'uses single sign-on, dx normally opens a browser and completes '
+                                                 'sign-in through a local callback.  On systems without a graphical '
+                                                 'browser or available callback listener, dx instead provides a URL '
+                                                 'and prompts for the one-time code shown there.  If code-based '
+                                                 'sign-in is disabled for your identity provider, single sign-on is '
+                                                 'not available on those systems.  Use "--token" to log in with an '
+                                                 'existing API token.',
                                      prog='dx login', parents=[env_args])
 parser_login.add_argument('--token', help='Authentication token to use')
 host_action = parser_login.add_argument('--host', help='Log into the given auth server host (port must also be given)')
@@ -4653,6 +4661,10 @@ parser_login.add_argument('--save', help='Save token and other environment varia
                           action='store_true')
 parser_login.add_argument('--timeout', default='18h',
                           help='Timeout for this login token (in seconds, or use suffix s, m, h)')
+parser_login.add_argument('--sso-code',
+                          help='For single sign-on (SSO) accounts, print a sign-in URL to open in a browser, '
+                               'then wait for the authorization code.',
+                          action='store_true')
 parser_login.add_argument('--staging', nargs=0, help=argparse.SUPPRESS, action=SetStagingEnv)
 parser_login.set_defaults(staging=False, func=login)
 register_parser(parser_login, categories='session')
