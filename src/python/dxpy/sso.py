@@ -35,6 +35,7 @@ from .exceptions import DXAPIError, DXError, HTTPErrorWithContent
 
 
 DEFAULT_PORTS = {"http": 80, "https": 443}
+SSO_LOOKUP_TIMEOUT = 10
 
 # Finalize errors after which the session cannot be used again
 FINALIZE_ENDED_ERRORS = ("SSOSessionExpiredError", "SSOOneTimeCodeExpiredError", "SSONetworkChangedError")
@@ -115,7 +116,13 @@ def lookup_idp(username):
     gets the password prompt as before.
     """
     try:
-        response = dxpy.DXHTTPRequest("/user/getSSOId", get_sso_id_args(username), auth=None, max_retries=0)
+        response = dxpy.DXHTTPRequest(
+            "/user/getSSOId",
+            get_sso_id_args(username),
+            auth=None,
+            max_retries=0,
+            timeout=SSO_LOOKUP_TIMEOUT,
+        )
         return response.get("SSOId") or None
     except Exception:
         return None
@@ -146,6 +153,16 @@ def initialize_code(authserver_base_url, idp_id, challenge):
     not support SSO login.
     """
     return _initialize(authserver_base_url, {"type": "code", "codeChallenge": challenge, "idpId": idp_id})
+
+
+def initialize_loopback(authserver_base_url, idp_id, challenge, redirect_url):
+    """
+    Starts an SSO Loopback session and returns the response ("sessionId",
+    "expiresIn"). Never retried. Raises SSOUnavailable if the auth server does
+    not support SSO login.
+    """
+    return _initialize(authserver_base_url, {"type": "loopback", "codeChallenge": challenge, "idpId": idp_id,
+                                             "redirectUrl": redirect_url})
 
 
 def finalize(authserver_base_url, session_id, verifier, code, expires):
