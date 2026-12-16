@@ -38,7 +38,11 @@ DEFAULT_PORTS = {"http": 80, "https": 443}
 SSO_LOOKUP_TIMEOUT = 10
 
 # Finalize errors after which the session cannot be used again
-FINALIZE_ENDED_ERRORS = ("SSOSessionExpiredError", "SSOOneTimeCodeExpiredError", "SSONetworkChangedError")
+FINALIZE_ENDED_ERRORS = {
+    "SSOSessionExpiredError": 'The SSO login session has expired. Rerun "dx login".',
+    "SSOOneTimeCodeExpiredError": 'The one-time code has expired. Rerun "dx login".',
+    "SSONetworkChangedError": 'Your network address has changed during the login. Rerun "dx login".',
+}
 
 
 class SSOError(DXError):
@@ -147,9 +151,9 @@ def _initialize(authserver_base_url, body):
         # A non-JSON 404 means the auth server has no /sso routes. DXHTTPRequest
         # starts the message of a non-JSON error with the HTTP status.
         if str(e).startswith("404 "):
-            raise SSOUnavailable('Logging in with single sign-on is not supported. Use the Profile page on the '
-                                 'DNAnexus website to create an API token, then run "dx login --token" to log '
-                                 'in with it.')
+            raise SSOUnavailable('Logging in with single sign-on is not supported. Log in by running '
+                                 '"dx login --token" with an API token that can be created from your DNAnexus '
+                                 'profile page.')
         raise
 
 
@@ -196,7 +200,7 @@ def finalize(authserver_base_url, session_id, verifier, code, expires):
         if e.name in ("SSOLoginFailedError", "InvalidInput"):
             raise SSOCodeRejected(e.msg)
         if e.name in FINALIZE_ENDED_ERRORS:
-            raise SSOLoginEnded(e.msg)
+            raise SSOLoginEnded(FINALIZE_ENDED_ERRORS[e.name])
         raise
 
 

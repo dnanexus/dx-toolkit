@@ -238,7 +238,7 @@ class _LoopbackRequestHandler(BaseHTTPRequestHandler):
         else:
             self._send_error_page(
                 HTTPStatus.NOT_FOUND,
-                "The requested sign-in callback was not found. Return to your terminal.",
+                'This sign-in page was not found. Return to your terminal and run "dx login" again.',
             )
 
     def do_POST(self):
@@ -263,7 +263,7 @@ class _LoopbackRequestHandler(BaseHTTPRequestHandler):
         except _CallbackAlreadyReceived:
             self._send_error_page(
                 HTTPStatus.CONFLICT,
-                "This sign-in response was already received. Return to your terminal.",
+                "This sign-in has already been processed. Return to your terminal.",
             )
             return
 

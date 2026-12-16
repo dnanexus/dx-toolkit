@@ -181,9 +181,9 @@ class TestInitializeCode(unittest.TestCase):
         with patch("dxpy.DXHTTPRequest", side_effect=http_error("404 NOT FOUND")):
             with self.assertRaises(sso.SSOUnavailable) as cm:
                 sso.initialize_code(AUTHSERVER, "0oa123", "challenge")
-        self.assertEqual(str(cm.exception), 'Logging in with single sign-on is not supported. Use the Profile page '
-                                            'on the DNAnexus website to create an API token, then run "dx login '
-                                            '--token" to log in with it.')
+        self.assertEqual(str(cm.exception), 'Logging in with single sign-on is not supported. Log in by running '
+                                            '"dx login --token" with an API token that can be created from your '
+                                            'DNAnexus profile page.')
 
     def test_code_flow_disabled(self):
         error = api_error("SSOCodeFlowDisabledError", CODE_FLOW_DISABLED_MESSAGE, code=403)
@@ -244,12 +244,12 @@ class TestFinalize(unittest.TestCase):
         self.assertEqual(str(cm.exception), message)
 
     @parameterized.expand([
-        ("SSOSessionExpiredError", "The SSO login session expired. Run dx login again."),
-        ("SSOOneTimeCodeExpiredError", "The SSO one-time code expired. Run dx login again."),
-        ("SSONetworkChangedError", "Your network address changed during login. Run dx login again."),
+        ("SSOSessionExpiredError", 'The SSO login session has expired. Rerun "dx login".'),
+        ("SSOOneTimeCodeExpiredError", 'The one-time code has expired. Rerun "dx login".'),
+        ("SSONetworkChangedError", 'Your network address has changed during the login. Rerun "dx login".'),
     ])
     def test_login_ended(self, name, message):
-        with patch("dxpy.DXHTTPRequest", side_effect=api_error(name, message)):
+        with patch("dxpy.DXHTTPRequest", side_effect=api_error(name, "server message")):
             with self.assertRaises(sso.SSOLoginEnded) as cm:
                 sso.finalize(AUTHSERVER, "sess123", "verifier", "ABCD2345", EXPIRES)
         self.assertEqual(str(cm.exception), message)

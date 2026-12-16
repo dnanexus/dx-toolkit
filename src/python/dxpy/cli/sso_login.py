@@ -103,9 +103,8 @@ def run_code_flow(authserver_base_url, idp_id, expires, prompt, output):
     session = sso.start_code_flow(authserver_base_url, idp_id)
     attempt = 1
 
-    output("To log in with single sign-on, open the following URL in a browser:")
+    output("Visit the following URL in a browser to login then paste the one-time authorization code if prompted below")
     output(session.url)
-    output("Then enter the one-time code shown in the browser.")
 
     while True:
         code = sso.normalize_one_time_code(prompt("One-time code: "))
@@ -192,10 +191,11 @@ def run_sso_flow(authserver_base_url, idp_id, expires, prompt, output, sso_code=
         return run_code_flow(authserver_base_url, idp_id, expires, prompt, output)
     except sso.SSOCodeFlowDisabled:
         if sso_code:
-            reason = ('Code-based SSO sign-in is disabled for your identity provider. Run "dx login" without '
-                      '--sso-code in an environment with a graphical browser.')
+            reason = ('Code-based SSO login is disabled by your SSO integration. Log in from an environment with a '
+                      'web browser, or by running "dx login --token" with an API token that can be created from your '
+                      'DNAnexus profile page.')
         else:
-            reason = ('Code-based SSO sign-in is disabled for your identity provider, and browser-based sign-in is '
-                      'unavailable in this environment. Run "dx login" in an environment with a graphical browser.')
-        raise sso.SSOUnavailable(reason + ' If your identity provider permits API tokens, you can instead create '
-                                 'one on the Profile page of the DNAnexus website, then run "dx login --token".')
+            reason = ('Browser-based SSO login failed, and code-based SSO login is disabled by your SSO integration. '
+                      'Log in from an environment with a web browser, or by running "dx login --token" with an API '
+                      'token that can be created from your DNAnexus profile page.')
+        raise sso.SSOUnavailable(reason)

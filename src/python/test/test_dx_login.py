@@ -282,6 +282,8 @@ class TestDXLogin(unittest.TestCase):
         output = " ".join(run("dx login --help").split())
         self.assertIn("--sso-code", output)
         self.assertNotIn("--no-browser", output)
+        self.assertIn('Log in interactively and acquire credentials. Use "--token" to log in with an existing API '
+                      'token.', output)
         self.assertIn("For single sign-on (SSO) accounts, print a sign-in URL to open in a browser, "
                       "then wait for the authorization code.", output)
 
@@ -470,6 +472,8 @@ class TestDXLogin(unittest.TestCase):
         dx_login.expect("Username: ")
         dx_login.sendline("alice")
         dx_login.expect_exact("dxpy.sso.SSOUnavailable: Logging in with single sign-on is not supported.")
+        dx_login.expect_exact(' Log in by running "dx login --token" with an API token that can be created from your '
+                              'DNAnexus profile page.')
         self.assertEqual(self._exit_status(dx_login), EXPECTED_ERR_EXIT_STATUS)
         self.assertEqual(self._paths(), ["/user/getSSOId", "/sso/initialize"])
         # Shown once, not again as "Login error: ..."
@@ -481,8 +485,10 @@ class TestDXLogin(unittest.TestCase):
         dx_login = self._spawn()
         dx_login.expect("Username: ")
         dx_login.sendline("alice")
-        dx_login.expect_exact("dxpy.sso.SSOUnavailable: Code-based SSO sign-in is disabled for your "
-                              "identity provider")
+        dx_login.expect_exact("dxpy.sso.SSOUnavailable: Browser-based SSO login failed, and code-based SSO login is "
+                              "disabled by your SSO integration.")
+        dx_login.expect_exact(' Log in from an environment with a web browser, or by running "dx login --token" with '
+                              'an API token that can be created from your DNAnexus profile page.')
         self.assertEqual(self._exit_status(dx_login), EXPECTED_ERR_EXIT_STATUS)
         # Not retried, and no other way of logging in is tried
         self.assertEqual(self._paths(), ["/user/getSSOId", "/sso/initialize"])
@@ -498,9 +504,9 @@ class TestDXLogin(unittest.TestCase):
         dx_login = self._spawn(" --sso-code", gui=True)
         dx_login.expect("Username: ")
         dx_login.sendline("alice")
-        dx_login.expect_exact("dxpy.sso.SSOUnavailable: Code-based SSO sign-in is disabled for your "
-                              "identity provider.")
-        dx_login.expect(r'Run\s+"dx\s+login"\s+without\s+--sso-code')
+        dx_login.expect_exact("dxpy.sso.SSOUnavailable: Code-based SSO login is disabled by your SSO integration.")
+        dx_login.expect_exact(' Log in from an environment with a web browser, or by running "dx login --token" with '
+                              'an API token that can be created from your DNAnexus profile page.')
         self.assertEqual(self._exit_status(dx_login), EXPECTED_ERR_EXIT_STATUS)
         # A browser is available, but no Loopback session or other way of logging in is tried
         self.assertEqual(self._paths(), ["/user/getSSOId", "/sso/initialize"])

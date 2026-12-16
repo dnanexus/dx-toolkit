@@ -164,9 +164,10 @@ class TestLaunchBrowser(unittest.TestCase):
 class TestRunCodeFlow(unittest.TestCase):
     """Tests for run_code_flow() with mocked initialize_code() and finalize()."""
 
-    INSTRUCTIONS = ["To log in with single sign-on, open the following URL in a browser:",
-                    AUTHSERVER + "/sso/authorize/sess123",
-                    "Then enter the one-time code shown in the browser."]
+    INSTRUCTIONS = [
+        "Visit the following URL in a browser to login then paste the one-time authorization code if prompted below",
+        AUTHSERVER + "/sso/authorize/sess123",
+    ]
 
     def _run_flow(self, entries, finalize_results=(TOKEN,), initialize_error=None):
         """Runs run_code_flow(). Each entry is what the user types at one prompt, or an exception
@@ -207,7 +208,7 @@ class TestRunCodeFlow(unittest.TestCase):
 
     def test_rejected_code_then_right_code(self):
         self.assertIs(self._run_flow(["ABCD2345", "ABCD2346"], [self._rejected(), TOKEN]), TOKEN)
-        self.assertEqual(self.output[3:], ["Incorrect one-time code"])
+        self.assertEqual(self.output[2:], ["Incorrect one-time code"])
         self.assertEqual([c[0][3] for c in self.finalize.call_args_list], ["ABCD2345", "ABCD2346"])
 
     def test_three_rejected_codes(self):
@@ -215,14 +216,14 @@ class TestRunCodeFlow(unittest.TestCase):
             self._run_flow(["ABCD2345", "ABCD2346", "ABCD2347"],
                            [self._rejected(), self._rejected(), self._rejected()])
         self.assertEqual(str(cm.exception), 'Incorrect one-time code. Run "dx login" again.')
-        self.assertEqual(self.output[3:], ["Incorrect one-time code", "Incorrect one-time code"])
+        self.assertEqual(self.output[2:], ["Incorrect one-time code", "Incorrect one-time code"])
         self.assertEqual(self.finalize.call_count, 3)
         self.assertEqual(len(self.prompts), 3)
 
     @parameterized.expand([
-        ("The SSO login session expired. Run dx login again.",),
-        ("The SSO one-time code expired. Run dx login again.",),
-        ("Your network address changed during login. Run dx login again.",),
+        ('The SSO login session has expired. Rerun "dx login".',),
+        ('The one-time code has expired. Rerun "dx login".',),
+        ('Your network address has changed during the login. Rerun "dx login".',),
     ])
     def test_login_ended_passes_through(self, message):
         error = sso.SSOLoginEnded(message)
@@ -364,7 +365,7 @@ class TestRunLoopbackFlow(unittest.TestCase):
         )
 
     def test_finalize_login_ended_passes_through(self):
-        error = sso.SSOLoginEnded("The SSO login session expired. Run dx login again.")
+        error = sso.SSOLoginEnded('The SSO login session has expired. Rerun "dx login".')
         with self.assertRaises(sso.SSOLoginEnded) as cm:
             self._run_flow(finalize_error=error)
         self.assertIs(cm.exception, error)
@@ -475,11 +476,10 @@ class TestRunSsoFlow(unittest.TestCase):
                 patch("dxpy.DXHTTPRequest", side_effect=error) as request:
             with self.assertRaises(sso.SSOUnavailable) as cm:
                 sso_login.run_sso_flow(AUTHSERVER, "0oa123", EXPIRES, prompt, output.append)
-        self.assertEqual(str(cm.exception), 'Code-based SSO sign-in is disabled for your identity provider, and '
-                                            'browser-based sign-in is unavailable in this environment. Run '
-                                            '"dx login" in an environment with a graphical browser. If your identity '
-                                            'provider permits API tokens, you can instead create one on the Profile '
-                                            'page of the DNAnexus website, then run "dx login --token".')
+        self.assertEqual(str(cm.exception), 'Browser-based SSO login failed, and code-based SSO login is disabled by '
+                                            'your SSO integration. Log in from an environment with a web browser, or '
+                                            'by running "dx login --token" with an API token that can be created from '
+                                            'your DNAnexus profile page.')
         # The fallback notice, then the error: no sign-in link and no code prompt
         self.assertEqual(output, ["Could not start a local browser callback; using code-based sign-in."])
         prompt.assert_not_called()

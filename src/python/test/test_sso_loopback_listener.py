@@ -415,7 +415,10 @@ class TestLoopbackListenerValidation(unittest.TestCase):
     def test_wrong_path_returns_not_found_and_listener_stays_active(self):
         self.listener.set_expected_state("sess123")
 
-        self.assertEqual(self.request("/wrong?code=ABCD2345&state=sess123"), 404)
+        status, _headers, body = self.request_response("/wrong?code=ABCD2345&state=sess123")
+        self.assertEqual(status, 404)
+        self.assertIn("This sign-in page was not found. Return to your terminal and run &quot;dx login&quot; again.",
+                      body)
         callback, (status, _headers, _body) = self.accept_request(
             "/callback?code=ABCD2345&state=sess123",
         )
@@ -444,10 +447,11 @@ class TestLoopbackListenerValidation(unittest.TestCase):
         self.assertEqual(status, 200)
         self.assertEqual(callback, ("ABCD2345", None))
 
-        self.assertEqual(
-            self.request("/callback?error=Access+denied&state=sess123"),
-            409,
+        status, _headers, body = self.request_response(
+            "/callback?error=Access+denied&state=sess123",
         )
+        self.assertEqual(status, 409)
+        self.assertIn("This sign-in has already been processed. Return to your terminal.", body)
         with self.assertRaises(TimeoutError):
             self.listener.wait_for_callback(0)
 
