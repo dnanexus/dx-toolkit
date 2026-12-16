@@ -40,6 +40,7 @@ import dxpy
 import dxpy.executable_builder
 import dxpy.workflow_builder
 from dxpy.scripts import dx_build_app
+from dxpy.scripts import dx as dx_script
 from dxpy_testutil import (DXTestCase, DXTestCaseBuildApps, DXTestCaseBuildWorkflows, check_output, temporary_project,
                            select_project, cd, override_environment, generate_unique_username_email,
                            without_project_context, without_auth, as_second_user, chdir, run, DXCalledProcessError)
@@ -96,6 +97,322 @@ class TestDXPYImport(unittest.TestCase):
         """
         del sys.modules['dxpy.cli']
         from dxpy.cli import INTERACTIVE_CLI
+
+
+def login_api_error(error_class, message):
+    return error_class({"error": {"type": error_class.__name__, "message": message}}, 403)
+
+
+class FakeAuthServer(object):
+    """Stands in for DXHTTPRequest. Records each request and answers by route."""
+
+    def __init__(self):
+        self.requests = []
+        self.new_token_response = {"access_token": "new-token", "token_type": "bearer", "expires_in": 3600}
+        self.new_token_error = None
+        self.user_info_response = {"username": "alice"}
+
+    def __call__(self, resource, data, prepend_srv=True, auth=True, **kwargs):
+        self.requests.append({"resource": resource, "data": data, "auth": auth})
+        if resource.endswith("/system/newAuthToken"):
+            if self.new_token_error is not None:
+                raise self.new_token_error
+            return dict(self.new_token_response)
+        if resource.endswith("/system/getUserInfo"):
+            return dict(self.user_info_response)
+        raise AssertionError("Unexpected request to " + resource)
+
+    def calls_to(self, route):
+        return [r for r in self.requests if r["resource"].endswith(route)]
+
+
+class DXLoginTestCase(unittest.TestCase):
+    """Runs "dx login" in process against a mocked auth server, so no platform login is needed."""
+
+    def setUp(self):
+        self.conf_dir = tempfile.mkdtemp()
+        self.environ_backup = os.environ.copy()
+        for var in list(os.environ):
+            if var.startswith("DX_"):
+                del os.environ[var]
+        os.environ["DX_USER_CONF_DIR"] = self.conf_dir
+        os.environ["DX_APISERVER_PROTOCOL"] = dxpy.DEFAULT_APISERVER_PROTOCOL
+        os.environ["DX_APISERVER_HOST"] = dxpy.DEFAULT_APISERVER_HOST
+        os.environ["DX_APISERVER_PORT"] = dxpy.DEFAULT_APISERVER_PORT
+        dxpy.config.__init__(suppress_warning=True)
+        dxpy.AUTH_HELPER, dxpy.SECURITY_CONTEXT = None, None
+
+        self.server = FakeAuthServer()
+        self.picked_levels = []
+        patches = [
+            patch("dxpy.DXHTTPRequest", self.server),
+            patch("dxpy.bindings.auth.DXHTTPRequest", self.server),
+            patch("dxpy.api.system_greet", return_value={}),
+            patch.object(dx_script, "pick_and_set_project", side_effect=lambda args: self.picked_levels.append(args.level)),
+            patch("builtins.input", return_value="alice"),
+            patch("getpass.getpass", return_value="secret"),
+            patch.object(dx_script, "INTERACTIVE_CLI", False),
+        ]
+        for p in patches:
+            p.start()
+            self.addCleanup(p.stop)
+
+    def tearDown(self):
+        os.environ.clear()
+        os.environ.update(self.environ_backup)
+        dxpy.config.__init__(suppress_warning=True)
+        shutil.rmtree(self.conf_dir, ignore_errors=True)
+
+    def login(self, *argv):
+        args = dx_script.parser.parse_args(["login"] + list(argv))
+        with patch("sys.stdout", new_callable=io.StringIO) as stdout, \
+                patch("sys.stderr", new_callable=io.StringIO) as stderr:
+            try:
+                args.func(args)
+                exit_code = None
+            except SystemExit as e:
+                exit_code = e.code
+        return exit_code, " ".join(stdout.getvalue().split()), " ".join(stderr.getvalue().split())
+
+    def saved_security_context(self):
+        with open(os.path.join(self.conf_dir, "environment.json")) as fd:
+            return json.loads(json.load(fd)["DX_SECURITY_CONTEXT"])
+
+    def saved_username(self):
+        with open(os.path.join(self.conf_dir, "DX_USERNAME")) as fd:
+            return fd.read()
+
+    def session_dir(self):
+        return dxpy.config.get_session_conf_dir()
+
+    def saved_session_security_context(self):
+        with open(os.path.join(self.session_dir(), "environment.json")) as fd:
+            return json.loads(json.load(fd)["DX_SECURITY_CONTEXT"])
+
+    def saved_session_env(self):
+        with open(os.path.join(self.session_dir(), "environment.json")) as fd:
+            return json.load(fd)
+
+
+class TestDXLoginReadOnly(DXLoginTestCase):
+    def test_password_login_unchanged_without_read_only(self):
+        exit_code, stdout, _ = self.login()
+        self.assertIsNone(exit_code)
+        [mint] = self.server.calls_to("/system/newAuthToken")
+        self.assertNotIn("scope", mint["data"])
+        self.assertIn("expires", mint["data"])
+        self.assertEqual(self.saved_session_security_context(), {"auth_token": "new-token", "auth_token_type": "bearer"})
+        self.assertIn("You are now logged in", stdout)
+        self.assertEqual(self.picked_levels, ["CONTRIBUTE"])
+
+    def test_password_login_read_only(self):
+        exit_code, stdout, _ = self.login("--read-only")
+        self.assertIsNone(exit_code)
+        [mint] = self.server.calls_to("/system/newAuthToken")
+        self.assertEqual(mint["data"]["scope"], {"readOnly": True})
+        self.assertEqual(mint["data"]["username"], "alice")
+        self.assertIn("expires", mint["data"])
+        self.assertEqual(self.saved_session_security_context(), {"auth_token": "new-token", "auth_token_type": "bearer"})
+        self.assertIn("with a read-only token", stdout)
+        self.assertEqual(self.picked_levels, ["VIEW"])
+
+    def test_token_login_unchanged_without_read_only(self):
+        exit_code, stdout, _ = self.login("--token", "user-token")
+        self.assertIsNone(exit_code)
+        self.assertEqual(self.server.calls_to("/system/newAuthToken"), [])
+        [lookup] = self.server.calls_to("/system/getUserInfo")
+        self.assertEqual(lookup["data"], {})
+        self.assertEqual(self.saved_security_context(), {"auth_token": "user-token", "auth_token_type": "Bearer"})
+        self.assertEqual(self.saved_username(), "alice")
+        self.assertNotIn("You are now logged in", stdout)
+        self.assertEqual(self.picked_levels, ["CONTRIBUTE"])
+
+    def test_token_login_read_only_is_rejected(self):
+        exit_code, _, stderr = self.login("--token", "user-token", "--read-only")
+        self.assertEqual(exit_code, 2)
+        self.assertIn("--read-only cannot be used with --token", stderr)
+        self.assertEqual(self.server.requests, [])
+        self.assertFalse(os.path.exists(os.path.join(self.conf_dir, "environment.json")))
+
+    def test_read_only_tokens_disabled(self):
+        self.server.new_token_error = login_api_error(dxpy.exceptions.PermissionDenied,
+                                                      "Read-only tokens are not enabled on this auth server yet")
+        exit_code, _, stderr = self.login("--read-only")
+        self.assertEqual(exit_code, EXPECTED_ERR_EXIT_STATUS)
+        self.assertIn("Read-only tokens are not enabled on this auth server yet", stderr)
+
+
+class TestDXLoginSave(DXLoginTestCase):
+    """Checks where "dx login" saves: the session and the global login, or the session only."""
+
+    GLOBAL_CONTEXT = {"auth_token": "global-token", "auth_token_type": "Bearer"}
+
+    def global_file(self):
+        return os.path.join(self.conf_dir, "environment.json")
+
+    def marker(self):
+        return os.path.join(self.session_dir(), dxpy.config.LOCAL_SESSION_MARKER)
+
+    def seed_global_login(self, sec_context):
+        with open(self.global_file(), "w") as fd:
+            json.dump({"DX_SECURITY_CONTEXT": json.dumps(sec_context)}, fd)
+
+    def global_bytes(self):
+        with open(self.global_file(), "rb") as fd:
+            return fd.read()
+
+    def assert_saved_globally(self, token):
+        self.assertEqual(self.saved_security_context()["auth_token"], token)
+        self.assertEqual(self.saved_session_security_context()["auth_token"], token)
+        self.assertFalse(os.path.exists(self.marker()))
+
+    def assert_saved_to_local_session(self, token, global_bytes):
+        self.assertEqual(self.saved_session_security_context()["auth_token"], token)
+        self.assertTrue(os.path.exists(self.marker()))
+        self.assertEqual(self.global_bytes(), global_bytes)
+
+    def test_local_leaves_global_login_unchanged(self):
+        self.seed_global_login(self.GLOBAL_CONTEXT)
+        before = self.global_bytes()
+        exit_code, _, _ = self.login("--local", "--token", "user-token")
+        self.assertIsNone(exit_code)
+        self.assert_saved_to_local_session("user-token", before)
+
+    def test_later_saves_in_local_session_leave_global_login_unchanged(self):
+        self.seed_global_login(self.GLOBAL_CONTEXT)
+        before = self.global_bytes()
+        self.login("--local", "--token", "user-token")
+        dx_script.set_wd("/", True)
+        self.assertEqual(self.global_bytes(), before)
+        self.assertEqual(self.saved_session_env()["DX_CLI_WD"], "/")
+
+    def test_credentials_login_saves_globally_and_removes_marker(self):
+        self.seed_global_login(self.GLOBAL_CONTEXT)
+        dxpy.config.set_local_session(True)
+        exit_code, stdout, _ = self.login()
+        self.assertIsNone(exit_code)
+        self.assert_saved_globally("new-token")
+        self.assertEqual(self.saved_username(), "alice")
+        self.assertIn("You are now logged in.", stdout)
+
+    def test_token_login_saves_globally(self):
+        self.seed_global_login(self.GLOBAL_CONTEXT)
+        self.login("--token", "user-token")
+        self.assert_saved_globally("user-token")
+
+    def test_read_only_login_saves_globally(self):
+        self.seed_global_login(self.GLOBAL_CONTEXT)
+        self.login("--read-only")
+        self.assert_saved_globally("new-token")
+
+    def test_read_only_local_login_saves_to_local_session(self):
+        self.seed_global_login(self.GLOBAL_CONTEXT)
+        before = self.global_bytes()
+        exit_code, stdout, _ = self.login("--read-only", "--local")
+        self.assertIsNone(exit_code)
+        self.assert_saved_to_local_session("new-token", before)
+        self.assertIn("You are now logged in with a read-only token in this session and its children only.", stdout)
+        self.assertFalse(os.path.exists(os.path.join(self.conf_dir, "DX_USERNAME")))
+
+    def test_login_on_terminal_does_not_prompt(self):
+        with patch.object(dx_script, "INTERACTIVE_CLI", True), \
+                patch.object(dx_script, "prompt_for_yn") as prompt:
+            self.login()
+        prompt.assert_not_called()
+        self.assert_saved_globally("new-token")
+
+    def test_save_is_accepted_and_hidden_from_help(self):
+        self.seed_global_login(self.GLOBAL_CONTEXT)
+        exit_code, _, _ = self.login("--save")
+        self.assertIsNone(exit_code)
+        self.assert_saved_globally("new-token")
+        help_text = dx_script.parser_login.format_help()
+        self.assertNotIn("--save", help_text)
+        self.assertNotIn("--no-save", help_text)
+        self.assertIn("--local", help_text)
+
+    def test_staging_local_saves_api_server_to_local_session(self):
+        exit_code, _, _ = self.login("--staging", "--local", "--token", "user-token")
+        self.assertIsNone(exit_code)
+        self.assertFalse(os.path.exists(self.global_file()))
+        self.assertEqual(self.saved_session_env()["DX_APISERVER_HOST"], "stagingapi.dnanexus.com")
+
+    def test_failed_credentials_login_does_not_save_username(self):
+        self.server.new_token_error = dxpy.exceptions.DXAPIError(
+            {"error": {"type": "UsernameOrPasswordError", "message": "Incorrect username and/or password"}}, 401)
+        exit_code, _, _ = self.login()
+        self.assertEqual(exit_code, EXPECTED_ERR_EXIT_STATUS)
+        self.assertEqual(len(self.server.calls_to("/system/newAuthToken")), 3)
+        self.assertFalse(os.path.exists(os.path.join(self.conf_dir, "DX_USERNAME")))
+        self.assertFalse(os.path.exists(os.path.join(self.session_dir(), "DX_USERNAME")))
+
+
+class TestDXLoginInheritedSessionWarning(DXLoginTestCase):
+    """Simulates "dx login" in a shell started from a logged-in shell: the parent of the test process stands for
+    the child shell and the grandparent for the shell it was started from."""
+
+    def setUp(self):
+        super(TestDXLoginInheritedSessionWarning, self).setUp()
+        import psutil
+        own_process = psutil.Process(os.getpid()).parent()
+        outer_process = own_process.parent() if own_process is not None else None
+        if outer_process is None or outer_process.pid == 0:
+            self.skipTest("needs a grandparent process")
+        sessions_dir = os.path.join(self.conf_dir, "sessions")
+        self.own_dir = os.path.join(sessions_dir, str(own_process.pid))
+        self.outer_dir = os.path.join(sessions_dir, str(outer_process.pid))
+
+    def assert_warned(self, stderr):
+        self.assertIn("WARNING: This login will replace the dx login in the ancestor shell and its children.", stderr)
+
+    def test_login_warns_when_it_replaces_outer_session(self):
+        os.makedirs(self.outer_dir)
+        exit_code, _, stderr = self.login("--token", "user-token")
+        self.assertIsNone(exit_code)
+        self.assert_warned(stderr)
+        self.assertEqual(self.session_dir(), self.outer_dir)
+        self.assertEqual(self.saved_session_security_context()["auth_token"], "user-token")
+
+    def test_local_login_warns_when_it_replaces_outer_session(self):
+        os.makedirs(self.outer_dir)
+        exit_code, _, stderr = self.login("--local", "--token", "user-token")
+        self.assertIsNone(exit_code)
+        self.assert_warned(stderr)
+
+    def test_password_login_warns_before_asking_for_credentials(self):
+        os.makedirs(self.outer_dir)
+        self.server.new_token_error = dxpy.exceptions.DXAPIError(
+            {"error": {"type": "UsernameOrPasswordError", "message": "Incorrect username and/or password"}}, 401)
+        _, _, stderr = self.login()
+        self.assert_warned(stderr)
+        self.assertLess(stderr.index("WARNING"), stderr.index("Incorrect username and/or password"))
+
+    def test_login_does_not_warn_without_outer_session(self):
+        exit_code, _, stderr = self.login("--token", "user-token")
+        self.assertIsNone(exit_code)
+        self.assertNotIn("WARNING", stderr)
+
+    def test_login_does_not_warn_with_own_session(self):
+        os.makedirs(self.outer_dir)
+        os.makedirs(self.own_dir)
+        exit_code, _, stderr = self.login("--token", "user-token")
+        self.assertIsNone(exit_code)
+        self.assertNotIn("WARNING", stderr)
+        self.assertEqual(self.session_dir(), self.own_dir)
+
+
+class TestDXReadOnlySession(unittest.TestCase):
+    """Checks commands other than "dx login" in a read-only session, with the API mocked."""
+
+    def setUp(self):
+        security_context_backup = dxpy.SECURITY_CONTEXT
+        self.addCleanup(setattr, dxpy, "SECURITY_CONTEXT", security_context_backup)
+
+    def test_whoami_calls_system_whoami_in_read_only_session(self):
+        with patch("dxpy.api.DXHTTPRequest", return_value={"id": "user-alice", "readOnly": True}) as request:
+            dxpy.SECURITY_CONTEXT = {"auth_token": "child-token", "auth_token_type": "Bearer"}
+            self.assertEqual(dxpy.whoami(), "user-alice")
+        self.assertEqual(request.call_args[0][:2], ("/system/whoami", {}))
 
 
 class TestDXTestUtils(DXTestCase):
