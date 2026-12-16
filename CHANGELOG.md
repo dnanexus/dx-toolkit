@@ -6,11 +6,13 @@ Categories for each release: Added, Changed, Deprecated, Removed, Fixed, Securit
 
 ## Unreleased
 
+## [424.0] - beta
+
 ### Added
 
 * New OCI instance types corresponding to the [official docs](https://documentation.dnanexus.com/developer/api/running-analyses/instance-types)
 
-## [423.0] - beta
+## [423.0] - 2026.12.16
 
 ### Added
 
