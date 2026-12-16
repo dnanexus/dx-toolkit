@@ -8,7 +8,7 @@ Categories for each release: Added, Changed, Deprecated, Removed, Fixed, Securit
 
 ### Added
 
-* OCI AMD E4 (`oci:*_v4a_*`) and E5 (`oci:*_v5a_*`) instance types to `dx run --instance-type-help`, `--instance-type` tab completion and `dx-app-wizard`
+* New OCI instance types corresponding to the [official docs](https://documentation.dnanexus.com/developer/api/running-analyses/instance-types)
 
 ## [423.0] - beta
 
