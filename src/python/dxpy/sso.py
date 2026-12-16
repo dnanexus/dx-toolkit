@@ -35,6 +35,7 @@ from .exceptions import DXAPIError, DXError, HTTPErrorWithContent
 
 
 DEFAULT_PORTS = {"http": 80, "https": 443}
+SSO_LOOKUP_TIMEOUT = 10
 
 # Finalize errors after which the session cannot be used again
 FINALIZE_ENDED_ERRORS = ("SSOSessionExpiredError", "SSOOneTimeCodeExpiredError", "SSONetworkChangedError")
@@ -51,6 +52,13 @@ class SSOUnavailable(SSOError):
     SSO login cannot start, for example because the auth server does not
     support it or the user's identity provider is not set up for it. The
     message tells the user what to do instead.
+    '''
+
+
+class SSOCodeFlowDisabled(SSOUnavailable):
+    '''
+    Code flow is turned off for the user's identity provider. The user may
+    still be able to sign in with the Loopback flow.
     '''
 
 
@@ -115,7 +123,13 @@ def lookup_idp(username):
     gets the password prompt as before.
     """
     try:
-        response = dxpy.DXHTTPRequest("/user/getSSOId", get_sso_id_args(username), auth=None, max_retries=0)
+        response = dxpy.DXHTTPRequest(
+            "/user/getSSOId",
+            get_sso_id_args(username),
+            auth=None,
+            max_retries=0,
+            timeout=SSO_LOOKUP_TIMEOUT,
+        )
         return response.get("SSOId") or None
     except Exception:
         return None
@@ -143,9 +157,25 @@ def initialize_code(authserver_base_url, idp_id, challenge):
     """
     Starts an SSO code-flow session and returns the response ("sessionId",
     "expiresIn"). Never retried. Raises SSOUnavailable if the auth server does
+    not support SSO login, or SSOCodeFlowDisabled if Code flow is turned off
+    for the identity provider.
+    """
+    try:
+        return _initialize(authserver_base_url, {"type": "code", "codeChallenge": challenge, "idpId": idp_id})
+    except DXAPIError as e:
+        if e.name == "SSOCodeFlowDisabledError":
+            raise SSOCodeFlowDisabled("Code-based SSO sign-in is disabled for your identity provider.")
+        raise
+
+
+def initialize_loopback(authserver_base_url, idp_id, challenge, redirect_url):
+    """
+    Starts an SSO Loopback session and returns the response ("sessionId",
+    "expiresIn"). Never retried. Raises SSOUnavailable if the auth server does
     not support SSO login.
     """
-    return _initialize(authserver_base_url, {"type": "code", "codeChallenge": challenge, "idpId": idp_id})
+    return _initialize(authserver_base_url, {"type": "loopback", "codeChallenge": challenge, "idpId": idp_id,
+                                             "redirectUrl": redirect_url})
 
 
 def finalize(authserver_base_url, session_id, verifier, code, expires):
@@ -195,8 +225,8 @@ class SSOLoginSession(object):
 def start_code_flow(authserver_base_url, idp_id):
     """
     Starts an SSO code-flow session for the identity provider *idp_id* and
-    returns it as an SSOLoginSession. Never retried. Raises SSOUnavailable if
-    the auth server does not support SSO login.
+    returns it as an SSOLoginSession. Never retried. Raises the same errors as
+    initialize_code().
     """
     verifier, challenge = make_pkce_pair()
     return SSOLoginSession(authserver_base_url, initialize_code(authserver_base_url, idp_id, challenge)["sessionId"], verifier)

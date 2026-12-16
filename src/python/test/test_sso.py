@@ -31,6 +31,9 @@ from dxpy.exceptions import DXAPIError, HTTPErrorWithContent
 from dxpy_testutil import s256
 
 AUTHSERVER = "https://auth.dnanexus.com"
+REDIRECT_URL = "http://127.0.0.1:53682/callback"
+INVALID_CODE_MESSAGE = "Invalid one-time code. Enter the 8-character code shown in the browser."
+CODE_FLOW_DISABLED_MESSAGE = "Code-based SSO sign-in is disabled for this identity provider."
 TOKEN = {"access_token": "token", "token_type": "bearer", "expires_in": 64800,
          "token_signature": "signature", "user_id": "user-alice"}
 EXPIRES = 1800000000000
@@ -118,7 +121,13 @@ class TestLookupIdp(unittest.TestCase):
     def test_sso_user(self):
         with patch("dxpy.DXHTTPRequest", return_value={"SSOId": "0oa123"}) as request:
             self.assertEqual(sso.lookup_idp("alice"), "0oa123")
-        request.assert_called_once_with("/user/getSSOId", {"id": "user-alice"}, auth=None, max_retries=0)
+        request.assert_called_once_with(
+            "/user/getSSOId",
+            {"id": "user-alice"},
+            auth=None,
+            max_retries=0,
+            timeout=10,
+        )
 
     def test_body_from_username(self):
         with patch("dxpy.DXHTTPRequest", return_value={"SSOId": ""}) as request:
@@ -176,9 +185,18 @@ class TestInitializeCode(unittest.TestCase):
                                             'on the DNAnexus website to create an API token, then run "dx login '
                                             '--token" to log in with it.')
 
+    def test_code_flow_disabled(self):
+        error = api_error("SSOCodeFlowDisabledError", CODE_FLOW_DISABLED_MESSAGE, code=403)
+        with patch("dxpy.DXHTTPRequest", side_effect=error) as request:
+            with self.assertRaises(sso.SSOCodeFlowDisabled) as cm:
+                sso.initialize_code(AUTHSERVER, "0oa123", "challenge")
+        self.assertEqual(str(cm.exception), "Code-based SSO sign-in is disabled for your identity provider.")
+        request.assert_called_once()
+
     @parameterized.expand([
         (api_error("ResourceNotFound", code=404),),
         (api_error("RateLimitConditional", code=429),),
+        (api_error("PermissionDenied", CODE_FLOW_DISABLED_MESSAGE, code=403),),
         (http_error("400 BAD REQUEST"),),
         (http_error("502 Bad Gateway"),),
     ])
@@ -188,6 +206,20 @@ class TestInitializeCode(unittest.TestCase):
                 sso.initialize_code(AUTHSERVER, "0oa123", "challenge")
         self.assertIs(cm.exception, error)
         request.assert_called_once()
+
+
+class TestInitializeLoopback(unittest.TestCase):
+    """Tests for initialize_loopback() with a mocked DXHTTPRequest."""
+
+    def test_request(self):
+        response = {"sessionId": "sess123", "expiresIn": 300}
+        with patch("dxpy.DXHTTPRequest", return_value=response) as request:
+            self.assertIs(sso.initialize_loopback(AUTHSERVER, "0oa123", "challenge", REDIRECT_URL),
+                          response)
+        request.assert_called_once_with(AUTHSERVER + "/sso/initialize",
+                                        {"type": "loopback", "codeChallenge": "challenge", "idpId": "0oa123",
+                                         "redirectUrl": REDIRECT_URL},
+                                        prepend_srv=False, auth=None, max_retries=0)
 
 
 class TestFinalize(unittest.TestCase):
