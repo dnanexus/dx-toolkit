@@ -223,7 +223,7 @@ class TestRunCodeFlow(unittest.TestCase):
     @parameterized.expand([
         ('The SSO login session has expired. Rerun "dx login".',),
         ('The one-time code has expired. Rerun "dx login".',),
-        ('Your network address has changed during the login. Rerun "dx login".',),
+        ('Can not login because your network address has changed during the login. Run "dx login" again.',),
     ])
     def test_login_ended_passes_through(self, message):
         error = sso.SSOLoginEnded(message)

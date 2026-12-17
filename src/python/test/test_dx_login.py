@@ -334,6 +334,21 @@ class TestDXLogin(unittest.TestCase):
         self.assertEqual(self.fake.requests[2][1],
                          {"username": "alice", "password": PASSWORD, "otp": OTP, "expires": ANY})
 
+    def test_password_login_for_sso_user(self):
+        self.fake.errors["/system/newAuthToken"] = (
+            403,
+            {"error": {"type": "SSOEnforcedError", "message": "server message"}},
+        )
+        dx_login = self._spawn()
+        dx_login.expect("Username: ")
+        dx_login.sendline("alice")
+        dx_login.expect("Password: ")
+        dx_login.sendline(PASSWORD)
+        dx_login.expect_exact("The user must login using single sign-on.")
+        self.assertEqual(self._exit_status(dx_login), EXPECTED_ERR_EXIT_STATUS)
+        self.assertEqual(self._paths(), ["/user/getSSOId", "/system/newAuthToken"])
+        self.assertNotIn("server message", dx_login.logfile_read.getvalue())
+
     def test_sso_loopback_login(self):
         dx_login = self._start_loopback_sso()
         dx_login.expect("Waiting for authorization")

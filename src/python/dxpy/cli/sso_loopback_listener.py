@@ -238,7 +238,7 @@ class _LoopbackRequestHandler(BaseHTTPRequestHandler):
         else:
             self._send_error_page(
                 HTTPStatus.NOT_FOUND,
-                'This sign-in page was not found. Return to your terminal and run "dx login" again.',
+                'This sign-in page was not found. Rerun "dx login" from your terminal.',
             )
 
     def do_POST(self):

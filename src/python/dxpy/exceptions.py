@@ -78,6 +78,9 @@ class PermissionDenied(DXAPIError):
 
 class SSOEnforcedError(PermissionDenied):
     ''' Raised when an identity provider requires SSO sign-in for the requested authentication token. '''
+    def __init__(self, content, code, timestamp="", req_id=""):
+        super().__init__(content, code, timestamp, req_id)
+        self.msg = "Your SSO integration disallows this method of token creation."
 
 class SpendingLimitExceeded(DXAPIError):
     ''' Raised when the spending limit has been reached for the account that would be billed for this action. '''

@@ -2525,6 +2525,10 @@ class TestAPIErrorResponses(unittest.TestCase):
                 )
 
         self.assertIsInstance(raised.exception, dxpy.exceptions.PermissionDenied)
+        self.assertEqual(
+            raised.exception.msg,
+            "Your SSO integration disallows this method of token creation.",
+        )
         pool_manager.request.assert_called_once()
 
 

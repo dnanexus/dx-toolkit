@@ -393,6 +393,8 @@ def login(args):
                         continue
                     else:
                         err_exit("Incorrect username and/or password", arg_parser=parser)
+                elif e.name == 'SSOEnforcedError':
+                    err_exit("The user must login using single sign-on.", arg_parser=parser)
                 else:
                     err_exit("Login error: {}".format(e), arg_parser=parser)
             except Exception as e:

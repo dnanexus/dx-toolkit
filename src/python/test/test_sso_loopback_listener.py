@@ -417,8 +417,7 @@ class TestLoopbackListenerValidation(unittest.TestCase):
 
         status, _headers, body = self.request_response("/wrong?code=ABCD2345&state=sess123")
         self.assertEqual(status, 404)
-        self.assertIn("This sign-in page was not found. Return to your terminal and run &quot;dx login&quot; again.",
-                      body)
+        self.assertIn("This sign-in page was not found. Rerun &quot;dx login&quot; from your terminal.", body)
         callback, (status, _headers, _body) = self.accept_request(
             "/callback?code=ABCD2345&state=sess123",
         )

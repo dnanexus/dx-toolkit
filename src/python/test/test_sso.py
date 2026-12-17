@@ -246,7 +246,8 @@ class TestFinalize(unittest.TestCase):
     @parameterized.expand([
         ("SSOSessionExpiredError", 'The SSO login session has expired. Rerun "dx login".'),
         ("SSOOneTimeCodeExpiredError", 'The one-time code has expired. Rerun "dx login".'),
-        ("SSONetworkChangedError", 'Your network address has changed during the login. Rerun "dx login".'),
+        ("SSONetworkChangedError", 'Can not login because your network address has changed during the login. '
+                                   'Run "dx login" again.'),
     ])
     def test_login_ended(self, name, message):
         with patch("dxpy.DXHTTPRequest", side_effect=api_error(name, "server message")):
