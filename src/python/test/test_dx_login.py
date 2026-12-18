@@ -248,7 +248,7 @@ class TestDXLogin(unittest.TestCase):
         dx_login.sendline("alice")
         dx_login.expect(re.escape(self.authserver + "/sso/authorize/") + r"(\w+)")
         code = self.fake.approve(dx_login.match.group(1))
-        dx_login.expect("One-time code: ")
+        dx_login.expect("Enter code here: ")
         return dx_login, code
 
     def _start_loopback_sso(self, browser=None):
@@ -352,6 +352,7 @@ class TestDXLogin(unittest.TestCase):
     def test_sso_loopback_login(self):
         dx_login = self._start_loopback_sso()
         dx_login.expect("Waiting for authorization")
+        dx_login.expect_exact("Login successful.")
         self.assertEqual(self._exit_status(dx_login), 0)
         self.assertEqual(
             self._paths(),
@@ -378,7 +379,7 @@ class TestDXLogin(unittest.TestCase):
     def test_sso_loopback_authserver_failure(self):
         self.fake.authorization_error = "Access denied"
         dx_login = self._start_loopback_sso()
-        dx_login.expect("SSOLoginEnded: Access denied")
+        dx_login.expect_exact("Access denied")
         self.assertEqual(self._exit_status(dx_login), EXPECTED_ERR_EXIT_STATUS)
         self.assertEqual(
             self._paths(),
@@ -420,7 +421,7 @@ class TestDXLogin(unittest.TestCase):
     def test_sso_loopback_timeout(self):
         self.fake.session_expires_in = 1
         dx_login = self._start_loopback_sso(browser=self.idle_browser_command)
-        dx_login.expect("Sign-in did not finish within 1 second.")
+        dx_login.expect_exact("Login attempt timed out after 1 second. Please try again.")
         self.assertEqual(self._exit_status(dx_login), EXPECTED_ERR_EXIT_STATUS)
         self.assertEqual(self._paths(), ["/user/getSSOId", "/sso/initialize"])
         self.assertNotIn("/sso/finalize", self._paths())
@@ -441,6 +442,7 @@ class TestDXLogin(unittest.TestCase):
         # Typed as the browser shows it
         typed = code[:4] + "-" + code[4:]
         dx_login.sendline(typed)
+        dx_login.expect_exact("Login successful.")
         self.assertEqual(self._exit_status(dx_login), 0)
         self.assertEqual(self._paths(), ["/user/getSSOId", "/sso/initialize", "/sso/finalize"])
         initialize = self.fake.requests[1][1]
@@ -458,21 +460,23 @@ class TestDXLogin(unittest.TestCase):
     def test_sso_code_flag_with_browser(self):
         dx_login, code = self._start_code_sso(" --sso-code", gui=True)
         dx_login.sendline(code)
+        dx_login.expect_exact("Login successful.")
         self.assertEqual(self._exit_status(dx_login), 0)
         self.assertEqual(self._paths(), ["/user/getSSOId", "/sso/initialize", "/sso/finalize"])
         self.assertEqual(self.fake.requests[1][1]["type"], "code")
         self.assertNotIn("redirectUrl", self.fake.requests[1][1])
         self.assertEqual(json.loads(self._saved("DX_SECURITY_CONTEXT")),
                          {"auth_token": "sso-token", "auth_token_type": "bearer"})
-        self.assertNotIn("Opening your browser", dx_login.logfile_read.getvalue())
+        self.assertNotIn("Opening browser", dx_login.logfile_read.getvalue())
         self.assertFalse(os.path.exists(self.browser_response_marker))
 
     def test_sso_wrong_code_then_right(self):
         dx_login, code = self._start_code_sso()
         dx_login.sendline("QRST6789")
         dx_login.expect("Incorrect one-time code")
-        dx_login.expect("One-time code: ")
+        dx_login.expect("Enter code here: ")
         dx_login.sendline(code)
+        dx_login.expect_exact("Login successful.")
         self.assertEqual(self._exit_status(dx_login), 0)
         self.assertEqual(self._paths(), ["/user/getSSOId", "/sso/initialize", "/sso/finalize", "/sso/finalize"])
         output = dx_login.logfile_read.getvalue()
@@ -486,7 +490,7 @@ class TestDXLogin(unittest.TestCase):
         dx_login = self._spawn()
         dx_login.expect("Username: ")
         dx_login.sendline("alice")
-        dx_login.expect_exact("dxpy.sso.SSOUnavailable: Logging in with single sign-on is not supported.")
+        dx_login.expect_exact("Logging in with single sign-on is not supported.")
         dx_login.expect_exact(' Log in by running "dx login --token" with an API token that can be created from your '
                               'DNAnexus profile page.')
         self.assertEqual(self._exit_status(dx_login), EXPECTED_ERR_EXIT_STATUS)
@@ -500,7 +504,7 @@ class TestDXLogin(unittest.TestCase):
         dx_login = self._spawn()
         dx_login.expect("Username: ")
         dx_login.sendline("alice")
-        dx_login.expect_exact("dxpy.sso.SSOUnavailable: Browser-based SSO login failed, and code-based SSO login is "
+        dx_login.expect_exact("Browser-based SSO login failed, and code-based SSO login is "
                               "disabled by your SSO integration.")
         dx_login.expect_exact(' Log in from an environment with a web browser, or by running "dx login --token" with '
                               'an API token that can be created from your DNAnexus profile page.')
@@ -519,7 +523,7 @@ class TestDXLogin(unittest.TestCase):
         dx_login = self._spawn(" --sso-code", gui=True)
         dx_login.expect("Username: ")
         dx_login.sendline("alice")
-        dx_login.expect_exact("dxpy.sso.SSOUnavailable: Code-based SSO login is disabled by your SSO integration.")
+        dx_login.expect_exact("Code-based SSO login is disabled by your SSO integration.")
         dx_login.expect_exact(' Log in from an environment with a web browser, or by running "dx login --token" with '
                               'an API token that can be created from your DNAnexus profile page.')
         self.assertEqual(self._exit_status(dx_login), EXPECTED_ERR_EXIT_STATUS)
@@ -527,7 +531,7 @@ class TestDXLogin(unittest.TestCase):
         self.assertEqual(self._paths(), ["/user/getSSOId", "/sso/initialize"])
         self.assertEqual(self.fake.requests[1][1]["type"], "code")
         output = dx_login.logfile_read.getvalue()
-        self.assertNotIn("Opening your browser", output)
+        self.assertNotIn("Opening browser", output)
         self.assertNotIn("Password", output)
 
     def test_sso_finalize_not_retried(self):

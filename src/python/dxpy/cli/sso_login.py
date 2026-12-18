@@ -30,6 +30,8 @@ import sys
 import threading
 import webbrowser
 
+import dxpy
+
 from .. import sso
 from ..utils.pretty_print import format_timedelta
 from .sso_loopback_listener import LoopbackListener
@@ -103,11 +105,12 @@ def run_code_flow(authserver_base_url, idp_id, expires, prompt, output):
     session = sso.start_code_flow(authserver_base_url, idp_id)
     attempt = 1
 
-    output("Visit the following URL in a browser to login then paste the one-time authorization code if prompted below")
+    output("Visit the following URL in a browser, then enter the code shown in the browser.")
+    output("")
     output(session.url)
 
     while True:
-        code = sso.normalize_one_time_code(prompt("One-time code: "))
+        code = sso.normalize_one_time_code(prompt("Enter code here: "))
 
         try:
             return session.finish(code, expires)
@@ -133,11 +136,11 @@ def run_loopback_flow(authserver_base_url, idp_id, expires, listener: LoopbackLi
         listener.set_expected_state(session_id)
         url = sso.authorize_url(authserver_base_url, session_id)
 
-        output("Opening your browser to sign in to DNAnexus.")
+        output("Opening browser to sign in to DNAnexus. If the browser did not open, visit the following URL on this "
+               "computer:")
         # Open only the browser find_local_browser() checked. webbrowser.open()
         # tries every registered browser in turn, including text-mode ones.
         _launch_browser(browser, url)
-        output("If it doesn't open automatically, visit this URL in a browser on this computer:")
         output("")
         output("  " + url)
         output("")
@@ -148,7 +151,7 @@ def run_loopback_flow(authserver_base_url, idp_id, expires, listener: LoopbackLi
             code, error = listener.wait_for_callback(timeout)
         except TimeoutError:
             duration = format_timedelta(timeout, in_seconds=True, auto_singulars=True)
-            raise sso.SSOLoginEnded("Sign-in did not finish within {}.".format(duration))
+            raise sso.SSOLoginEnded("Login attempt timed out after {}. Please try again.".format(duration))
 
         if error is not None:
             listener.set_finalize_result(error)
@@ -179,11 +182,14 @@ def run_sso_flow(authserver_base_url, idp_id, expires, prompt, output, sso_code=
     If *sso_code* is set, uses Code flow without looking for a browser.
     """
     browser = None if sso_code else find_local_browser()
+    listener_unavailable = False
     if browser is not None:
         try:
             listener = LoopbackListener(sso.normalize_one_time_code)
         except OSError:
-            output("Could not start a local browser callback; using code-based sign-in.")
+            listener_unavailable = True
+            if dxpy._DEBUG > 0:
+                output("Could not start a local browser callback; using code-based sign-in.")
         else:
             return run_loopback_flow(authserver_base_url, idp_id, expires, listener, browser, output)
 
@@ -194,6 +200,11 @@ def run_sso_flow(authserver_base_url, idp_id, expires, prompt, output, sso_code=
             reason = ('Code-based SSO login is disabled by your SSO integration. Log in from an environment with a '
                       'web browser, or by running "dx login --token" with an API token that can be created from your '
                       'DNAnexus profile page.')
+        elif listener_unavailable:
+            reason = ('Could not start a local SSO callback listener, and code-based SSO login is disabled by your '
+                      'SSO integration. Please log in from an environment with a web browser where dx is allowed to '
+                      'listen for SSO redirect on a local port or by running "dx login --token" with an API token that '
+                      'can be created from your DNAnexus profile page.')
         else:
             reason = ('Browser-based SSO login failed, and code-based SSO login is disabled by your SSO integration. '
                       'Log in from an environment with a web browser, or by running "dx login --token" with an API '

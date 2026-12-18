@@ -165,7 +165,8 @@ class TestRunCodeFlow(unittest.TestCase):
     """Tests for run_code_flow() with mocked initialize_code() and finalize()."""
 
     INSTRUCTIONS = [
-        "Visit the following URL in a browser to login then paste the one-time authorization code if prompted below",
+        "Visit the following URL in a browser, then enter the code shown in the browser.",
+        "",
         AUTHSERVER + "/sso/authorize/sess123",
     ]
 
@@ -197,7 +198,7 @@ class TestRunCodeFlow(unittest.TestCase):
     def test_right_code(self):
         self.assertIs(self._run_flow(["abcd-2345"]), TOKEN)
         self.assertEqual(self.output, self.INSTRUCTIONS)
-        self.assertEqual(self.prompts, ["One-time code: "])
+        self.assertEqual(self.prompts, ["Enter code here: "])
         self.initialize.assert_called_once()
         authserver, idp_id, challenge = self.initialize.call_args[0]
         self.assertEqual((authserver, idp_id), (AUTHSERVER, "0oa123"))
@@ -208,7 +209,7 @@ class TestRunCodeFlow(unittest.TestCase):
 
     def test_rejected_code_then_right_code(self):
         self.assertIs(self._run_flow(["ABCD2345", "ABCD2346"], [self._rejected(), TOKEN]), TOKEN)
-        self.assertEqual(self.output[2:], ["Incorrect one-time code"])
+        self.assertEqual(self.output[3:], ["Incorrect one-time code"])
         self.assertEqual([c[0][3] for c in self.finalize.call_args_list], ["ABCD2345", "ABCD2346"])
 
     def test_three_rejected_codes(self):
@@ -216,7 +217,7 @@ class TestRunCodeFlow(unittest.TestCase):
             self._run_flow(["ABCD2345", "ABCD2346", "ABCD2347"],
                            [self._rejected(), self._rejected(), self._rejected()])
         self.assertEqual(str(cm.exception), 'Incorrect one-time code. Run "dx login" again.')
-        self.assertEqual(self.output[2:], ["Incorrect one-time code", "Incorrect one-time code"])
+        self.assertEqual(self.output[3:], ["Incorrect one-time code", "Incorrect one-time code"])
         self.assertEqual(self.finalize.call_count, 3)
         self.assertEqual(len(self.prompts), 3)
 
@@ -265,8 +266,8 @@ class TestRunCodeFlow(unittest.TestCase):
 class TestRunLoopbackFlow(unittest.TestCase):
     """Tests for run_loopback_flow() with a listener test double."""
 
-    INSTRUCTIONS = ["Opening your browser to sign in to DNAnexus.",
-                    "If it doesn't open automatically, visit this URL in a browser on this computer:",
+    INSTRUCTIONS = ["Opening browser to sign in to DNAnexus. If the browser did not open, visit the following URL on "
+                    "this computer:",
                     "",
                     "  " + AUTHSERVER + "/sso/authorize/sess123",
                     "",
@@ -413,7 +414,7 @@ class TestRunLoopbackFlow(unittest.TestCase):
     def test_timeout_ends_login(self):
         with self.assertRaises(sso.SSOLoginEnded) as cm:
             self._run_flow(wait_error=TimeoutError(), expires_in=90)
-        self.assertEqual(str(cm.exception), "Sign-in did not finish within 1 minute, 30 seconds.")
+        self.assertEqual(str(cm.exception), "Login attempt timed out after 1 minute, 30 seconds. Please try again.")
         self.listener.wait_for_callback.assert_called_once_with(90)
         self.finalize.assert_not_called()
         self.listener.set_finalize_result.assert_not_called()
@@ -458,14 +459,26 @@ class TestRunSsoFlow(unittest.TestCase):
         with patch.object(sso_login, "find_local_browser", return_value=Mock()), \
                 patch.object(sso_login, "LoopbackListener", side_effect=OSError("address unavailable")) \
                 as listener_class, \
+                patch.object(sso_login.dxpy, "_DEBUG", 0), \
                 patch.object(sso_login, "run_code_flow", return_value=TOKEN) as run_code_flow, \
                 patch.object(sso_login, "run_loopback_flow") as run_loopback_flow:
             result = sso_login.run_sso_flow(AUTHSERVER, "0oa123", EXPIRES, "prompt", output)
         self.assertIs(result, TOKEN)
         listener_class.assert_called_once_with(sso.normalize_one_time_code)
-        output.assert_called_once_with("Could not start a local browser callback; using code-based sign-in.")
+        output.assert_not_called()
         run_code_flow.assert_called_once_with(AUTHSERVER, "0oa123", EXPIRES, "prompt", output)
         run_loopback_flow.assert_not_called()
+
+    def test_bind_failure_notice_is_debug_only(self):
+        output = Mock()
+        with patch.object(sso_login, "find_local_browser", return_value=Mock()), \
+                patch.object(sso_login, "LoopbackListener", side_effect=OSError("address unavailable")), \
+                patch.object(sso_login.dxpy, "_DEBUG", 1), \
+                patch.object(sso_login, "run_code_flow", return_value=TOKEN), \
+                patch.object(sso_login, "run_loopback_flow"):
+            result = sso_login.run_sso_flow(AUTHSERVER, "0oa123", EXPIRES, "prompt", output)
+        self.assertIs(result, TOKEN)
+        output.assert_called_once_with("Could not start a local browser callback; using code-based sign-in.")
 
     def test_bind_failure_with_code_flow_disabled(self):
         output = []
@@ -473,15 +486,17 @@ class TestRunSsoFlow(unittest.TestCase):
         error = api_error("SSOCodeFlowDisabledError", CODE_FLOW_DISABLED_MESSAGE, code=403)
         with patch.object(sso_login, "find_local_browser", return_value=Mock()), \
                 patch.object(sso_login, "LoopbackListener", side_effect=OSError("address unavailable")), \
+                patch.object(sso_login.dxpy, "_DEBUG", 0), \
                 patch("dxpy.DXHTTPRequest", side_effect=error) as request:
             with self.assertRaises(sso.SSOUnavailable) as cm:
                 sso_login.run_sso_flow(AUTHSERVER, "0oa123", EXPIRES, prompt, output.append)
-        self.assertEqual(str(cm.exception), 'Browser-based SSO login failed, and code-based SSO login is disabled by '
-                                            'your SSO integration. Log in from an environment with a web browser, or '
-                                            'by running "dx login --token" with an API token that can be created from '
-                                            'your DNAnexus profile page.')
-        # The fallback notice, then the error: no sign-in link and no code prompt
-        self.assertEqual(output, ["Could not start a local browser callback; using code-based sign-in."])
+        self.assertEqual(str(cm.exception), 'Could not start a local SSO callback listener, and code-based SSO login '
+                                            'is disabled by your SSO integration. Please log in from an environment '
+                                            'with a web browser where dx is allowed to listen for SSO redirect on a '
+                                            'local port or by running "dx login --token" with an API token that can '
+                                            'be created from your DNAnexus profile page.')
+        # No sign-in link, fallback notice, or code prompt
+        self.assertEqual(output, [])
         prompt.assert_not_called()
         request.assert_called_once()
         self.assertEqual(request.call_args[0][1]["type"], "code")
@@ -502,7 +517,7 @@ class TestRunSsoFlow(unittest.TestCase):
     def test_loopback_errors_do_not_fall_back(self):
         errors = [
             api_error("InvalidInput", code=422),
-            sso.SSOLoginEnded("Sign-in did not finish within 5 minutes."),
+            sso.SSOLoginEnded("Login attempt timed out after 5 minutes. Please try again."),
             KeyboardInterrupt(),
         ]
         for error in errors:

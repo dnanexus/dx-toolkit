@@ -49,8 +49,8 @@ from ..cli.parsers import (no_color_arg, delim_arg, env_args, stdout_args, all_a
 from ..cli.exec_io import (ExecutableInputs, format_choices_or_suggestions)
 from ..cli.org import (get_org_invite_args, add_membership, remove_membership, update_membership, new_org, update_org,
                        find_orgs, org_find_members, org_find_projects, org_find_apps)
-from ..exceptions import (err_exit, DXError, DXCLIError, DXAPIError, network_exceptions, default_expected_exceptions,
-                          format_exception)
+from ..exceptions import (err_exit, DXError, DXCLIError, DXAPIError, EXPECTED_ERR_EXIT_STATUS, network_exceptions,
+                          default_expected_exceptions, format_exception)
 from ..utils import warn, group_array_by_field, normalize_timedelta, normalize_time_input, merge
 from ..utils.batch_utils import (batch_run, batch_launch_args)
 
@@ -369,6 +369,7 @@ def login(args):
                         token_res = sso_login.run_sso_flow(authserver, idp_id, expires,
                                                            prompt=getpass.getpass, output=print,
                                                            sso_code=args.sso_code)
+                        print("Login successful.")
                         token_lifetime = datetime.timedelta(seconds=token_res['expires_in'])
                         break
                 credentials = get_credentials(username, password=password, get_otp=using_otp)
@@ -376,8 +377,9 @@ def login(args):
                 break
             except (KeyboardInterrupt, EOFError):
                 err_exit()
-            except sso.SSOError:
-                err_exit(expected_exceptions=(sso.SSOError,))
+            except sso.SSOError as e:
+                print(str(e), file=sys.stderr)
+                sys.exit(EXPECTED_ERR_EXIT_STATUS)
             except dxpy.DXAPIError as e:
                 if e.name == 'OTPRequiredError':
                     using_otp = True
