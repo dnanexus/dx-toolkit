@@ -49,8 +49,8 @@ from ..cli.parsers import (no_color_arg, delim_arg, env_args, stdout_args, all_a
 from ..cli.exec_io import (ExecutableInputs, format_choices_or_suggestions)
 from ..cli.org import (get_org_invite_args, add_membership, remove_membership, update_membership, new_org, update_org,
                        find_orgs, org_find_members, org_find_projects, org_find_apps)
-from ..exceptions import (err_exit, DXError, DXCLIError, DXAPIError, network_exceptions, default_expected_exceptions,
-                          format_exception)
+from ..exceptions import (err_exit, DXError, DXCLIError, DXAPIError, EXPECTED_ERR_EXIT_STATUS, network_exceptions,
+                          default_expected_exceptions, format_exception)
 from ..utils import warn, group_array_by_field, normalize_timedelta, normalize_time_input, merge
 from ..utils.batch_utils import (batch_run, batch_launch_args)
 
@@ -367,7 +367,9 @@ def login(args):
                     idp_id = sso.lookup_idp(username)
                     if idp_id:
                         token_res = sso_login.run_sso_flow(authserver, idp_id, expires,
-                                                           prompt=getpass.getpass, output=print)
+                                                           prompt=getpass.getpass, output=print,
+                                                           sso_code=args.sso_code)
+                        print("Login successful.")
                         token_lifetime = datetime.timedelta(seconds=token_res['expires_in'])
                         break
                 credentials = get_credentials(username, password=password, get_otp=using_otp)
@@ -375,8 +377,9 @@ def login(args):
                 break
             except (KeyboardInterrupt, EOFError):
                 err_exit()
-            except sso.SSOError:
-                err_exit(expected_exceptions=(sso.SSOError,))
+            except sso.SSOError as e:
+                print(str(e), file=sys.stderr)
+                sys.exit(EXPECTED_ERR_EXIT_STATUS)
             except dxpy.DXAPIError as e:
                 if e.name == 'OTPRequiredError':
                     using_otp = True
@@ -392,6 +395,8 @@ def login(args):
                         continue
                     else:
                         err_exit("Incorrect username and/or password", arg_parser=parser)
+                elif e.name == 'SSOEnforcedError':
+                    err_exit("The user must login using single sign-on.", arg_parser=parser)
                 else:
                     err_exit("Login error: {}".format(e), arg_parser=parser)
             except Exception as e:
@@ -4641,7 +4646,8 @@ subparsers.metavar = 'command'
 # login
 #####################################
 parser_login = subparsers.add_parser('login', help='Log in (interactively or with an existing API token)',
-                                     description='Log in interactively and acquire credentials.  If your account uses single sign-on, you will be asked to sign in through a browser.  Use "--token" to log in with an existing API token.',
+                                     description='Log in interactively and acquire credentials. Use "--token" to '
+                                                 'log in with an existing API token.',
                                      prog='dx login', parents=[env_args])
 parser_login.add_argument('--token', help='Authentication token to use')
 host_action = parser_login.add_argument('--host', help='Log into the given auth server host (port must also be given)')
@@ -4653,6 +4659,10 @@ parser_login.add_argument('--save', help='Save token and other environment varia
                           action='store_true')
 parser_login.add_argument('--timeout', default='18h',
                           help='Timeout for this login token (in seconds, or use suffix s, m, h)')
+parser_login.add_argument('--sso-code',
+                          help='For single sign-on (SSO) accounts, print a sign-in URL to open in a browser, '
+                               'then wait for the authorization code.',
+                          action='store_true')
 parser_login.add_argument('--staging', nargs=0, help=argparse.SUPPRESS, action=SetStagingEnv)
 parser_login.set_defaults(staging=False, func=login)
 register_parser(parser_login, categories='session')
