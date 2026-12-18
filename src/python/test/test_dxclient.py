@@ -6884,6 +6884,63 @@ class TestDXClientNewProject(DXTestCase):
             project_id = run('dx new project --phi test_dx_create_project_with_phi')
 
 
+class TestDXClientNewUserTokenDurationOffline(unittest.TestCase):
+    def _args(self, token_duration):
+        from dxpy.scripts import dx
+        return dx.parser.parse_args(["new", "user", "--username", "u", "--email", "u@example.com",
+                                     "--token-duration", token_duration])
+
+    def test_rejects_more_than_14_days(self):
+        from dxpy.scripts import dx
+        with self.assertRaisesRegex(ValueError, "--token-duration must be 14 days or less"):
+            dx._get_user_new_args(self._args("15d"))
+
+    def test_accepts_exactly_14_days(self):
+        from dxpy.scripts import dx
+        self.assertEqual(dx._get_user_new_args(self._args("14d"))["tokenDuration"], 14 * 24 * 60 * 60 * 1000)
+
+    def test_help_says_14_days(self):
+        from dxpy.scripts import dx
+        help_text = " ".join(dx.parser_new_user.format_help().split())  # collapse argparse wrapping
+        self.assertIn("default 14 days; max 14 days", help_text)
+        self.assertNotIn("30 days", help_text)
+
+    BASE = ["new", "user", "--username", "u", "--email", "u@example.com", "--first", "Asset"]
+
+    def _run_new_user(self, argv, response):
+        from dxpy.scripts import dx
+        args = dx.parser.parse_args(argv)
+        buf = io.StringIO()
+        with patch("dxpy.scripts.dx.dxpy.get_auth_server_name", return_value="https://auth.example.com"), \
+                patch("dxpy.scripts.dx.dxpy.DXHTTPRequest", return_value=response), \
+                redirect_stdout(buf):
+            dx.new_user(args)
+        return " ".join(buf.getvalue().split())
+
+    def test_prints_returned_token_duration(self):
+        out = self._run_new_user(self.BASE, {"userId": "user-u", "tokenDuration": 14 * 24 * 60 * 60 * 1000})
+        self.assertEqual(out, "Created new user account (user-u). The account activation link will expire in 14 days.")
+
+    def test_prints_clamped_value_not_requested(self):
+        out = self._run_new_user(self.BASE + ["--token-duration", "10d"], {"userId": "user-u", "tokenDuration": 86400000})
+        self.assertIn("will expire in 1 day.", out)
+        self.assertNotIn("10 days", out)
+
+    def test_prints_partial_day_duration(self):
+        out = self._run_new_user(self.BASE + ["--token-duration", "90m"], {"userId": "user-u", "tokenDuration": 90 * 60 * 1000})
+        self.assertIn("will expire in 1 hour, 30 minutes.", out)
+
+    def test_no_token_duration_in_response(self):
+        self.assertEqual(self._run_new_user(self.BASE, {"userId": "user-u"}), "Created new user account (user-u)")
+
+    def test_non_positive_token_duration_prints_no_expiry(self):
+        out = self._run_new_user(self.BASE, {"userId": "user-u", "tokenDuration": -864000000})
+        self.assertEqual(out, "Created new user account (user-u)")
+
+    def test_brief_unchanged(self):
+        self.assertEqual(self._run_new_user(self.BASE + ["--brief"], {"userId": "user-u", "tokenDuration": 1209600000}), "user-u")
+
+
 @unittest.skipUnless(testutil.TEST_ISOLATED_ENV and testutil.TEST_WITH_AUTHSERVER,
                      'skipping tests that require presence of test org and running authserver')
 class TestDXClientNewUser(DXTestCase):
@@ -7168,7 +7225,7 @@ class TestDXClientNewUser(DXTestCase):
             "8md",  # "md" is an invalid unit
             "8.5",  # float is an invalid input
             "8.5d",  # float with unit is an invalid input
-            "31d"  # longer than 30 days
+            "15d"  # longer than 14 days
         ]
 
         # test invalid inputs for token duration
