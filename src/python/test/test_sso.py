@@ -231,7 +231,7 @@ class TestFinalize(unittest.TestCase):
         request.assert_called_once_with(AUTHSERVER + "/sso/finalize",
                                         {"sessionId": "sess123", "cliCodeVerifier": "verifier",
                                          "oneTimeCode": "ABCD2345", "expires": EXPIRES},
-                                        prepend_srv=False, auth=None, max_retries=0)
+                                        prepend_srv=False, auth=None, max_retries=0, log_errors=False)
 
     @parameterized.expand([
         ("SSOLoginFailedError", "SSO login could not be completed", 400),
@@ -255,11 +255,24 @@ class TestFinalize(unittest.TestCase):
                 sso.finalize(AUTHSERVER, "sess123", "verifier", "ABCD2345", EXPIRES)
         self.assertEqual(str(cm.exception), message)
 
+    def test_network_interrupted(self):
+        error = urllib3.exceptions.ProtocolError("Connection aborted.")
+        with patch("dxpy.DXHTTPRequest", side_effect=error) as request:
+            with self.assertRaises(sso.SSOLoginEnded) as cm:
+                sso.finalize(AUTHSERVER, "sess123", "verifier", "ABCD2345", EXPIRES)
+        self.assertEqual(str(cm.exception), 'Login could not be completed because the connection was interrupted. '
+                                            'Check your connection and run "dx login" again.')
+        request.assert_called_once_with(AUTHSERVER + "/sso/finalize",
+                                        {"sessionId": "sess123", "cliCodeVerifier": "verifier",
+                                         "oneTimeCode": "ABCD2345", "expires": EXPIRES},
+                                        prepend_srv=False, auth=None, max_retries=0, log_errors=False)
+
     @parameterized.expand([
         (api_error("AccountLockoutError"),),
         (api_error("RateLimitConditional", code=429),),
         (api_error("InternalError", code=500),),
         (http_error("502 Bad Gateway"),),
+        (urllib3.exceptions.SSLError("TLS error"),),
     ])
     def test_other_errors_pass_through(self, error):
         with patch("dxpy.DXHTTPRequest", side_effect=error) as request:

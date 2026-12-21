@@ -471,6 +471,7 @@ def DXHTTPRequest(resource, data, method='POST', headers=None, auth=True,
                   use_compression=None, jsonify_data=True, want_full_response=False,
                   decode_response_body=True, prepend_srv=True, session_handler=None,
                   max_retries=DEFAULT_RETRIES, always_retry=False,
+                  log_errors=True,
                   **kwargs):
     '''
     :param resource: API server route, e.g. "/record/new". If *prepend_srv* is False, a fully qualified URL is expected. If this argument is a callable, it will be called just before each request attempt, and expected to return a tuple (URL, headers). Headers returned by the callback are updated with *headers* (including headers set by this method).
@@ -511,6 +512,8 @@ def DXHTTPRequest(resource, data, method='POST', headers=None, auth=True,
                         - Note: It is not guaranteed that the request will *always* be retried on failure; rather, this is an indication to the function that it would be safe to do so.
 
     :type always_retry: boolean
+    :param log_errors: If False, do not log a final non-API exception before raising it to the caller.
+    :type log_errors: boolean
     :returns: Response from API server in the format indicated by *want_full_response* and *decode_response_body*.
     :raises: :exc:`exceptions.DXAPIError` or a subclass if the server returned a non-200 status code; :exc:`urllib3.exceptions.HTTPError` if an invalid response was received from the server; or :exc:`urllib3.exceptions.ConnectionError` if a connection cannot be established.
 
@@ -788,7 +791,7 @@ def DXHTTPRequest(resource, data, method='POST', headers=None, auth=True,
 
             # All retries have been exhausted OR the error is deemed not
             # retryable. Print the latest error and propagate it back to the caller.
-            if not isinstance(e, exceptions.DXAPIError):
+            if log_errors and not isinstance(e, exceptions.DXAPIError):
                 log_msg = "[%s] %s %s: %s." % (time.ctime(), method, _url, exception_msg)
                 if isinstance(e, exceptions.HTTPErrorWithContent):
                         log_msg += "\n%s" % e.content
@@ -813,7 +816,7 @@ def DXHTTPRequest(resource, data, method='POST', headers=None, auth=True,
                              want_full_response=want_full_response,
                              decode_response_body=decode_response_body, prepend_srv=prepend_srv,
                              session_handler=session_handler,
-                             max_retries=max_retries, always_retry=safe_to_retry, **kwargs)
+                             max_retries=max_retries, always_retry=safe_to_retry, log_errors=log_errors, **kwargs)
     raise AssertionError('Should never reach this line: should never break out of loop')
 
 

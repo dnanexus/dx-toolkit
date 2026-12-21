@@ -29,6 +29,7 @@ import base64
 import hashlib
 import secrets
 from urllib.parse import urlsplit
+from urllib3.exceptions import ProtocolError
 
 import dxpy
 from .exceptions import DXAPIError, DXError, HTTPErrorWithContent
@@ -195,7 +196,7 @@ def finalize(authserver_base_url, session_id, verifier, code, expires):
         return dxpy.DXHTTPRequest(authserver_base_url + "/sso/finalize",
                                   {"sessionId": session_id, "cliCodeVerifier": verifier, "oneTimeCode": code,
                                    "expires": expires},
-                                  prepend_srv=False, auth=None, max_retries=0)
+                                  prepend_srv=False, auth=None, max_retries=0, log_errors=False)
     except DXAPIError as e:
         # The auth server checks the code's format and answers InvalidInput for a malformed code
         if e.name in ("SSOLoginFailedError", "InvalidInput"):
@@ -203,6 +204,11 @@ def finalize(authserver_base_url, session_id, verifier, code, expires):
         if e.name in FINALIZE_ENDED_ERRORS:
             raise SSOLoginEnded(FINALIZE_ENDED_ERRORS[e.name])
         raise
+    except HTTPErrorWithContent:
+        raise
+    except ProtocolError:
+        raise SSOLoginEnded('Login could not be completed because the connection was interrupted. '
+                            'Check your connection and run "dx login" again.')
 
 
 class SSOLoginSession(object):

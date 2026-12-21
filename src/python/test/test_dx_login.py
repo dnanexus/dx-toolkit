@@ -83,6 +83,7 @@ class FakeServer(HTTPServer):
         self.authorization_error = None
         self.browser_response_marker = None
         self.browser_response_completed_while_finalize_pending = None
+        self.disconnect_paths = set()
         self.sessions = {}
 
     def approve(self, session_id):
@@ -158,6 +159,9 @@ class FakeServerHandler(BaseHTTPRequestHandler):
     def do_POST(self):
         body = json.loads(self.rfile.read(int(self.headers["Content-Length"])))
         self.server.requests.append((self.path, body))
+        if self.path in self.server.disconnect_paths:
+            self.close_connection = True
+            return
         status, content = self.server.respond(self.path, body)
         self._send_content(status, content)
 
@@ -541,6 +545,19 @@ class TestDXLogin(unittest.TestCase):
         dx_login.expect("Login error: ")
         self.assertEqual(self._exit_status(dx_login), EXPECTED_ERR_EXIT_STATUS)
         self.assertEqual(self._paths().count("/sso/finalize"), 1)
+
+    def test_sso_finalize_connection_interrupted(self):
+        self.fake.disconnect_paths.add("/sso/finalize")
+        dx_login, code = self._start_code_sso()
+        dx_login.sendline(code)
+        dx_login.expect_exact("Login could not be completed because the connection was interrupted. "
+                              'Check your connection and run "dx login" again.')
+        self.assertEqual(self._exit_status(dx_login), EXPECTED_ERR_EXIT_STATUS)
+        self.assertEqual(self._paths().count("/sso/finalize"), 1)
+        output = dx_login.logfile_read.getvalue()
+        self.assertNotIn("ERROR:dxpy", output)
+        self.assertNotIn("ProtocolError", output)
+        self.assertNotIn("Login error:", output)
 
     def test_sso_timeout(self):
         # A security policy can give the token a shorter lifetime than requested
