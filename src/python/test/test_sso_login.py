@@ -209,15 +209,15 @@ class TestRunCodeFlow(unittest.TestCase):
 
     def test_rejected_code_then_right_code(self):
         self.assertIs(self._run_flow(["ABCD2345", "ABCD2346"], [self._rejected(), TOKEN]), TOKEN)
-        self.assertEqual(self.output[3:], ["Incorrect one-time code"])
+        self.assertEqual(self.output[3:], ["Incorrect code"])
         self.assertEqual([c[0][3] for c in self.finalize.call_args_list], ["ABCD2345", "ABCD2346"])
 
     def test_three_rejected_codes(self):
         with self.assertRaises(sso.SSOLoginEnded) as cm:
             self._run_flow(["ABCD2345", "ABCD2346", "ABCD2347"],
                            [self._rejected(), self._rejected(), self._rejected()])
-        self.assertEqual(str(cm.exception), 'Incorrect one-time code. Run "dx login" again.')
-        self.assertEqual(self.output[3:], ["Incorrect one-time code", "Incorrect one-time code"])
+        self.assertEqual(str(cm.exception), 'Incorrect code. Run "dx login" again.')
+        self.assertEqual(self.output[3:], ["Incorrect code", "Incorrect code"])
         self.assertEqual(self.finalize.call_count, 3)
         self.assertEqual(len(self.prompts), 3)
 

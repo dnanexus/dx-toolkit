@@ -473,7 +473,7 @@ class TestDXLogin(unittest.TestCase):
     def test_sso_wrong_code_then_right(self):
         dx_login, code = self._start_code_sso()
         dx_login.sendline("QRST6789")
-        dx_login.expect("Incorrect one-time code")
+        dx_login.expect("Incorrect code")
         dx_login.expect("Enter code here: ")
         dx_login.sendline(code)
         dx_login.expect_exact("Login successful.")

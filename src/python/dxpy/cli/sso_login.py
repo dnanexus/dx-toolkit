@@ -116,8 +116,8 @@ def run_code_flow(authserver_base_url, idp_id, expires, prompt, output):
             return session.finish(code, expires)
         except sso.SSOCodeRejected:
             if attempt == CODE_ATTEMPTS:
-                raise sso.SSOLoginEnded('Incorrect one-time code. Run "dx login" again.')
-            output("Incorrect one-time code")
+                raise sso.SSOLoginEnded('Incorrect code. Run "dx login" again.')
+            output("Incorrect code")
             attempt += 1
 
 
