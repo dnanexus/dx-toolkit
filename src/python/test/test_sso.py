@@ -31,6 +31,9 @@ from dxpy.exceptions import DXAPIError, HTTPErrorWithContent
 from dxpy_testutil import s256
 
 AUTHSERVER = "https://auth.dnanexus.com"
+REDIRECT_URL = "http://127.0.0.1:53682/callback"
+INVALID_CODE_MESSAGE = "Invalid one-time code. Enter the 8-character code shown in the browser."
+CODE_FLOW_DISABLED_MESSAGE = "Code-based SSO sign-in is disabled for this identity provider."
 TOKEN = {"access_token": "token", "token_type": "bearer", "expires_in": 64800,
          "token_signature": "signature", "user_id": "user-alice"}
 EXPIRES = 1800000000000
@@ -118,7 +121,13 @@ class TestLookupIdp(unittest.TestCase):
     def test_sso_user(self):
         with patch("dxpy.DXHTTPRequest", return_value={"SSOId": "0oa123"}) as request:
             self.assertEqual(sso.lookup_idp("alice"), "0oa123")
-        request.assert_called_once_with("/user/getSSOId", {"id": "user-alice"}, auth=None, max_retries=0)
+        request.assert_called_once_with(
+            "/user/getSSOId",
+            {"id": "user-alice"},
+            auth=None,
+            max_retries=0,
+            timeout=10,
+        )
 
     def test_body_from_username(self):
         with patch("dxpy.DXHTTPRequest", return_value={"SSOId": ""}) as request:
@@ -172,13 +181,22 @@ class TestInitializeCode(unittest.TestCase):
         with patch("dxpy.DXHTTPRequest", side_effect=http_error("404 NOT FOUND")):
             with self.assertRaises(sso.SSOUnavailable) as cm:
                 sso.initialize_code(AUTHSERVER, "0oa123", "challenge")
-        self.assertEqual(str(cm.exception), 'Logging in with single sign-on is not supported. Use the Profile page '
-                                            'on the DNAnexus website to create an API token, then run "dx login '
-                                            '--token" to log in with it.')
+        self.assertEqual(str(cm.exception), 'Logging in with single sign-on is not supported. Log in by running '
+                                            '"dx login --token" with an API token that can be created from your '
+                                            'DNAnexus profile page.')
+
+    def test_code_flow_disabled(self):
+        error = api_error("SSOCodeFlowDisabledError", CODE_FLOW_DISABLED_MESSAGE, code=403)
+        with patch("dxpy.DXHTTPRequest", side_effect=error) as request:
+            with self.assertRaises(sso.SSOCodeFlowDisabled) as cm:
+                sso.initialize_code(AUTHSERVER, "0oa123", "challenge")
+        self.assertEqual(str(cm.exception), "Code-based SSO sign-in is disabled for your identity provider.")
+        request.assert_called_once()
 
     @parameterized.expand([
         (api_error("ResourceNotFound", code=404),),
         (api_error("RateLimitConditional", code=429),),
+        (api_error("PermissionDenied", CODE_FLOW_DISABLED_MESSAGE, code=403),),
         (http_error("400 BAD REQUEST"),),
         (http_error("502 Bad Gateway"),),
     ])
@@ -190,6 +208,20 @@ class TestInitializeCode(unittest.TestCase):
         request.assert_called_once()
 
 
+class TestInitializeLoopback(unittest.TestCase):
+    """Tests for initialize_loopback() with a mocked DXHTTPRequest."""
+
+    def test_request(self):
+        response = {"sessionId": "sess123", "expiresIn": 300}
+        with patch("dxpy.DXHTTPRequest", return_value=response) as request:
+            self.assertIs(sso.initialize_loopback(AUTHSERVER, "0oa123", "challenge", REDIRECT_URL),
+                          response)
+        request.assert_called_once_with(AUTHSERVER + "/sso/initialize",
+                                        {"type": "loopback", "codeChallenge": "challenge", "idpId": "0oa123",
+                                         "redirectUrl": REDIRECT_URL},
+                                        prepend_srv=False, auth=None, max_retries=0)
+
+
 class TestFinalize(unittest.TestCase):
     """Tests for finalize() with a mocked DXHTTPRequest."""
 
@@ -199,7 +231,7 @@ class TestFinalize(unittest.TestCase):
         request.assert_called_once_with(AUTHSERVER + "/sso/finalize",
                                         {"sessionId": "sess123", "cliCodeVerifier": "verifier",
                                          "oneTimeCode": "ABCD2345", "expires": EXPIRES},
-                                        prepend_srv=False, auth=None, max_retries=0)
+                                        prepend_srv=False, auth=None, max_retries=0, log_errors=False)
 
     @parameterized.expand([
         ("SSOLoginFailedError", "SSO login could not be completed", 400),
@@ -212,21 +244,35 @@ class TestFinalize(unittest.TestCase):
         self.assertEqual(str(cm.exception), message)
 
     @parameterized.expand([
-        ("SSOSessionExpiredError", "The SSO login session expired. Run dx login again."),
-        ("SSOOneTimeCodeExpiredError", "The SSO one-time code expired. Run dx login again."),
-        ("SSONetworkChangedError", "Your network address changed during login. Run dx login again."),
+        ("SSOSessionExpiredError", 'The SSO login session has expired. Rerun "dx login".'),
+        ("SSOOneTimeCodeExpiredError", 'The one-time code has expired. Rerun "dx login".'),
+        ("SSONetworkChangedError", 'Can not login because your network address has changed during the login. '
+                                   'Run "dx login" again.'),
     ])
     def test_login_ended(self, name, message):
-        with patch("dxpy.DXHTTPRequest", side_effect=api_error(name, message)):
+        with patch("dxpy.DXHTTPRequest", side_effect=api_error(name, "server message")):
             with self.assertRaises(sso.SSOLoginEnded) as cm:
                 sso.finalize(AUTHSERVER, "sess123", "verifier", "ABCD2345", EXPIRES)
         self.assertEqual(str(cm.exception), message)
+
+    def test_network_interrupted(self):
+        error = urllib3.exceptions.ProtocolError("Connection aborted.")
+        with patch("dxpy.DXHTTPRequest", side_effect=error) as request:
+            with self.assertRaises(sso.SSOLoginEnded) as cm:
+                sso.finalize(AUTHSERVER, "sess123", "verifier", "ABCD2345", EXPIRES)
+        self.assertEqual(str(cm.exception), 'Login could not be completed because the connection was interrupted. '
+                                            'Check your connection and run "dx login" again.')
+        request.assert_called_once_with(AUTHSERVER + "/sso/finalize",
+                                        {"sessionId": "sess123", "cliCodeVerifier": "verifier",
+                                         "oneTimeCode": "ABCD2345", "expires": EXPIRES},
+                                        prepend_srv=False, auth=None, max_retries=0, log_errors=False)
 
     @parameterized.expand([
         (api_error("AccountLockoutError"),),
         (api_error("RateLimitConditional", code=429),),
         (api_error("InternalError", code=500),),
         (http_error("502 Bad Gateway"),),
+        (urllib3.exceptions.SSLError("TLS error"),),
     ])
     def test_other_errors_pass_through(self, error):
         with patch("dxpy.DXHTTPRequest", side_effect=error) as request:
